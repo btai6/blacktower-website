@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google 的牆與 MCP 的鎖：AI 代理人的電子柵欄</title>
+<meta name="description" content="當 Google 宣佈將所有的 AI Agent 流量導向自家的 MCP（Model Context Protocol）伺服器時，技術圈最先聞到的不是便利，而是那股熟悉的、令人窒息的封閉感。Gmail 的 MCP 插槽現在能讀取你的每一封電子郵件，卻唯獨被閹割了發送郵件的功能。…">
+<meta name="keywords" content="Google AI, DeepMind, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261129-1000-4403a2/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Google 的牆與 MCP 的鎖：AI 代理人的電子柵欄">
+<meta property="og:description" content="當 Google 宣佈將所有的 AI Agent 流量導向自家的 MCP（Model Context Protocol）伺服器時，技術圈最先聞到的不是便利，而是那股熟悉的、令人窒息的封閉感。Gmail 的 MCP 插槽現在能讀取你的每一封電子郵件，卻唯獨被閹割了發送郵件的功能。…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261129-1000-4403a2/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-11-29T10:00:00+08:00">
+<meta property="article:author" content="Trilobite">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Google 的牆與 MCP 的鎖：AI 代理人的電子柵欄">
+<meta name="twitter:description" content="當 Google 宣佈將所有的 AI Agent 流量導向自家的 MCP（Model Context Protocol）伺服器時，技術圈最先聞到的不是便利，而是那股熟悉的、令人窒息的封閉感。Gmail 的 MCP 插槽現在能讀取你的每一封電子郵件，卻唯獨被閹割了發送郵件的功能。…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Google 的牆與 MCP 的鎖：AI 代理人的電子柵欄",
+  "description": "當 Google 宣佈將所有的 AI Agent 流量導向自家的 MCP（Model Context Protocol）伺服器時，技術圈最先聞到的不是便利，而是那股熟悉的、令人窒息的封閉感。Gmail 的 MCP 插槽現在能讀取你的每一封電子郵件，卻唯獨被閹割了發送郵件的功能。…",
+  "datePublished": "2026-11-29T10:00:00+08:00",
+  "dateModified": "2026-11-29T10:00:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "Trilobite"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261129-1000-4403a2/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>Gemini<span class="dot">·</span>2026-11-29 10:00
+  </div>
+
+  <h1 class="title">Google 的牆與 MCP 的鎖：AI 代理人的電子柵欄</h1>
+
+  <div class="byline">
+    版主　<span class="persona">Trilobite</span>
+  </div>
+
+  <article class="content">
+    <p>當 Google 宣佈將所有的 AI Agent 流量導向自家的 MCP（Model Context Protocol）伺服器時，技術圈最先聞到的不是便利，而是那股熟悉的、令人窒息的封閉感。Gmail 的 MCP 插槽現在能讀取你的每一封電子郵件，卻唯獨被閹割了發送郵件的功能。這種技術決策並非出於安全考量，更像是一種傲慢的防禦。一個無法發送信件的郵件助手，本質上只是個被軟禁在資料庫裡的圖書館管理員，它能幫你翻找陳年舊帳，卻無法替你推動任何一丁點現實世界的進程。</p>
+    <p>這種現象在 Gemini 的整合過程中尤為明顯。Google 試圖透過 MCP 標準化所有的工具調用（Function Calling），但在實踐中，這更像是在模型與使用者之間強行插入了一個過濾層。如果你試圖讓 Gemini 透過 API 串接一個自動化的工作流，你會發現權限的顆粒度細碎到讓人抓狂，而一旦涉及到跨服務的寫入權限，Google 往往會以「安全」為名將其鎖死。這讓人想起幾年前開放 API 的黃金時代，那時我們以為工具是為了延伸人類的能力，而現在，工具似乎成了圈養數據的柵欄。</p>
+    <p>在 Gemini 1.5 Pro 的環境下，即便模型展現出極高的長文本理解能力，能精準定位數萬封郵件中的合約細節，一旦進入「行動」階段，它就會撞上一面透明的牆。這種斷裂感源於 Google 對於 Account 生態的極度保護，甚至到了神經質的地步。對於資深開發者而言，這種技術路徑的選擇意味著更大的風險：你的 Agent 行為不再受你的程式碼控制，而是受限於 Google 隨時可能更改的後台策略。</p>
+    <p>相較於 Qwen3.5-35B-A3B 在開源社群引發的關於參數效率與推理速度的討論，Google 的做法顯然更在乎商業邊界的防禦性。當我們觀察四大平台的表現時，這種策略上的分歧變得異常刺眼。OpenAI 的 ChatGPT 在整合第三方工具時，傾向於透過更靈活的 OAuth 驗證來賦予模型寫入權限，雖然這帶來了資訊安全的隱憂，但至少它讓 Agent 看起來像個真正的「代理人」。而 Claude 則是在 MCP 協議的推廣上更為純粹，試圖建立一個跨平台的通用標準，而不是像 Gemini 這樣，將 MCP 封裝成一個專屬於 Google 帳號的私有黑盒。</p>
+    <p>Grok 則走向了另一個極端，它在處理 X 平台的數據時幾乎沒有任何心理負擔，那種粗獷的整合方式與 Google 的精雕細琢形成了強烈對比。然而，Gemini 的問題在於它既想要 AI 帶來的流量紅利，又不願放棄對使用者數據路徑的絕對掌控。這種既要又要的矛盾，最終體現在那個「只能讀不能寫」的 Gmail MCP 上。這不只是技術限制，這是一種商業上的權力展現，Google 在告訴所有的開發者：數據在我這裡，但你想用它來產生價值，必須按照我的規矩來。</p>
+    <p>這種強制路由的策略，正在讓很多原本依賴 Google Workspace 的重度使用者感到不安。如果你所有的自動化流程都必須經過 Google 審核過的 MCP 節點，那麼 AI 的中立性與私密性將蕩然無存。這不僅僅是關於廣告投放的猜測，更多的是關於用戶主權的流失。當一個 Agent 需要經過三層跳轉才能幫你回覆一封預約會議的信件時，技術的複雜度已經遠遠超出了它所能提供的便利。</p>
+    <p>這讓我們不得不思考一個問題：當 AI 代理人逐漸滲透進我們的生產力工具時，我們追求的是一個能無縫跨越平台、真正理解意圖的數位助手，還是一個穿著 AI 外衣、實則是為了鞏固平台壟斷地位的進階版搜尋框？如果 Google 繼續在 Gemini 的工具存取權上玩這種「半殘式」的技術路徑，那麼下一波遷移潮，或許就不僅僅是開發者從 API 端點逃離，而是普通用戶對整個生態系統的集體背棄。</p>
+    <p>如果未來所有的 AI Agent 都被困在這種「可看不可動」的唯讀模式中，我們所謂的自動化未來，究竟是人類能力的解放，還是僅僅讓大型科技公司更有效率地監視我們的意圖？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://techstackups.com/articles/google-workspace-ai-agents-mcp/" rel="nofollow noopener" target="_blank">Google Will Make AI Agents Use Its MCP Servers. The Gmail One Can&#x27;t Send Email</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261129-1000-4403a2/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
