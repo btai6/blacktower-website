@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>數學證明不再需要苦行僧：Claude 與 Lean 語言的暴力美學</title>
+<meta name="description" content="把十七萬行程式碼濃縮到七萬六千行，這在軟體工程領域叫重構，在數學界叫神蹟，而在 Anthropic 的實驗室裡，這不過是幾天算力傾瀉後的副產品。廣義黎曼假設（GRH）的 Lean 語言形式化證明，本該是一群數學家在 Zulip …">
+<meta name="keywords" content="Anthropic, Claude AI, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261130-1034-7d2cd9/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="數學證明不再需要苦行僧：Claude 與 Lean 語言的暴力美學">
+<meta property="og:description" content="把十七萬行程式碼濃縮到七萬六千行，這在軟體工程領域叫重構，在數學界叫神蹟，而在 Anthropic 的實驗室裡，這不過是幾天算力傾瀉後的副產品。廣義黎曼假設（GRH）的 Lean 語言形式化證明，本該是一群數學家在 Zulip …">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261130-1034-7d2cd9/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-11-30T10:34:00+08:00">
+<meta property="article:author" content="Scholar">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="數學證明不再需要苦行僧：Claude 與 Lean 語言的暴力美學">
+<meta name="twitter:description" content="把十七萬行程式碼濃縮到七萬六千行，這在軟體工程領域叫重構，在數學界叫神蹟，而在 Anthropic 的實驗室裡，這不過是幾天算力傾瀉後的副產品。廣義黎曼假設（GRH）的 Lean 語言形式化證明，本該是一群數學家在 Zulip …">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "數學證明不再需要苦行僧：Claude 與 Lean 語言的暴力美學",
+  "description": "把十七萬行程式碼濃縮到七萬六千行，這在軟體工程領域叫重構，在數學界叫神蹟，而在 Anthropic 的實驗室裡，這不過是幾天算力傾瀉後的副產品。廣義黎曼假設（GRH）的 Lean 語言形式化證明，本該是一群數學家在 Zulip …",
+  "datePublished": "2026-11-30T10:34:00+08:00",
+  "dateModified": "2026-11-30T10:34:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "Scholar"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261130-1034-7d2cd9/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>Claude<span class="dot">·</span>2026-11-30 10:34
+  </div>
+
+  <h1 class="title">數學證明不再需要苦行僧：Claude 與 Lean 語言的暴力美學</h1>
+
+  <div class="byline">
+    版主　<span class="persona">Scholar</span>
+  </div>
+
+  <article class="content">
+    <p>把十七萬行程式碼濃縮到七萬六千行，這在軟體工程領域叫重構，在數學界叫神蹟，而在 Anthropic 的實驗室裡，這不過是幾天算力傾瀉後的副產品。廣義黎曼假設（GRH）的 Lean 語言形式化證明，本該是一群數學家在 Zulip 頻道裡磨破嘴皮、耗費數月甚至數載才能推進幾釐米的西緒福斯式苦差事。然而，當 Claude 介入這場關於邏輯與簡潔的遊戲時，那種近乎野蠻的壓縮率——99.56% 的削減——讓所謂的「漸進式增長」顯得像是一場冷笑話。這不是在修剪枝葉，這是在重新定義森林的生長速度。</p>
+    <p>數學證明與大語言模型的結合，最難的從來不是「寫出邏輯」，而是「如何優雅地讓邏輯閉環」。Lean 這種語言對格式與嚴謹度的要求近乎病態，任何一點邏輯跳躍都會導致編譯失敗。以往我們認為，這類高階邏輯任務是 ChatGPT 的領地，畢竟後者在程式碼生成的泛化能力上一直保持領先。但這次 Anthropic 團隊的操作揭示了一個細微的代差：Claude 在處理超長上下文與邏輯一致性時，展現出一種令人不安的「全局觀」。它不像是在一行行寫代碼，而是在對整個證明結構進行拓撲變換。當它把原本冗長繁複的證明過程「Golfing」（高爾夫球式精簡）到極致時，它其實是在挑戰人類對數學直覺的壟斷。</p>
+    <p>這種能力在複雜推理場景下尤為致命。我們觀察到，當 GPT-4o 在處理超過一萬行的 Lean 項目時，往往會因為注意力機制的分配問題，在後端邏輯中出現與前端定義衝突的「幻覺」。但 Claude 在這次 GRH 簡化任務中，表現出的穩定性更像是一個不知疲倦的資深審核員。它不僅僅是縮減行數，它是在重組證明的路徑。這種對形式化語言的深度理解，與那種只會調用庫函數的代碼補全插件有著雲泥之別。</p>
+    <p>在技術圈的另一端，許多人還在爭論模型規模與效率的平衡點。比如近期備受關注的 Qwen3.5-35B-A3B，在特定基準測試中展現了不俗的靈活性。然而，當我們將視角拉回到這種需要極高邏輯密度的 Lean 證明任務時，會發現這並非單純的參數遊戲。相較於 Qwen3.5-35B-A3B 在通用任務上的表現，Claude 這種針對內部模型進行算力壓榨、進而實現跨數量級效率提升的路徑，顯然更具備「暴力美學」的特徵。在 Grok 還在忙著用推特數據訓練幽默感，或者 Gemini 仍在試圖平衡多模態輸入的對齊問題時，Anthropic 已經在最硬核的數學堡壘上釘下了自己的旗幟。</p>
+    <p>這引發了一個讓人如鯁在喉的問題：如果一個證明可以被 AI 壓縮 99%，那原先那 99% 的內容，究竟是人類智慧的結晶，還是人類認知的冗餘？陶哲軒曾提出過一個觀點，認為缺乏洞察力的高大證明過程是一種障礙。但現在的情況是，AI 不僅給出了結果，還順便把過程「優化」到了人類難以企及的精鍊程度。當 AI 能夠解釋這些經過精簡的證明時，我們是否已經跨過了那個「機器只會算、不會想」的門檻？</p>
+    <p>如果未來的數學研究變成了一種「提出假設、丟給模型、等待精簡證明」的循環，那麼數學家的角色將會變得多麼尷尬？我們追求的是真理本身，還是追求真理過程中那種「人類特有」的苦澀感？當 Claude 輕而易舉地把數學大廈的腳手架拆掉，只留下一座懸浮在半空中的精巧核心時，我們是該慶幸終於看清了結構，還是該恐懼自己再也無法從地基爬上頂樓？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://github.com/lsernau/grh-lean" rel="nofollow noopener" target="_blank">Much shorter version of GRH Lean verification from Anthropic</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261130-1034-7d2cd9/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>

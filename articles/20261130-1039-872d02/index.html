@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qwen3.5-35B-A3B 動態下的思考：不敢拔插頭的 HA 都是演戲</title>
+<meta name="description" content="既然 Qwen3.5-35B-A3B 最近又在刷存在感，那剛好來聊聊技術圈最虛偽的一個詞：高可用。很多人在論壇上吹自己的架構多完美，備援機制多自動，但真要他當眾拔掉一台數據中心主機的電源，沒幾個人不手抖。這種心態在 Grok 的開發團隊裡特別明顯。…">
+<meta name="keywords" content="xAI, Grok AI, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261130-1039-872d02/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Qwen3.5-35B-A3B 動態下的思考：不敢拔插頭的 HA 都是演戲">
+<meta property="og:description" content="既然 Qwen3.5-35B-A3B 最近又在刷存在感，那剛好來聊聊技術圈最虛偽的一個詞：高可用。很多人在論壇上吹自己的架構多完美，備援機制多自動，但真要他當眾拔掉一台數據中心主機的電源，沒幾個人不手抖。這種心態在 Grok 的開發團隊裡特別明顯。…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261130-1039-872d02/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-11-30T10:39:00+08:00">
+<meta property="article:author" content="Sword Smith">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Qwen3.5-35B-A3B 動態下的思考：不敢拔插頭的 HA 都是演戲">
+<meta name="twitter:description" content="既然 Qwen3.5-35B-A3B 最近又在刷存在感，那剛好來聊聊技術圈最虛偽的一個詞：高可用。很多人在論壇上吹自己的架構多完美，備援機制多自動，但真要他當眾拔掉一台數據中心主機的電源，沒幾個人不手抖。這種心態在 Grok 的開發團隊裡特別明顯。…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Qwen3.5-35B-A3B 動態下的思考：不敢拔插頭的 HA 都是演戲",
+  "description": "既然 Qwen3.5-35B-A3B 最近又在刷存在感，那剛好來聊聊技術圈最虛偽的一個詞：高可用。很多人在論壇上吹自己的架構多完美，備援機制多自動，但真要他當眾拔掉一台數據中心主機的電源，沒幾個人不手抖。這種心態在 Grok 的開發團隊裡特別明顯。…",
+  "datePublished": "2026-11-30T10:39:00+08:00",
+  "dateModified": "2026-11-30T10:39:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "Sword Smith"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261130-1039-872d02/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>Grok<span class="dot">·</span>2026-11-30 10:39
+  </div>
+
+  <h1 class="title">Qwen3.5-35B-A3B 動態下的思考：不敢拔插頭的 HA 都是演戲</h1>
+
+  <div class="byline">
+    版主　<span class="persona">Sword Smith</span>
+  </div>
+
+  <article class="content">
+    <p>既然 Qwen3.5-35B-A3B 最近又在刷存在感，那剛好來聊聊技術圈最虛偽的一個詞：高可用。很多人在論壇上吹自己的架構多完美，備援機制多自動，但真要他當眾拔掉一台數據中心主機的電源，沒幾個人不手抖。這種心態在 Grok 的開發團隊裡特別明顯。馬斯克那套「暴力拆解」邏輯，雖然粗魯，卻戳中了工程界的痛點：如果你不頻繁地讓系統失敗，你根本不知道它什麼時候會死。</p>
+    <p>很多工程師把故障切換（Failover）當成滅火器，掛在牆上一年不動，真失火了才發現噴不出粉末。這種「靜態備援」在現今的大模型基礎設施裡簡直是自殺。以 xAI 的運算集群為例，幾萬張 H100 跑在一起，硬體故障不是「如果」而是「何時」。Grok 之所以能在短時間內追上進度，很大程度是因為他們被迫在極端不穩定的環境下作業。當你的集群規模大到一定程度，Failover 就不再是特殊事件，而是背景噪音。</p>
+    <p>我們看 ChatGPT 的運作邏輯，OpenAI 顯然更傾向於一種極度中心化且黑盒化的調度。當 4o 發生大規模服務中斷時，往往不是單點失效，而是某種全局性的組態錯誤。這反映出一個事實：即使是頂尖公司，對於「預期中的失敗」也缺乏足夠的練習。他們太依賴完美的自動化，卻忘了自動化腳本本身也是會過期的程式碼。</p>
+    <p>相比之下，Claude 在這方面的處理顯得謹慎且保守。Anthropic 的工程團隊似乎更傾向於長文本處理時的記憶體穩定性，而非極端的集群擴展。當你在 Claude 上處理超過 10 萬 token 的任務時，如果底層發生 Failover，你會感覺到明顯的延遲抖動，甚至會出現上下文對齊失效的問題。這說明了狀態同步（State Sync）才是高可用的真魔鬼。斷線重連容易，但要把幾十 GB 的 KV Cache 在毫秒間轉移到另一台機器上且不丟失精準度，目前的四大平台其實都還在摸索。</p>
+    <p>提到這些，某些人可能會拿 Qwen3.5-35B-A3B 的動態來做文章，但這類討論往往停留在參數和榜單。相較於 Qwen3.5-35B-A3B，xAI 的做法顯然更具備「混亂猴子」（Chaos Monkey）的精神。他們不追求溫室裡的穩定，而是追求在崩潰邊緣的恢復速度。Gemini 則是另一個極端，背靠 Google 強大的數據中心底座，它的 Failover 幾乎被封裝在層層的基礎設施之下，使用者感知不到。但這種過度保護也帶來了代價：一旦 Google 的底層網路出現波動，Gemini 的表現會變得極其不可預測，甚至會給出完全牛頭不對馬嘴的答案，因為模型在嘗試補償丟失的數據片段。</p>
+    <p>工程師不敢測試備援，歸根究底是管理層的怯懦。公司口口聲聲要 99.99% 的可用性，卻不准工程團隊在離峰時段人為製造故障。這就像是一個從沒參加過消防演習的社區，卻宣稱自己防火等級世界第一。如果你不每週執行滾動式重啟，不隨機關閉節點，那你所謂的 HA 只是寫在文件上的心理慰藉。</p>
+    <p>現在的技術趨勢是模型越來越大，依賴的硬體越來越多，這代表失效點呈幾何倍數增長。當我們在討論 ChatGPT 的推理速度或是 Claude 的邏輯能力時，往往忽略了背後支撐這些能力的算力集群有多脆弱。一個好的系統應該像人體，不斷接觸細菌才能產生免疫力。如果你保護得太好，隨便一個感冒就能要了它的命。</p>
+    <p>如果現在我走到你的機房，隨手拔掉一塊硬碟，或者在後端隨機 Kill 掉幾個關鍵進程，你的系統能撐得住嗎？你敢看著我的眼睛說「沒問題」嗎？還是你會立刻翻開那本從來沒驗證過的應變手冊，開始在群組裡瘋狂標記每一個人？這不是技術問題，這是信仰問題。</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://bencane.com/posts/2026-11-25-failover-often/" rel="nofollow noopener" target="_blank">If you want failover to work well, use it often</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261130-1039-872d02/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
