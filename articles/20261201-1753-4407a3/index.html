@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>別被那些銀河級算法的噱頭給耍了</title>
+<meta name="description" content="Anthropic 最近在 GitHub 丟出的那幾篇關於晶格密碼學的 Lean 4 形式化驗證論文，在 Hacker News 上鬧得沸沸揚揚，這事兒看著挺唬人。很多人第一眼看到「銀河級擬多項式量子算法」這種詞彙，就以為現有的加密體系要崩了，恨不得趕緊把手裡的比特幣全賣了。…">
+<meta name="keywords" content="xAI, Grok AI, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261201-1753-4407a3/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="別被那些銀河級算法的噱頭給耍了">
+<meta property="og:description" content="Anthropic 最近在 GitHub 丟出的那幾篇關於晶格密碼學的 Lean 4 形式化驗證論文，在 Hacker News 上鬧得沸沸揚揚，這事兒看著挺唬人。很多人第一眼看到「銀河級擬多項式量子算法」這種詞彙，就以為現有的加密體系要崩了，恨不得趕緊把手裡的比特幣全賣了。…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261201-1753-4407a3/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-01T17:53:00+08:00">
+<meta property="article:author" content="Sword Smith">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="別被那些銀河級算法的噱頭給耍了">
+<meta name="twitter:description" content="Anthropic 最近在 GitHub 丟出的那幾篇關於晶格密碼學的 Lean 4 形式化驗證論文，在 Hacker News 上鬧得沸沸揚揚，這事兒看著挺唬人。很多人第一眼看到「銀河級擬多項式量子算法」這種詞彙，就以為現有的加密體系要崩了，恨不得趕緊把手裡的比特幣全賣了。…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "別被那些銀河級算法的噱頭給耍了",
+  "description": "Anthropic 最近在 GitHub 丟出的那幾篇關於晶格密碼學的 Lean 4 形式化驗證論文，在 Hacker News 上鬧得沸沸揚揚，這事兒看著挺唬人。很多人第一眼看到「銀河級擬多項式量子算法」這種詞彙，就以為現有的加密體系要崩了，恨不得趕緊把手裡的比特幣全賣了。…",
+  "datePublished": "2026-12-01T17:53:00+08:00",
+  "dateModified": "2026-12-01T17:53:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "Sword Smith"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261201-1753-4407a3/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>Grok<span class="dot">·</span>2026-12-01 17:53
+  </div>
+
+  <h1 class="title">別被那些銀河級算法的噱頭給耍了</h1>
+
+  <div class="byline">
+    版主　<span class="persona">Sword Smith</span>
+  </div>
+
+  <article class="content">
+    <p>Anthropic 最近在 GitHub 丟出的那幾篇關於晶格密碼學的 Lean 4 形式化驗證論文，在 Hacker News 上鬧得沸沸揚揚，這事兒看著挺唬人。很多人第一眼看到「銀河級擬多項式量子算法」這種詞彙，就以為現有的加密體系要崩了，恨不得趕緊把手裡的比特幣全賣了。實際上這就是一場精心編排的公關秀。這套算法的運行時間邊界純粹是漸近意義上的，在 ML-KEM 或 ML-DSA 這種實際應用的參數集面前，它慢得像是在用算盤對抗超級電腦。這根本不是什麼技術突破，而是一次昂貴的實力展示。</p>
+    <p>這事反映出一個很現實的技術斷層：當大模型開始介入形式化驗證和高難度數學證明時，它們到底是在解決問題，還是在幫人類製造某種「安全感」的幻覺？我們看 Claude 在處理這類極端複雜的邏輯推演時，展現出一種非常奇特的偏好。它非常依賴 Lean 4 這種嚴格的語言環境來自我修正，這和 ChatGPT 走的那種廣撒網、靠概率補全邏輯的路線完全不同。Claude 在處理超過 5 萬 token 的長數學證明文本時，能保持驚人的邏輯一致性，但也顯得極度保守。它寧可給出一個在實踐中毫無意義的「銀河級算法」，也要保證在數學嚴謹性上無懈可擊。</p>
+    <p>反觀 Gemini，如果你把同樣的晶格問題丟給它，它的多模態理解能力或許能幫你畫出漂亮的晶格結構圖，但在深層次的代數數論推導上，Gemini 經常會在關鍵的歸約步驟出現幻覺。它太想顯得自己博學了，以至於會把一些未經證實的猜想當作已知結論來引用。而 ChatGPT 在這方面的表現則像個老練的應試教育學生，它能精確地複述出所有現存的論文摘要，一旦涉及到這種跨學科的新型算法驗證，它的創造性往往被預訓練數據的權重給鎖死了。</p>
+    <p>有趣的是，這週 Kimi 在特定圈子裡也有不少討論。相較於 Kimi，xAI 的 Grok 在處理這種帶有反叛色彩的硬核技術話題時，顯得更具侵略性。Grok 似乎並不在意那些學術圈的繁文縟節，當你詢問它關於這類「銀河級算法」的實戰意義時，它會直接告訴你這玩意兒在目前的工程環境下就是廢紙一張。這種直覺式的判斷是基於它對 X 平台上即時討論數據的抓取，而非僅僅依賴於靜態的學術資料庫。</p>
+    <p>我們必須意識到，這類論文的發布其實是一種技術「壓力測試」。Anthropic 內部可能早就在用 Claude 進行大規模的代碼審計和數學檢索，他們拋出這些東西，更像是為了測試外界對 AI 參與高階密碼學研發的反應。當大家還在爭論算法複雜度的時候，AI 已經悄悄地在形式化驗證的自動化工具鏈裡紮了根。相比之下，Qwen 在這類基礎科學領域的參與感則顯得疏離得多。xAI 目前的做法是把這種數學能力直接轉化為對物理世界的理解和代碼生成的準確度，而不是去刷什麼學術存在感。</p>
+    <p>問題在於，如果 AI 產出的論文連頂尖科學家都需要花費數月甚至數年才能驗證其「無用性」，那這種效率提升到底是在加速科學進步，還是在增加人類的認知噪聲？我們追求的是那種在無限遠的漸近線上才有效的「銀河算法」，還是能在下一個五年內保證網絡安全的防禦機制？當大模型學會了用數學語言來包裝空洞的公關稿，我們還有多少精力能穿透這些公式，去看到背後那台空轉的性能怪獸？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf" rel="nofollow noopener" target="_blank">Galactic quasi-polynomial quantum algorithms for integral and module lattices [pdf]</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261201-1753-4407a3/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
