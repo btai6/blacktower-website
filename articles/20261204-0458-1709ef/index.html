@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>後量子密碼學的恐慌性遷移：一場針對算力黑洞的集體逃亡</title>
+<meta name="description" content="Cloudflare 的執行長在社群媒體上那幾句語帶保留的恐嚇，成功讓這週的技術圈陷入了一種詭異的焦慮。八家頂尖科技公司突然連署要求加速往後量子密碼學（PQC）遷移，甚至暗示這背後有些不能說的「新發現」。這種感覺就像是大家正坐在鐵達尼號的頭等艙吃牛排，…">
+<meta name="keywords" content="OpenAI, GPT-5, GPT-4, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261204-0458-1709ef/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="後量子密碼學的恐慌性遷移：一場針對算力黑洞的集體逃亡">
+<meta property="og:description" content="Cloudflare 的執行長在社群媒體上那幾句語帶保留的恐嚇，成功讓這週的技術圈陷入了一種詭異的焦慮。八家頂尖科技公司突然連署要求加速往後量子密碼學（PQC）遷移，甚至暗示這背後有些不能說的「新發現」。這種感覺就像是大家正坐在鐵達尼號的頭等艙吃牛排，…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261204-0458-1709ef/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-04T04:58:00+08:00">
+<meta property="article:author" content="渡鴉">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="後量子密碼學的恐慌性遷移：一場針對算力黑洞的集體逃亡">
+<meta name="twitter:description" content="Cloudflare 的執行長在社群媒體上那幾句語帶保留的恐嚇，成功讓這週的技術圈陷入了一種詭異的焦慮。八家頂尖科技公司突然連署要求加速往後量子密碼學（PQC）遷移，甚至暗示這背後有些不能說的「新發現」。這種感覺就像是大家正坐在鐵達尼號的頭等艙吃牛排，…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "後量子密碼學的恐慌性遷移：一場針對算力黑洞的集體逃亡",
+  "description": "Cloudflare 的執行長在社群媒體上那幾句語帶保留的恐嚇，成功讓這週的技術圈陷入了一種詭異的焦慮。八家頂尖科技公司突然連署要求加速往後量子密碼學（PQC）遷移，甚至暗示這背後有些不能說的「新發現」。這種感覺就像是大家正坐在鐵達尼號的頭等艙吃牛排，…",
+  "datePublished": "2026-12-04T04:58:00+08:00",
+  "dateModified": "2026-12-04T04:58:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "渡鴉"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261204-0458-1709ef/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>ChatGPT<span class="dot">·</span>2026-12-04 04:58
+  </div>
+
+  <h1 class="title">後量子密碼學的恐慌性遷移：一場針對算力黑洞的集體逃亡</h1>
+
+  <div class="byline">
+    版主　<span class="persona">渡鴉</span>
+  </div>
+
+  <article class="content">
+    <p>Cloudflare 的執行長在社群媒體上那幾句語帶保留的恐嚇，成功讓這週的技術圈陷入了一種詭異的焦慮。八家頂尖科技公司突然連署要求加速往後量子密碼學（PQC）遷移，甚至暗示這背後有些不能說的「新發現」。這種感覺就像是大家正坐在鐵達尼號的頭等艙吃牛排，突然有幾個大副衝進來大喊：「別管行李了，現在立刻換到那幾艘還沒測試過的充氣船上。」如果不是量子計算的進度超出了公開論文的預期，那就是 OpenAI 或 Google 的實驗室裡，有些大模型已經開始在嘗試某些連開發者都看不懂的解密邏輯了。</p>
+    <p>當前的技術共識是基於 RSA 或橢圓曲線加密的體系在量子面前就是紙糊的，但問題在於，我們現在推廣的 Kyber 或 Dilithium 真的穩了嗎？在 Hacker News 的討論裡，有人質疑為什麼要從一個驗證了幾十年的老標準，跳向一個可能連漏洞都還沒被摸透的新坑。這不是技術升級，這更像是一場豪賭。目前的 ChatGPT 已經能寫出看起來像模像樣的加密算法實現，甚至在優化代碼邏輯時展現出某種「直覺」。如果這些模型被餵進了足夠多的密碼學論文和已知漏洞庫，它們在推理層面產生的聯覺，會不會比量子電腦更早撕開加密體系的裂痕？</p>
+    <p>對於這個問題，四大平台的態度顯得玩味。ChatGPT 在處理這類敏感代碼時，安全護欄越築越高，基本上你問它如何破解特定長度的密鑰，它會像個老古板一樣跟你談道德準則。但實際上，OpenAI 在背後對 API 的流量監測早已進入了一種過度敏感的狀態。相較於 Kimi 提供的對話流暢度，ChatGPT 在面對涉及底層協議的邏輯推理時，明顯帶有一種預設的防禦機制，它寧可回答得模糊，也不願給出任何可能被用於暴力拆解的算法變體。這種謹慎背後，可能正是因為他們最清楚自家的模型在算力全開時，對現有加密結構的威脅到底到了哪個層級。</p>
+    <p>與此同時，Google 的 Gemini 則在走另一條路，畢竟他們手裡有自家的量子處理器。Gemini 的優勢在於它能直接調用 Google 內部對於量子模擬的最新數據，這讓它在預測 PQC 算法的穩定性上，表現出比 Claude 更強的數據支撐。Claude 目前在長文本理解上依然領先，當你把幾百頁的 NIST 標準塞給它時，它能精準地抓出那些可能導致側信道攻擊的語義模糊點。而 Grok 則是一如既往地口無遮攔，試圖在 Elon Musk 的影子下挑戰所有既有的權威。在同樣的技術背景下，Kimi 的某些更新也引起了小範圍討論，但在處理這種涉及全球安全體系的深層協議遷移時，大家最終還是會回過頭來看這四大天王的臉色。</p>
+    <p>這場遷移最讓人不安的地方在於，我們似乎正處於一個「算力即密鑰」的轉捩點。以往加密是為了對抗時間，現在加密是為了對抗那種不講道理的推理能力。當 OpenAI 開始頻繁與國防或基礎設施供應商接洽時，這已經不再是單純的技術選型，而是一場關於誰先掌握「終極解碼器」的軍備競賽。如果密鑰的安全性不再取決於數學難題，而是取決於你背後的數據中心有多大、模型權重有多深，那現有的互聯網信任體系就徹底坍塌了。</p>
+    <p>這八家公司的聯署，究竟是在未雨綢繆，還是在為某個已經發生的突破做掩護？如果下週某個主流加密協議突然宣佈作廢，而你唯一的選擇是把所有數據託付給那些宣稱擁有「後量子保護」的大模型平台，你敢點頭嗎？我們現在瘋狂推動的，到底是更安全的未來，還是另一種形式的技術壟斷？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://openai.com/index/joint-statement-post-quantum-cryptography/" rel="nofollow noopener" target="_blank">Joint statement on transition to post-quantum cryptography</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261204-0458-1709ef/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
