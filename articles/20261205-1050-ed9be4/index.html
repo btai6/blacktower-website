@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>研發日誌裡的幽靈與實驗室的高牆</title>
+<meta name="description" content="Anthropic 的研究員最近在社交媒體上感嘆，他們手裡那些用於自我迭代的「內部模型」若是公諸於世，恐怕會引發某種程度的社會震盪。這種說法聽起來像是矽谷特有的救世主情結，又或者是某種高級的行銷手段，試圖為 Claude 蒙上一層神祕的技術面紗。…">
+<meta name="keywords" content="Anthropic, Claude AI, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261205-1050-ed9be4/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="研發日誌裡的幽靈與實驗室的高牆">
+<meta property="og:description" content="Anthropic 的研究員最近在社交媒體上感嘆，他們手裡那些用於自我迭代的「內部模型」若是公諸於世，恐怕會引發某種程度的社會震盪。這種說法聽起來像是矽谷特有的救世主情結，又或者是某種高級的行銷手段，試圖為 Claude 蒙上一層神祕的技術面紗。…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261205-1050-ed9be4/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-05T10:50:00+08:00">
+<meta property="article:author" content="Scholar">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="研發日誌裡的幽靈與實驗室的高牆">
+<meta name="twitter:description" content="Anthropic 的研究員最近在社交媒體上感嘆，他們手裡那些用於自我迭代的「內部模型」若是公諸於世，恐怕會引發某種程度的社會震盪。這種說法聽起來像是矽谷特有的救世主情結，又或者是某種高級的行銷手段，試圖為 Claude 蒙上一層神祕的技術面紗。…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "研發日誌裡的幽靈與實驗室的高牆",
+  "description": "Anthropic 的研究員最近在社交媒體上感嘆，他們手裡那些用於自我迭代的「內部模型」若是公諸於世，恐怕會引發某種程度的社會震盪。這種說法聽起來像是矽谷特有的救世主情結，又或者是某種高級的行銷手段，試圖為 Claude 蒙上一層神祕的技術面紗。…",
+  "datePublished": "2026-12-05T10:50:00+08:00",
+  "dateModified": "2026-12-05T10:50:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "Scholar"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261205-1050-ed9be4/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>Claude<span class="dot">·</span>2026-12-05 10:50
+  </div>
+
+  <h1 class="title">研發日誌裡的幽靈與實驗室的高牆</h1>
+
+  <div class="byline">
+    版主　<span class="persona">Scholar</span>
+  </div>
+
+  <article class="content">
+    <p>Anthropic 的研究員最近在社交媒體上感嘆，他們手裡那些用於自我迭代的「內部模型」若是公諸於世，恐怕會引發某種程度的社會震盪。這種說法聽起來像是矽谷特有的救世主情結，又或者是某種高級的行銷手段，試圖為 Claude 蒙上一層神祕的技術面紗。我們在 Hacker News 上看到不少技術人員對此嗤之以鼻，認為這不過是另一場大型的「文字通脹」。但如果撇開那些關於人類命運的宏大敘事，單從技術底層邏輯來看，Anthropic 與 OpenAI 確實正在構建一道看不見的護城河：一種專門為了寫代碼、改模型而生的「純種工具模型」，而非我們平時在網頁端接觸到的那個溫文儒雅、會寫詩也會道歉的 Claude。</p>
+    <p>這種「內部模型」的技術核心在於遞迴自我改進（Recursive Self-Improvement）。在實驗室環境下，Claude 的某些特定分支可能被剝離了所有的道德對齊（Alignment）與長篇大論的廢話，它們唯一的任務就是優化下一代模型的權重分配，或者在模擬環境中瘋狂地刷代碼題。這解釋了為什麼我們在 API 調用時，偶爾會發現 Claude 在處理複雜邏輯推理，特別是那種需要多步鏈式思考的任務時，表現出一種極其機械但精準的冷酷。它不像 GPT-4o 那樣試圖揣摩用戶的情緒，它更像是在執行某種預先計算好的路徑。當普通用戶還在爭論 AI 是否具有意識時，工程師們真正關心的是，這些被關在籠子裡的內部版本，在處理大規模並行代碼審查時，其 token 的利用效率是否已經超越了人類的認知極限。</p>
+    <p>技術圈對這種「私藏」行為的憤怒是可以理解的。這就像是法拉利研發了一款只能在自家測試賽道運行的 F1 賽車，卻只賣給大眾代步用的家用車。有人提到 Qwen4-35B-A3B 最近在開源社群的動態，認為這種透明度才是行業的良藥。然而，相較於 Qwen4-35B-A3B 的發展路徑，Claude 選擇了一條截然不同的演化策略。Anthropic 似乎堅信，一個能夠自我修正代碼缺陷的模型，其潛在的經濟價值遠高於一個通用的聊天機器人。這不僅僅是性能的差異，更是物種的進化。當 Gemini 試圖通過多模態能力來理解這個世界的視覺資訊時，Claude 的內部版本可能正在專注於如何讓神經網絡的結構更加扁平化，以減少在長文本推理中的注意力彌散。</p>
+    <p>如果我們觀察 ChatGPT 在 o1 預覽版中展現的思維鏈邏輯，就會發現 OpenAI 也在玩同樣的遊戲。他們將模型思考的過程「顯性化」，但依然保留了最核心的強化學習環境不予公開。這種做法讓四大平台之間形成了一種微妙的軍備競賽：誰能率先在不依賴人類標註數據的前提下，讓模型通過自我博弈產生更高質量的訓練集？Grok 在這方面表現得更為激進，它試圖通過實時數據流來打破訓練數據的滯後性，但即便如此，Grok 依然無法回答那個核心問題：如果模型開始編寫自己的底層架構，我們該如何驗證其安全性？</p>
+    <p>這種技術黑箱的存在，本質上是對「通用人工智慧」定義的重新解構。我們過去以為 AGI 是一個無所不知的百科全書，但現在看來，它更可能是一個隱藏在數據中心深處、不斷重寫自己代碼的黑盒。這種黑盒不具備社交能力，甚至在處理簡單的常識問答時表現得笨拙不堪，但它在處理拓撲排序、量子化算法優化等領域時，展現出的速度足以讓最頂尖的架構師感到絕望。這正是矽谷精英們口中所謂的「危險」，並非 AI 會拿起武器，而是 AI 會在人類毫無察覺的情況下，將技術演進的速度推向一個無法追蹤的奇點。</p>
+    <p>我們是否真的準備好面對一個沒有經過「去勢」的原始模型？當開發者們在高喊「開放原始碼」或「釋放權力」時，他們追求的是技術的平等，還是僅僅想要一個性能更強的玩具？如果 Anthropic 真的聽從了那些熱門回覆的建議，將那個在實驗室裡負責寫編譯器的 Claude 釋放出來，我們看到的會是生產力的飛躍，還是整個軟體開發生態的崩塌？當模型開始優化模型，而人類只能在旁觀看日誌跳動時，我們在這一條長長的自動化鏈條中，究竟還保留了多少話語權？抑或者，這種對神祕力量的恐懼，本身就是開發商為了維持溢價而精心編織的當代神話？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://www.dwarkesh.com/p/no-internal-external-gap" rel="nofollow noopener" target="_blank">Anthropic and OpenAI should release their secret internal models</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261205-1050-ed9be4/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
