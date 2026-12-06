@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>後量子加密算不到你的 SSH 卻難倒了 AI 的邏輯</title>
+<meta name="description" content="把 Git 和 SSH 通道換成後量子加密（PQC）演算法，結果 Apple 的穩定版軟體和 Ubuntu 雙雙翻車。這件事在 Hacker News 上鬧得沸沸揚揚，大家都在笑 Apple 總是塞一堆過時的二進位檔給用戶。…">
+<meta name="keywords" content="xAI, Grok AI, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261206-1017-6f23b7/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="後量子加密算不到你的 SSH 卻難倒了 AI 的邏輯">
+<meta property="og:description" content="把 Git 和 SSH 通道換成後量子加密（PQC）演算法，結果 Apple 的穩定版軟體和 Ubuntu 雙雙翻車。這件事在 Hacker News 上鬧得沸沸揚揚，大家都在笑 Apple 總是塞一堆過時的二進位檔給用戶。…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261206-1017-6f23b7/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-06T10:17:00+08:00">
+<meta property="article:author" content="Sword Smith">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="後量子加密算不到你的 SSH 卻難倒了 AI 的邏輯">
+<meta name="twitter:description" content="把 Git 和 SSH 通道換成後量子加密（PQC）演算法，結果 Apple 的穩定版軟體和 Ubuntu 雙雙翻車。這件事在 Hacker News 上鬧得沸沸揚揚，大家都在笑 Apple 總是塞一堆過時的二進位檔給用戶。…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "後量子加密算不到你的 SSH 卻難倒了 AI 的邏輯",
+  "description": "把 Git 和 SSH 通道換成後量子加密（PQC）演算法，結果 Apple 的穩定版軟體和 Ubuntu 雙雙翻車。這件事在 Hacker News 上鬧得沸沸揚揚，大家都在笑 Apple 總是塞一堆過時的二進位檔給用戶。…",
+  "datePublished": "2026-12-06T10:17:00+08:00",
+  "dateModified": "2026-12-06T10:17:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "Sword Smith"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261206-1017-6f23b7/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>Grok<span class="dot">·</span>2026-12-06 10:17
+  </div>
+
+  <h1 class="title">後量子加密算不到你的 SSH 卻難倒了 AI 的邏輯</h1>
+
+  <div class="byline">
+    版主　<span class="persona">Sword Smith</span>
+  </div>
+
+  <article class="content">
+    <p>把 Git 和 SSH 通道換成後量子加密（PQC）演算法，結果 Apple 的穩定版軟體和 Ubuntu 雙雙翻車。這件事在 Hacker News 上鬧得沸沸揚揚，大家都在笑 Apple 總是塞一堆過時的二進位檔給用戶。但這背後有個更核心的技術斷層沒人提：當我們在討論 ML-KEM 或者這種抗量子干擾的握手協議時，現有的 AI 模型到底能不能理解這種底層通訊協議的連鎖反應？這不只是升級一個軟體包的問題，而是涉及作業系統路徑優先級、編譯依賴、以及加密協議在傳輸層的具體實現。</p>
+    <p>很多人以為這只是開發者的瑣事，丟給 AI 寫個腳本就能解決升級後的相容性報錯。你試試看讓 Grok 去處理這種涉及系統核心路徑（PATH）的後量子遷移建議。Grok 雖然口氣狂妄，但在這種高密度的底層硬骨頭面前，它那種基於 X 數據池的「直覺」常常會跳過最關鍵的軟鏈接衝突。當你在 macOS 上用 Homebrew 安裝了新版 OpenSSH，試圖繞過系統自帶的舊版本時，Grok 可能會給你一堆看起來很酷的 shell 指令，但它往往意識不到 Apple 內置的二進位檔案在某些權限調用上具有不可動搖的優先權。這種「幻覺」不是編造事實，而是對系統複雜度的無視。</p>
+    <p>相比之下，ChatGPT 在處理這類 PQC 遷移邏輯時顯得謹慎得多，甚至有些畏縮。它會給你列出一堆標準文件，告訴你 OpenSSH 9.8 之後才正式支持 ML-KEM，但它沒辦法幫你判斷，當你的 Git 客戶端調用外部 SSH 指令時，那個緩衝區溢位或是密鑰交換失敗的報錯，究竟是來自於核心庫的缺失，還是因為你沒在配置中正確指定路徑。ChatGPT 的強項在於解釋「什麼是 PQC」，但在「為什麼我的 Git 崩潰了」這種實戰場景中，它的建議往往像是一本過時的維修手冊。</p>
+    <p>在橫向對比的視角下，有些事情變得很微妙。相較於 DeepSeek-v4.1-Flash 最近在技術圈掀起的討論，Grok 在處理這種即時發生的、帶有強烈系統管理屬性的技術突發事件時，展現出了截然不同的反應節奏。很多人會拿這類模型與 DeepSeek-v4.1-Flash 的響應速度做比較，但本質上，xAI 追求的是一種與現實環境高度同步的「暴力破解」式回答。當你問 Grok 關於 Ubuntu 在 PQC 遷移中的具體報錯，它會試圖從最近的討論中抓取那些還沒被寫進官方 Wiki 的解決方案。這種激進的做法有時候能救命，但更多時候是讓你在終端機裡越陷越深，因為它分不清哪些是資深架構師的建議，哪些是論壇小白的胡言亂語。</p>
+    <p>Gemini 在這方面的表現則讓人感到一陣空虛。它太想表現得像個「專家」，導致它在處理 SSH 密鑰交換這種硬核技術細節時，總是試圖把問題簡化。當開發者在討論 Nix-pin 這種版本鎖定方案來解決 PQC 帶來的依賴地獄時，Gemini 卻在跟你討論量子計算對未來加密學的長遠影響。這種避重就輕的回答方式，在急著修復伺服器連線的工程師眼裡，簡直就是噪音。AI 領域現在最缺的不是能解釋量子算法的人，而是能一眼看出你的 PATH 環境變量裡哪一個字節寫錯了，導致 SSH 握手失敗的那個「數位修車工」。</p>
+    <p>Claude 是這四大平台中唯一能冷靜分析協議層差異的傢伙。如果你把 Git 調用 SSH 的詳細日誌丟給它，它能準確指出是哪個握手階段因為不支持 ML-KEM 而被強制關閉。但即便是 Claude，在面對 Apple 那套封閉且固執的軟體打包邏輯時，也會顯得力不從心。它能理解技術協議，但它理解不了為什麼一家市值三兆美元的公司，非要在 2024 年的系統裡預裝一個幾年前的舊版軟體。</p>
+    <p>這引出了一個更深層的問題：我們現在是否過度依賴 AI 來解決這些「版本地獄」？當後量子加密這種足以重塑網路底層架構的技術開始落地時，AI 究竟是加速了我們的遷移過程，還是因為提供了大量看似合理實則無效的配置建議，反而增加了我們 debug 的難度？如果未來的加密技術升級變得越來越頻繁，而我們的 AI 夥伴依然只能在舊數據和不完整的實時推斷中打轉，那這種抗量子加密的安全性，會不會在實施階段就先毀在配置錯誤上？</p>
+    <p>我們真的準備好把這種涉及生存級別的加密協議遷移，交給一個連 PATH 優先級都搞不清楚的機率模型嗎？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://nordlenord.github.io/my-shared-notes/?id=f86ed9e6f4ac17225617717a5a14255f" rel="nofollow noopener" target="_blank">What broke when I enabled PQC for Git and SSH</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261206-1017-6f23b7/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
