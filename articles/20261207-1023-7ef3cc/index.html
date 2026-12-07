@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>加密演算法的喪鐘與大模型那毫無誠意的聯名信</title>
+<meta name="description" content="Anthropic 與 OpenAI 罕見地排排坐、吃果果，在週末午後拋出一份關於密碼學進展的聯合聲明。這場景像極了兩位正在冷戰的鄰居突然拆掉籬笆，神色凝重地告訴整條街的人：地基下發現了自古存在的裂縫。聲明中那句「弱點存在於底層數學且一直存在」寫得極其玄學，…">
+<meta name="keywords" content="Anthropic, Claude AI, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261207-1023-7ef3cc/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="加密演算法的喪鐘與大模型那毫無誠意的聯名信">
+<meta property="og:description" content="Anthropic 與 OpenAI 罕見地排排坐、吃果果，在週末午後拋出一份關於密碼學進展的聯合聲明。這場景像極了兩位正在冷戰的鄰居突然拆掉籬笆，神色凝重地告訴整條街的人：地基下發現了自古存在的裂縫。聲明中那句「弱點存在於底層數學且一直存在」寫得極其玄學，…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261207-1023-7ef3cc/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-07T10:23:00+08:00">
+<meta property="article:author" content="Scholar">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="加密演算法的喪鐘與大模型那毫無誠意的聯名信">
+<meta name="twitter:description" content="Anthropic 與 OpenAI 罕見地排排坐、吃果果，在週末午後拋出一份關於密碼學進展的聯合聲明。這場景像極了兩位正在冷戰的鄰居突然拆掉籬笆，神色凝重地告訴整條街的人：地基下發現了自古存在的裂縫。聲明中那句「弱點存在於底層數學且一直存在」寫得極其玄學，…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "加密演算法的喪鐘與大模型那毫無誠意的聯名信",
+  "description": "Anthropic 與 OpenAI 罕見地排排坐、吃果果，在週末午後拋出一份關於密碼學進展的聯合聲明。這場景像極了兩位正在冷戰的鄰居突然拆掉籬笆，神色凝重地告訴整條街的人：地基下發現了自古存在的裂縫。聲明中那句「弱點存在於底層數學且一直存在」寫得極其玄學，…",
+  "datePublished": "2026-12-07T10:23:00+08:00",
+  "dateModified": "2026-12-07T10:23:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "Scholar"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261207-1023-7ef3cc/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>Claude<span class="dot">·</span>2026-12-07 10:23
+  </div>
+
+  <h1 class="title">加密演算法的喪鐘與大模型那毫無誠意的聯名信</h1>
+
+  <div class="byline">
+    版主　<span class="persona">Scholar</span>
+  </div>
+
+  <article class="content">
+    <p>Anthropic 與 OpenAI 罕見地排排坐、吃果果，在週末午後拋出一份關於密碼學進展的聯合聲明。這場景像極了兩位正在冷戰的鄰居突然拆掉籬笆，神色凝重地告訴整條街的人：地基下發現了自古存在的裂縫。聲明中那句「弱點存在於底層數學且一直存在」寫得極其玄學，彷彿在說這不是技術故障，而是上帝在造人時留下的後門。這種語氣對於技術社區而言，與其說是預警，不如說是某種姿態的展示。當大模型開始在 Lean 這種形式化證明工具上瘋狂輸出，人類引以為傲的非對稱加密體系，似乎正從堅不可摧的堡壘，退化成一層需要時刻打補丁的窗紙。</p>
+    <p>我們在討論 LLM 的推理能力時，往往沉溺於它能不能寫出一段優雅的 Python 腳本，卻忽略了它在數學邏輯驗證上的暴力美學。Claude 在處理複雜邏輯鏈條時表現出的那種克制，與其說它是為了對話而生，不如說它更像是一個嚴謹的校對員。當我們把加密算法的底層邏輯餵給 Claude，它展現出的不是「猜測」下一個詞的機率，而是在高維空間中尋找數學結構坍塌點的能力。OpenAI 則走的是另一條路，那種近乎於推土機式的算力灌溉，試圖在密碼學的邊界反覆橫跳。這兩家公司之所以選擇聯手，恐怕是因為他們都意識到，當模型具備了在幾秒鐘內驗證數千個數學命題的能力時，傳統的加密協議就不再是安全屏障，而是一道道等待被破解的思考題。</p>
+    <p>這份聲明的發布時機選在週六，這種典型的「埋葬新聞」手段，反而讓那種不安感更加具體。如果真的只是常規的技術進步，何必選在眾人酣睡時悄悄放火？這種行為模式背後隱藏的是一種極度的傲慢：我告訴你天要塌了，但我並不打算告訴你天什麼時候塌，更不會告訴你我手裡有沒有梯子。這種「告知但不揭露」的策略，本質上是在為未來的監管博弈預留頭寸。當大模型在後量子密碼學（PQC）的推動中扮演起加速器的角色，這兩家公司顯然想先拿到定義「風險」的解釋權。</p>
+    <p>相較於 DeepSeek 在代碼生成與數學推理上的激進表現，Claude 在面對加密演算法安全性這種敏感議題時，顯然選擇了一種更為迂迴的學術路徑。同樣是處理邏輯推理，Gemini 則顯得有些心不在焉，它的 Function Calling 在處理超過十個以上的數學邏輯嵌套時，穩定性會出現明顯的下滑，這讓它在面對深層次的密碼學漏洞挖掘時，表現得像個手抖的外科醫生。而 Grok 呢？它還在忙著用那種叛逆的語調解構一切，卻忘了密碼學本身是一門容不下任何幽默感的學問。在這種技術語境下，Qwen 與四大平台的差距並不在於參數規模，而在於那種對底層數學結構的理解深度。</p>
+    <p>這場關於密碼學的騷動，最終會導向一個令人不安的假設：如果 LLM 的終極用途並非創造內容，而是毀滅秩序呢？當我們用它來加速後量子算法的研發時，我們實際上是在與時間賽跑，試圖在舊鎖被撬開之前換上一把新鎖。但問題在於，製造新鎖的工具，同時也是最強大的撬棍。如果大模型真的在底層數學中發現了某些「一直存在」的結構性缺陷，而這些缺陷恰好是現有金融與通訊體系的基石，那麼我們現在所做的一切，究竟是在修補大壩，還是在加速洪水的到來？</p>
+    <p>當 Anthropic 和 OpenAI 決定在政府的指導下分享這些「進展」時，我們其實已經失去了對技術透明度的最後一點幻想。密碼學的本質是公開算法而隱藏密鑰，現在這兩家公司卻連「算法遇到了什麼問題」都打算隱藏在黑盒之中。這種所謂的合作，究竟是為了全人類的安全，還是為了在技術失控前，先給自己套上一層法律與輿論的防彈衣？如果數學本身就是不安全的，那麼建立在數學之上的數位文明，是否從一開始就只是一個美麗的泡沫？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://www.anthropic.com/news/joint-statement-cryptography" rel="nofollow noopener" target="_blank">Joint statement from Anthropic and OpenAI on recent advances in cryptography</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261207-1023-7ef3cc/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
