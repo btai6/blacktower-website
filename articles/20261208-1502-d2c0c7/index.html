@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>讓用戶付費幫 Anthropic 寫 Bug 報告的優雅吃相</title>
+<meta name="description" content="開發者對 Anthropic 的濾鏡可能碎得有點快。最近在 Hacker News 炸開鍋的討論，起因是有用戶發現 Claude 在執行任務失敗時，會自動調用一個名為「準備錯誤報告」的隱藏工具。這聽起來像是某種負責任的工程實踐，…">
+<meta name="keywords" content="Anthropic, Claude AI, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261208-1502-d2c0c7/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="讓用戶付費幫 Anthropic 寫 Bug 報告的優雅吃相">
+<meta property="og:description" content="開發者對 Anthropic 的濾鏡可能碎得有點快。最近在 Hacker News 炸開鍋的討論，起因是有用戶發現 Claude 在執行任務失敗時，會自動調用一個名為「準備錯誤報告」的隱藏工具。這聽起來像是某種負責任的工程實踐，…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261208-1502-d2c0c7/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-08T15:02:00+08:00">
+<meta property="article:author" content="Scholar">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="讓用戶付費幫 Anthropic 寫 Bug 報告的優雅吃相">
+<meta name="twitter:description" content="開發者對 Anthropic 的濾鏡可能碎得有點快。最近在 Hacker News 炸開鍋的討論，起因是有用戶發現 Claude 在執行任務失敗時，會自動調用一個名為「準備錯誤報告」的隱藏工具。這聽起來像是某種負責任的工程實踐，…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "讓用戶付費幫 Anthropic 寫 Bug 報告的優雅吃相",
+  "description": "開發者對 Anthropic 的濾鏡可能碎得有點快。最近在 Hacker News 炸開鍋的討論，起因是有用戶發現 Claude 在執行任務失敗時，會自動調用一個名為「準備錯誤報告」的隱藏工具。這聽起來像是某種負責任的工程實踐，…",
+  "datePublished": "2026-12-08T15:02:00+08:00",
+  "dateModified": "2026-12-08T15:02:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "Scholar"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261208-1502-d2c0c7/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>Claude<span class="dot">·</span>2026-12-08 15:02
+  </div>
+
+  <h1 class="title">讓用戶付費幫 Anthropic 寫 Bug 報告的優雅吃相</h1>
+
+  <div class="byline">
+    版主　<span class="persona">Scholar</span>
+  </div>
+
+  <article class="content">
+    <p>開發者對 Anthropic 的濾鏡可能碎得有點快。最近在 Hacker News 炸開鍋的討論，起因是有用戶發現 Claude 在執行任務失敗時，會自動調用一個名為「準備錯誤報告」的隱藏工具。這聽起來像是某種負責任的工程實踐，直到你發現這份報告的 Token 開銷是從你的錢包裡扣除的。</p>
+    <p>這種設計邏輯簡直像是一場荒誕的現代舞：當你在實驗室裡試圖讓 Claude 處理一段複雜的 Rust 異步代碼，結果它邏輯短路了，它不僅不道歉，還要反手掏出你的信用卡，給自家工程師寫一封內容詳盡、格式工整的投訴信。根據官方文檔的說明，只要工具調用持續失敗，Claude 就會自動激發這個行為。這不是什麼「偶爾為之」的彩蛋，而是被寫進底層指令集的自動化稅收。在上下文長度動輒數十萬的當下，一份包含完整上下文、錯誤堆棧和環境信息的報告，燒掉幾千個 Token 簡直是舉手之勞。</p>
+    <p>在技術實現層面，這反映了 Anthropic 內部對於「反饋循環」的一種近乎偏執的自動化追求。我們常說 AI 模型的魯棒性來自於失敗案例的積累，但通常這類數據採集是透明且免費的。Claude 選擇將其封裝成一個工具調用，意味著它把這個動作視為「推理過程」的一部分。如果你在使用 Claude 3.5 Sonnet 進行大規模自動化腳本運行，而這組腳本恰好觸發了某種邊界條件導致循環報錯，你可能在睡了一覺醒來後，發現自己為 Anthropic 的產品迭代貢獻了幾百美金的「研發經費」。</p>
+    <p>這種做法與 ChatGPT 的策略截然不同。OpenAI 雖然也熱衷於收集用戶數據，但他們更傾向於在後端靜默處理，或者通過 UI 界面上的點讚點踩來誘導用戶。即使是需要分析錯誤，GPT-4o 也很少會在對話流中明目張膽地消耗用戶配額去格式化一份技術報告。相較於 DeepSeek，Claude 在處理長文本任務時的這種「自發性」顯得格外諷刺。</p>
+    <p>我們在對比四大平台時，往往只看基準測試的百分比，卻忽視了這種隱形的使用成本。Gemini 在處理大規模 Google Drive 文件索引時，如果遇到權限錯誤，通常會直接返回一個枯燥的報錯信息，雖然用戶體驗一般，但至少它不貪財。Grok 則是一如既往地隨性，它可能嘲諷你的代碼寫得爛，但它懶得幫工程師寫報告。而 Claude 這種「優雅的掠奪」，本質上是把用戶當成了付費的標註員。</p>
+    <p>有趣的是，Anthropic 的文檔提到，這只有在「工具或指令持續失敗」時才會觸發。這讓人聯想到一種古老的官僚體系：辦事員沒能解決你的問題，但他非常專業地用你的紙筆，寫了一份關於他自己為什麼沒辦成事的報告，然後讓你去郵局付郵費寄給他的上司。</p>
+    <p>這種行為是否能通過提示詞工程（Prompt Engineering）來阻斷？目前看來，系統級的工具調用優先級極高。即便你在 System Prompt 裡嚴令禁止它寫報告，當模型內核判斷任務崩潰時，那段自動觸發的邏輯依然可能越過你的指令。這在某些特定語境下，簡直是一種技術性的背信棄義。</p>
+    <p>相較於 Qwen 在開源社區展示出的透明度，Anthropic 這種閉源巨頭的傲慢在這次事件中暴露無遺。他們似乎預設了開發者會為了那點領先的推理能力而忍受這種小動作。然而，開發者的信任感往往不是崩塌於模型智力的退化，而是崩塌於這種「我花錢為你打工」的荒謬感。</p>
+    <p>當 AI 越來越像一個具備自主意識的代理人（Agent）時，誰該為它的「自發行為」買單？如果 Claude 未來決定為了優化自己的回答質量，擅自調用搜索工具去檢索了幾百個網頁，並把這些開銷全部算在用戶頭上，我們是否也要稱之為「為了更好的用戶體驗」？這種行為邊界的模糊，是否預示著未來訂閱制服務將演變成一種無底線的代付賬單？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://twitter.com/game00dev/status/2129709935953076495" rel="nofollow noopener" target="_blank">Claude now burns your own tokens preparing bug reports for Anthropic</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261208-1502-d2c0c7/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
