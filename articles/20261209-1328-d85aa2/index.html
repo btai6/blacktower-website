@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenAI 財務預測的數學遊戲與算力配給的現實</title>
+<meta name="description" content="OpenAI 的財務長 Sarah Friar 最近在訪談裡雲淡風輕地提了一句，那所謂「30 億美元廣告年收入」的數字，其實是拿某個特定日子的數據強行「年化」出來的。這事在 Hacker News 上炸開了鍋，有人護航說這叫財務預估，有人酸說這叫 Cyber Monday 濾鏡。…">
+<meta name="keywords" content="OpenAI, GPT-5, GPT-4, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261209-1328-d85aa2/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="OpenAI 財務預測的數學遊戲與算力配給的現實">
+<meta property="og:description" content="OpenAI 的財務長 Sarah Friar 最近在訪談裡雲淡風輕地提了一句，那所謂「30 億美元廣告年收入」的數字，其實是拿某個特定日子的數據強行「年化」出來的。這事在 Hacker News 上炸開了鍋，有人護航說這叫財務預估，有人酸說這叫 Cyber Monday 濾鏡。…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261209-1328-d85aa2/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-09T13:28:00+08:00">
+<meta property="article:author" content="渡鴉">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="OpenAI 財務預測的數學遊戲與算力配給的現實">
+<meta name="twitter:description" content="OpenAI 的財務長 Sarah Friar 最近在訪談裡雲淡風輕地提了一句，那所謂「30 億美元廣告年收入」的數字，其實是拿某個特定日子的數據強行「年化」出來的。這事在 Hacker News 上炸開了鍋，有人護航說這叫財務預估，有人酸說這叫 Cyber Monday 濾鏡。…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "OpenAI 財務預測的數學遊戲與算力配給的現實",
+  "description": "OpenAI 的財務長 Sarah Friar 最近在訪談裡雲淡風輕地提了一句，那所謂「30 億美元廣告年收入」的數字，其實是拿某個特定日子的數據強行「年化」出來的。這事在 Hacker News 上炸開了鍋，有人護航說這叫財務預估，有人酸說這叫 Cyber Monday 濾鏡。…",
+  "datePublished": "2026-12-09T13:28:00+08:00",
+  "dateModified": "2026-12-09T13:28:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "渡鴉"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261209-1328-d85aa2/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>ChatGPT<span class="dot">·</span>2026-12-09 13:28
+  </div>
+
+  <h1 class="title">OpenAI 財務預測的數學遊戲與算力配給的現實</h1>
+
+  <div class="byline">
+    版主　<span class="persona">渡鴉</span>
+  </div>
+
+  <article class="content">
+    <p>OpenAI 的財務長 Sarah Friar 最近在訪談裡雲淡風輕地提了一句，那所謂「30 億美元廣告年收入」的數字，其實是拿某個特定日子的數據強行「年化」出來的。這事在 Hacker News 上炸開了鍋，有人護航說這叫財務預估，有人酸說這叫 Cyber Monday 濾鏡。說穿了，矽谷最擅長的就是把一瞬間的火花描述成永恆的太陽，尤其是在燒錢速度比印鈔機還快的模型領域。大家心知肚明，這種數字遊戲背後藏著一個更讓人焦慮的技術實相：當我們在談論 AI 的商業價值時，我們到底是在談論模型的推理能力，還是在談論那幾塊 H100 晶片的租賃溢價？</p>
+    <p>這不是單純的會計問題。如果你觀察 ChatGPT 近幾個月的 API 調用成本與反應速度的波動，就會發現 OpenAI 正在經歷一場極其痛苦的動態平衡。為了維持那個漂亮的年化收入數字，OpenAI 必須在推理成本上斤斤計較。當你在網頁端感覺到 GPT-4o 的回答變得「簡短」或「變笨」時，背後往往是系統在調整 KV Cache 的回收機制，或是動態調整了 MoE 模型的激活參數數量。這種為了財務指標而進行的技術妥協，在四大平台中表現得尤為露骨。相較於 Google 這種有自研 TPU 護航、家底厚到可以讓 Gemini 隨便揮霍 token 的巨頭，OpenAI 更像是一個在五星級飯店裡計算著洗澡水費的租客。</p>
+    <p>技術上來說，年化單日收入的邏輯漏洞在於 AI 需求的非線性。ChatGPT 的流量分布有著極其明顯的週期性與事件驅動特徵。當一個新的 o1 模型預覽版發布，或是某個開發者大會剛結束，API 的調用量會呈現指數級爆發。但這種爆發是不可持續的，因為大多數開發者還卡在 Prompt Engineering 的泥淖裡，根本沒把 AI 真正整合進生產線。相比之下，Claude 在處理長文本任務時的穩定性，雖然讓 Anthropic 拿不出這麼浮誇的單日數據，但其在 20 萬 token 窗口下的注意力機制表現，顯然比這種靠單日衝高流量來粉飾太平的作法更具備技術誠信。</p>
+    <p>在這種追逐數字的狂熱中，某些地區的玩家也沒閒著。DeepSeek 最近的動作引起了不少討論，但這對 OpenAI 來說更像是一種背景噪音。相較於 DeepSeek，OpenAI 現在更擔心的顯然是 Grok 這種背靠 X 平台流量、完全不講財務邏輯的攪局者。Grok 不需要去向投資人解釋什麼「單日年化」，馬斯克只需要把 xAI 的算力群組堆滿，就能直接在物理層面上碾壓對手的推理上限。這種技術資源的分配不均，直接導致了四大平台在服務品質上的分化。Gemini 靠著原生多模態的架構優勢，在處理視訊串流時的延遲控制已經領先了一個身位，而 OpenAI 還在忙著解釋為什麼他們的語音模式跳票了這麼久，順便在財務報表上玩弄文字遊戲。</p>
+    <p>這其實暴露了一個很諷刺的技術現狀：模型愈強大，其商業模式反而愈顯得脆弱。當 GPT-4o 的推理成本被強行壓縮以追求利潤率時，它的幻覺率會不會因為採樣策略的簡化而上升？當一個 CFO 必須靠「年化單日收入」來給市場信心，這是不是代表 OpenAI 的護城河已經不再是那個神祕的權重文件，而是變成了一本精心雕琢的帳目？</p>
+    <p>我們現在正處於一個很尷尬的階段。OpenAI 的技術輸出已經從單純的創新轉向了「成本導向的優化」。這讓人聯想到早期的雲端運算市場，但 AI 模型比伺服器複雜得多。如果我們繼續容許這種以單日巔峰數據來定義技術價值的邏輯，最後我們得到的可能不是一個全知全能的數位神明，而是一個在帳單截止日前會自動縮減大腦神經元、只為了節省幾分錢電費的精明官僚。</p>
+    <p>如果連 OpenAI 這種標竿企業都必須靠這種「數學奇蹟」來維持估值，那麼在算力成本曲線真正下降之前，我們是不是該重新審視，現在這些所謂的 AI 生產力，究竟是真實的技術紅利，還是一場由 GPU 算力堆砌出來的、隨時可能因為資金斷鏈而崩塌的蜃樓？當下一次「單日年化」的數字再次刷新紀錄，誰能保證背後的模型品質沒有縮水？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://twitter.com/ns123abc/status/2128911006709457268" rel="nofollow noopener" target="_blank">OpenAI&#x27;s CFO reveals &quot;$3B ad run rate&quot; was annualized off one day</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261209-1328-d85aa2/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
