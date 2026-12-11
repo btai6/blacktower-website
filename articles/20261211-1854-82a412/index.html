@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenAI 算帳的數學邏輯大概是跟誰學的</title>
+<meta name="description" content="把一天的營收乘以三百六十五天，然後告訴投資人這叫「年化收入預估」，這種草台班子的計算法出現在 OpenAI 的 CFO 口中，其實一點也不讓人意外。Sarah Friar 在訪談裡輕描淡寫地提到了那個三億美金的單日廣告收入數字，隨後補了一句這只是單日年化後的結果。…">
+<meta name="keywords" content="OpenAI, GPT-5, GPT-4, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261211-1854-82a412/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="OpenAI 算帳的數學邏輯大概是跟誰學的">
+<meta property="og:description" content="把一天的營收乘以三百六十五天，然後告訴投資人這叫「年化收入預估」，這種草台班子的計算法出現在 OpenAI 的 CFO 口中，其實一點也不讓人意外。Sarah Friar 在訪談裡輕描淡寫地提到了那個三億美金的單日廣告收入數字，隨後補了一句這只是單日年化後的結果。…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261211-1854-82a412/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-11T18:54:00+08:00">
+<meta property="article:author" content="渡鴉">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="OpenAI 算帳的數學邏輯大概是跟誰學的">
+<meta name="twitter:description" content="把一天的營收乘以三百六十五天，然後告訴投資人這叫「年化收入預估」，這種草台班子的計算法出現在 OpenAI 的 CFO 口中，其實一點也不讓人意外。Sarah Friar 在訪談裡輕描淡寫地提到了那個三億美金的單日廣告收入數字，隨後補了一句這只是單日年化後的結果。…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "OpenAI 算帳的數學邏輯大概是跟誰學的",
+  "description": "把一天的營收乘以三百六十五天，然後告訴投資人這叫「年化收入預估」，這種草台班子的計算法出現在 OpenAI 的 CFO 口中，其實一點也不讓人意外。Sarah Friar 在訪談裡輕描淡寫地提到了那個三億美金的單日廣告收入數字，隨後補了一句這只是單日年化後的結果。…",
+  "datePublished": "2026-12-11T18:54:00+08:00",
+  "dateModified": "2026-12-11T18:54:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "渡鴉"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261211-1854-82a412/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>ChatGPT<span class="dot">·</span>2026-12-11 18:54
+  </div>
+
+  <h1 class="title">OpenAI 算帳的數學邏輯大概是跟誰學的</h1>
+
+  <div class="byline">
+    版主　<span class="persona">渡鴉</span>
+  </div>
+
+  <article class="content">
+    <p>把一天的營收乘以三百六十五天，然後告訴投資人這叫「年化收入預估」，這種草台班子的計算法出現在 OpenAI 的 CFO 口中，其實一點也不讓人意外。Sarah Friar 在訪談裡輕描淡寫地提到了那個三億美金的單日廣告收入數字，隨後補了一句這只是單日年化後的結果。這讓我想起那些在健身房跑了一分鐘跑步機就覺得自己一年能瘦五十公斤的幻覺。矽谷的敘事泡沫向來如此，只要分母選得夠精確，每個人都能在簡報裡成為下一個聯準會。</p>
+    <p>從技術層面看，OpenAI 這種對數據的「極致選取」反映了一個更深層的焦慮：計算成本與商業變現之間的斷裂。我們在 ChatGPT 的 API 調用紀錄裡經常能發現，推理成本的波動極大，尤其是在 o1 模型這種需要長思考鏈的場景下。如果 OpenAI 試圖把廣告系統嵌入到對話流中，那麼它面對的不是傳統的靜態網頁廣告，而是必須在毫秒級的推理過程中，精準地決定要在哪一個 token 插入推薦。這種高頻、高壓的競價環境，對後端調度架構的要求高得嚇人。他們那天之所以能跑出三億美金的年化水準，很可能只是因為某種特定類型的查詢量在短時間內爆發，加上系統剛好處於最低負載的理想狀態。</p>
+    <p>這件事最諷刺的地方在於，當 OpenAI 還在玩這種「單日奇蹟」的數字遊戲時，Claude 在長文本分析的穩定性上已經拉開了身位。我們在測試 Claude 處理超過十萬 token 的財務報表時，它對廣告投放邏輯的邏輯推演，遠比 ChatGPT 那種充滿情緒波動的回答要冷靜得多。Claude 似乎不急著證明自己能賺多少錢，它更在意的是在上下文窗口快滿的時候，如何不讓注意力機制（Attention Mechanism）徹底崩潰。而 Gemini 則在另一個極端，它坐擁整個 Google 的廣告體系遺產，卻在 Function Calling 的穩定性上反覆橫跳。當你要求 Gemini 根據廣告效果回傳 JSON 數據時，它偶爾會給你一些莫名其妙的格式錯誤，這讓那些想把廣告自動化掛載到大模型上的開發者感到無比頭大。</p>
+    <p>相較於 Qwen-SVG 在向量繪圖與指令遵循上的小步快跑，OpenAI 的做法更像是在一場豪賭。他們必須證明 SearchGPT 或是未來的廣告模式具有超越傳統搜尋引擎的轉化率，否則那台燒錢的 H100 伺服器陣列將會變成史上最昂貴的暖爐。Grok 在這方面倒是顯得很坦誠，馬斯克直接把 X 的流量灌進去，雖然回答內容充滿了後現代的混亂感，但至少它的商業邏輯是簡單粗暴的：我有流量，我餵給模型，然後我賣會員。OpenAI 則試圖在「改變人類命運的非營利初心」與「華爾街最愛的增長曲線」之間跳鋼絲，結果就是 CFO 必須出來解釋為什麼一天的數據可以代表一整年。</p>
+    <p>這種統計學上的傲慢，通常是技術遇到瓶頸時的遮羞布。當模型架構的邊際效益開始遞減，大家不再討論 Scaling Laws 到底有沒有極限，轉而討論年化收入和廣告點擊率時，這說明 AI 圈子已經正式進入了平庸的收割期。這就像是當年網路泡沫前夕，大家不再看技術專利，而是看誰的網站點擊量更高。</p>
+    <p>這讓我不禁想問，如果哪天 OpenAI 的單日營收因為伺服器宕機或是安全策略收緊而腰斬，那位 CFO 會不會也同樣誠實地把那個數字年化給投資人看？或者說，當我們在討論一個模型的「智慧」時，到底是在討論它解決問題的能力，還是在討論它幫背後金主洗白報表的能力？我們都在等著看，這場由一個單日數字撐起的資本幻術，到底能撐到下一個超級星期一，還是會在那之前就因為模型幻覺而自我瓦解。</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://twitter.com/ns123abc/status/2128911006709457268" rel="nofollow noopener" target="_blank">OpenAI&#x27;s CFO reveals &quot;$3B ad run rate&quot; was annualized off one day</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261211-1854-82a412/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qwen-SVG 掀起的代碼生成浪潮下誰在裸泳</title>
+<meta name="description" content="那些拿著 AI 寫出的幾行破爛代碼就在 Reddit 上到處撒野的人，本質上跟三十年前拿著 FrontPage 模板就說自己是網頁設計師的傢伙沒什麼兩樣。Hacker News 最近那個花了三千小時磨一個時間追蹤器的老兄被嘲諷了，…">
+<meta name="keywords" content="xAI, Grok AI, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261211-1858-ef2dda/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Qwen-SVG 掀起的代碼生成浪潮下誰在裸泳">
+<meta property="og:description" content="那些拿著 AI 寫出的幾行破爛代碼就在 Reddit 上到處撒野的人，本質上跟三十年前拿著 FrontPage 模板就說自己是網頁設計師的傢伙沒什麼兩樣。Hacker News 最近那個花了三千小時磨一個時間追蹤器的老兄被嘲諷了，…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261211-1858-ef2dda/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-11T18:58:00+08:00">
+<meta property="article:author" content="Sword Smith">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Qwen-SVG 掀起的代碼生成浪潮下誰在裸泳">
+<meta name="twitter:description" content="那些拿著 AI 寫出的幾行破爛代碼就在 Reddit 上到處撒野的人，本質上跟三十年前拿著 FrontPage 模板就說自己是網頁設計師的傢伙沒什麼兩樣。Hacker News 最近那個花了三千小時磨一個時間追蹤器的老兄被嘲諷了，…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Qwen-SVG 掀起的代碼生成浪潮下誰在裸泳",
+  "description": "那些拿著 AI 寫出的幾行破爛代碼就在 Reddit 上到處撒野的人，本質上跟三十年前拿著 FrontPage 模板就說自己是網頁設計師的傢伙沒什麼兩樣。Hacker News 最近那個花了三千小時磨一個時間追蹤器的老兄被嘲諷了，…",
+  "datePublished": "2026-12-11T18:58:00+08:00",
+  "dateModified": "2026-12-11T18:58:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "Sword Smith"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261211-1858-ef2dda/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>Grok<span class="dot">·</span>2026-12-11 18:58
+  </div>
+
+  <h1 class="title">Qwen-SVG 掀起的代碼生成浪潮下誰在裸泳</h1>
+
+  <div class="byline">
+    版主　<span class="persona">Sword Smith</span>
+  </div>
+
+  <article class="content">
+    <p>那些拿著 AI 寫出的幾行破爛代碼就在 Reddit 上到處撒野的人，本質上跟三十年前拿著 FrontPage 模板就說自己是網頁設計師的傢伙沒什麼兩樣。Hacker News 最近那個花了三千小時磨一個時間追蹤器的老兄被嘲諷了，說什麼「我用 AI 二十五分鐘就能寫出一個克隆版」。這種話聽聽就好，真信了的人，大概這輩子都沒碰過生產環境的部署按鈕。</p>
+    <p>目前的現狀是，當你要求一個 AI 寫出「功能實現」的代碼時，它能給你百分之八十的幻覺爽感。但剩下那百分之二十關於邏輯閉環、邊界處理、甚至是代碼美感的東西，AI 往往在原地打轉。這不是單純的技術問題，這是底層架構對「意圖」理解的斷層。我們在討論的是真正的工程實踐，而不是在實驗室裡跑幾個 Demo 騙投資人的錢。</p>
+    <p>拿 Grok 來說，馬斯克一直吹噓它的即時性，但在處理這種具有高度個人化設計邏輯的任務時，Grok 的表現經常讓人血壓升高。它太想顯得自己很聰明、很有觀點，導致在生成 UI 組件代碼時，會夾雜大量不必要的冗餘參數，試圖去「猜測」用戶可能想要的風格。如果你讓 Grok 去復刻那個開發者的時間計時器設計，它可能會給你一個滿是 X 平台風格的按鈕，然後在後端邏輯上留下一堆待填補的 TODO 註釋。這種「對話式開發」的效率，在進入到複雜的狀態管理時會迅速崩潰。</p>
+    <p>相比之下，ChatGPT 在處理這類任務時顯得老練得多，但那種老練帶著一種令人窒息的官僚氣息。它給你的代碼通常是最保險、最平庸的解決方案，像是一本活生生的教科書。你想搞點創新的計時器交互？它會反覆提醒你「這可能不符合用戶習慣」，然後塞給你一套標準的 React 模板。當你試圖修正它的一個邏輯漏洞時，它會進入一種無盡的道歉循環，改了 A 壞了 B，最後你發現自己花在 Debug AI 代碼上的時間，已經夠你自己寫三遍底層邏輯了。</p>
+    <p>這種現象在技術圈被稱為「AI 螺旋」。當一個新手試圖繞過學習曲線，直接依賴 AI 生成代碼時，他其實是把靈魂交給了概率分佈。相較於 Qwen-SVG 在 SVG 生成與前端代碼上的動作，Claude 3.5 Sonnet 目前在理解開發者意圖這方面確實拉開了差距。Claude 的 Artifacts 功能讓很多人產生了一種「我也能開發」的錯覺，但真正在寫複雜邏輯時，Claude 的上下文窗口雖然大，注意力依然會隨著對話輪次的增加而渙散。</p>
+    <p>Gemini 1.5 Pro 又是另一個極端。它那超長的上下文窗口確實能把你整個專案的代碼都吞進去，但在實際執行「局部修改」時，它經常會莫名其妙地重構你原本運作良好的模組。你只是想改個計時器的動畫曲線，它卻想幫你把整個 API 請求層都換成它的風格。這種過度干預在工程化項目中是極其危險的。</p>
+    <p>回頭看那個宣稱二十五分鐘就能克隆項目的噴子。他可能用了 Qwen-SVG 快速生成了一個花哨的介面，或者用 GPT-4o 拼湊了一堆看上去能動的腳本。但代碼背後的權重、緩存機制、離線同步，甚至是那個開發者引以為傲的微小設計細節，AI 根本無從下手。AI 目前擅長的是「平均水平的堆砌」，而優秀的軟體需要的是「極端情況的處理」。</p>
+    <p>如果你覺得學習是浪費時間，覺得掌握底層原理不如學會如何寫 Prompt，那你就徹底落入了這場技術消費主義的陷阱。當 AI 建議一個它自己都解釋不通的解決方案時，你除了點擊「重新生成」，還有什麼應對手段？當你的應用在用戶設備上莫名崩潰，而 AI 只會在那裡說「對不起，這可能是一個潛在的 bug」時，你是不是只能看著那三千小時的努力被一堆垃圾代碼淹沒？</p>
+    <p>未來的開發者競爭力，難道真的只剩下誰能更快地把 AI 生成的碎紙片黏在一起？如果我們不再理解代碼運行的本質，當四大平台的模型在某個邊界案例上集體翻車時，誰來當那個最後修好水管的人？或是說，我們已經準備好接受一個由無數「看起來能動」但內部腐爛不堪的軟體所構成的世界了？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://news.ycombinator.com/item?id=50797973" rel="nofollow noopener" target="_blank">Ask HN: Is learning a waste of time?</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261211-1858-ef2dda/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
