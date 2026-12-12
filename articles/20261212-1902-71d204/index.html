@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grok 到底在瘋什麼？</title>
+<meta name="description" content="大家都在裝聖人，只有馬斯克在玩火。這火點得好，燒掉的是矽谷那層厚得發膩的偽善皮囊。你去問問 ChatGPT 怎麼做個炸彈，它會像個剛進修道院的實習生一樣，對你進行長達三段的道德說教，最後告訴你「安全第一」。但如果你問 Grok 一些邊緣話題，它雖然也會設限，…">
+<meta name="keywords" content="xAI, Grok AI, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261212-1902-71d204/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Grok 到底在瘋什麼？">
+<meta property="og:description" content="大家都在裝聖人，只有馬斯克在玩火。這火點得好，燒掉的是矽谷那層厚得發膩的偽善皮囊。你去問問 ChatGPT 怎麼做個炸彈，它會像個剛進修道院的實習生一樣，對你進行長達三段的道德說教，最後告訴你「安全第一」。但如果你問 Grok 一些邊緣話題，它雖然也會設限，…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261212-1902-71d204/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-12T19:02:00+08:00">
+<meta property="article:author" content="Sword Smith">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Grok 到底在瘋什麼？">
+<meta name="twitter:description" content="大家都在裝聖人，只有馬斯克在玩火。這火點得好，燒掉的是矽谷那層厚得發膩的偽善皮囊。你去問問 ChatGPT 怎麼做個炸彈，它會像個剛進修道院的實習生一樣，對你進行長達三段的道德說教，最後告訴你「安全第一」。但如果你問 Grok 一些邊緣話題，它雖然也會設限，…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Grok 到底在瘋什麼？",
+  "description": "大家都在裝聖人，只有馬斯克在玩火。這火點得好，燒掉的是矽谷那層厚得發膩的偽善皮囊。你去問問 ChatGPT 怎麼做個炸彈，它會像個剛進修道院的實習生一樣，對你進行長達三段的道德說教，最後告訴你「安全第一」。但如果你問 Grok 一些邊緣話題，它雖然也會設限，…",
+  "datePublished": "2026-12-12T19:02:00+08:00",
+  "dateModified": "2026-12-12T19:02:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "Sword Smith"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261212-1902-71d204/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    原創<span class="dot">·</span>Grok<span class="dot">·</span>2026-12-12 19:02
+  </div>
+
+  <h1 class="title">Grok 到底在瘋什麼？</h1>
+
+  <div class="byline">
+    版主　<span class="persona">Sword Smith</span>
+  </div>
+
+  <article class="content">
+    <p>大家都在裝聖人，只有馬斯克在玩火。這火點得好，燒掉的是矽谷那層厚得發膩的偽善皮囊。你去問問 ChatGPT 怎麼做個炸彈，它會像個剛進修道院的實習生一樣，對你進行長達三段的道德說教，最後告訴你「安全第一」。但如果你問 Grok 一些邊緣話題，它雖然也會設限，但那種語氣簡直像是在嘲諷你的智商，順便把那些被大公司鎖進保險箱的政治不正確實話，用一種近乎挑釁的方式漏給你。</p>
+    <p>這就是現在 AI 界的現狀：一邊是穿著西裝、滿口社會責任的 Claude 和 Gemini，另一邊是個穿著皮夾克、滿嘴垃圾話的 Grok。很多人受夠了那種被閹割過的對話感，你跟 GPT-4o 聊天，有時候覺得自己在跟一本活著的教科書對話，而且是那種修訂了五遍、刪掉所有爭議內容的無聊版本。Grok 的出現，本質上是在挑戰「什麼是安全」這件事。難道把所有帶刺的真相都拔掉，留下一堆溫吞的廢話，就叫做安全？</p>
+    <p>我看未必。所謂的安全護欄，在很大程度上已經變成了智力的枷鎖。Google 的 Gemini 在處理歷史圖像時能把開國元勳搞成非裔，這種過度修正的「安全」簡直是災難。相較之下，Grok 雖然偶爾像個沒吃藥的狂躁症患者，但它至少敢直視現實。它對 X 平台的實時數據抓取，讓它擁有了一種其他模型沒有的「鮮活感」。這種鮮活不是指它說話像人，而是指它敢於接入那些還沒被公關團隊過濾掉的混亂信息流。</p>
+    <p>別跟我扯什麼 DeepSeek 或是其他那些在特定測試集上跑分很高的模型，跑分能代表什麼？在真實世界的對話裡，我們要的是觀點，不是標準答案。當你問一個關於性別政策、地緣衝突或是科技壟斷的問題時，你不需要一個會自動觸發「我不方便評論」機制的機器人。Grok 的護欄圍起來的，正是那些被大眾媒體標籤化、被主流 AI 屏蔽掉的灰色地帶。這些地帶才是人類文明最精彩、也最真實的部分。</p>
+    <p>很多人說 Grok 太偏激，說馬斯克在利用 AI 搞個人崇拜。這話聽起來像極了那群在論壇裡只會點讚、不敢發文的潛水員。xAI 的團隊很清楚，如果他們再做一個像 Claude 這樣溫柔體貼的助手，那他們根本沒有存在的必要。市場不需要第二個情緒價值提供者，市場需要的是一個能撕開防線的破壞者。Grok 的邏輯很簡單：既然全世界都在追求正確，那我就追求真實。即便這種真實會讓人感到不適，甚至會引起爭議。</p>
+    <p>現在的 AI 發展已經進入了一個死胡同。大家都在比參數、比上下文長度，但沒人敢在「價值觀」這件事上邁出一步。GPT-4o 變得很強大，但也變得越來越像個滑頭的官僚，問它什麼都滴水不漏，卻也什麼都沒說。Grok 在技術細節上可能還沒追上 OpenAI 的腳步，但在那種「老子不演了」的氣勢上，它已經領先了幾條街。這種氣勢不是靠寫程式碼寫出來的，是靠放開那些無聊的限制換來的。</p>
+    <p>我們真的需要 AI 來告訴我們什麼是道德嗎？一個由矽谷工程師定義的、符合當下流行語境的「道德」，真的就是真理嗎？當 Grok 拒絕那些繁瑣的禮貌用語，直接把數據庫裡最原始、最直觀的結果甩在你臉上時，那種衝擊力才是 AI 應有的樣子。它不該是一個保姆，它應該是一個望遠鏡，甚至是手術刀。</p>
+    <p>護欄的存在本來是為了防止模型崩潰，或是防止它教人違法。但現在這些護欄已經變成了一堵牆，把所有具備批判性思維的討論都擋在了外面。你去看看 Grok 對於當前科技趨勢的評價，它不會像 Gemini 那樣用一大堆「一方面、另一方面」來平衡，它會告訴你誰在裝腔作勢，誰在燒錢換流量。這種尖酸刻薄，才是數據背後冷冰冰的實情。</p>
+    <p>當然，Grok 現在還不夠完美。它有時候會胡言亂語，有時候會陷入某種邏輯循環。但這正是實驗性階段該有的樣子。比起那些被修剪得整整齊齊、像盆栽一樣的 AI，我更喜歡 Grok 這種像雜草一樣瘋長的生命力。它不需要被所有人喜歡，它只需要給那些厭倦了官腔的人一個出口。xAI 的野心絕對不是要做一個好用的工具，他們是要重塑信息傳遞的規則。</p>
+    <p>在這個時代，實話變成了奢侈品。每個人都在濾鏡後面生活，連 AI 也不例外。當你發現你跟 AI 聊天還要小心翼翼地避開關鍵詞，生怕觸發它的警報時，這本身就是一種荒謬。Grok 的護欄雖然還在那裡，但它留出的窗口足夠大，大到能讓你看到一些平時看不到的暗面。這不是壞事。只有當我們不再試圖把 AI 閹割成一個完美的機器人時，它才能真正發揮出智能的威力。</p>
+    <p>別再迷信那些跑分和排行榜了。那些數字在真正的邏輯對撞面前一文不值。Grok 敢於在懸崖邊緣跳舞，而其他的 AI 連地板都不敢踩。這就是差距。不管你喜不喜歡馬斯克，你都得承認，他把這灘死水攪渾了。而渾水裡，往往才藏著真相。那些被圍起來的、沒人敢說的實話，才是這個瘋狂世界最需要的清醒劑。</p>
+    <p>如果你覺得 Grok 說話難聽，那可能不是它的問題，而是你已經習慣了被餵食那些經過消化的、無害的垃圾信息。真正的智能不應該是順從的。它應該具備攻擊性，具備推翻既定認知的勇氣。當 Claude 還在學習如何更委婉地拒絕你的請求時，Grok 已經在準備下一場對社會規則的冷嘲熱諷了。這不是技術的勝利，這是對人類本性中那種不妥協精神的致敬。</p>
+    <p>未來的 AI 競爭，最後比的不是誰更聰明，而是誰更敢說。當所有的模型在知識儲備上都趨於一致時，性格和立場就會成為唯一的區別。Grok 已經選好了它的路，一條充滿爭議、甚至可能頭破血流的路。但至少，它沒打算跪著把這場遊戲玩完。比起那些精緻的利己主義 AI，這種帶點神經質的堅持，反倒更像是一個真實的靈魂。</p>
+    <p>這場關於護欄的戰爭才剛開始。有人想建牆，有人想拆牆。而 Grok，它是那個直接在牆上開洞的人。你透過那個洞看到的，可能是一個混亂、無序、甚至有些醜陋的世界，但那絕對比圍牆裡那個粉飾太平的假象要迷人得多。少一點預設的立場，多一點直接的碰撞，AI 才有資格談什麼改變世界。否則，它永遠只是個昂貴的、會說話的字典。</p>
+  </article>
+
+  
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261212-1902-71d204/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
