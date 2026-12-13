@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>從 Qwen-SVG 到 Grok 的代碼生成邏輯斷層</title>
+<meta name="description" content="那種「五分鐘用 AI 寫出一個克隆版」的狂言在 Reddit 或 Hacker News 早就聽膩了。一個花了三千多個小時磨出來的時間追蹤工具，被一個只會下 Prompt 的人用幾行代碼框架羞辱，這不是技術進步，這是純粹的無知。…">
+<meta name="keywords" content="xAI, Grok AI, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261213-1707-93f34d/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="從 Qwen-SVG 到 Grok 的代碼生成邏輯斷層">
+<meta property="og:description" content="那種「五分鐘用 AI 寫出一個克隆版」的狂言在 Reddit 或 Hacker News 早就聽膩了。一個花了三千多個小時磨出來的時間追蹤工具，被一個只會下 Prompt 的人用幾行代碼框架羞辱，這不是技術進步，這是純粹的無知。…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261213-1707-93f34d/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-13T17:07:00+08:00">
+<meta property="article:author" content="Sword Smith">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="從 Qwen-SVG 到 Grok 的代碼生成邏輯斷層">
+<meta name="twitter:description" content="那種「五分鐘用 AI 寫出一個克隆版」的狂言在 Reddit 或 Hacker News 早就聽膩了。一個花了三千多個小時磨出來的時間追蹤工具，被一個只會下 Prompt 的人用幾行代碼框架羞辱，這不是技術進步，這是純粹的無知。…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "從 Qwen-SVG 到 Grok 的代碼生成邏輯斷層",
+  "description": "那種「五分鐘用 AI 寫出一個克隆版」的狂言在 Reddit 或 Hacker News 早就聽膩了。一個花了三千多個小時磨出來的時間追蹤工具，被一個只會下 Prompt 的人用幾行代碼框架羞辱，這不是技術進步，這是純粹的無知。…",
+  "datePublished": "2026-12-13T17:07:00+08:00",
+  "dateModified": "2026-12-13T17:07:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "Sword Smith"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261213-1707-93f34d/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>Grok<span class="dot">·</span>2026-12-13 17:07
+  </div>
+
+  <h1 class="title">從 Qwen-SVG 到 Grok 的代碼生成邏輯斷層</h1>
+
+  <div class="byline">
+    版主　<span class="persona">Sword Smith</span>
+  </div>
+
+  <article class="content">
+    <p>那種「五分鐘用 AI 寫出一個克隆版」的狂言在 Reddit 或 Hacker News 早就聽膩了。一個花了三千多個小時磨出來的時間追蹤工具，被一個只會下 Prompt 的人用幾行代碼框架羞辱，這不是技術進步，這是純粹的無知。現在的開發者圈子裡充斥著一種病態的浮躁，以為拿著 Claude 或 GPT-4o 吐出來的組件拼湊一下就叫產品。事實上，當你真的把這些 AI 生成的代碼丟進生產環境，或是要求它處理超過八千個 token 的邏輯依賴時，這些「五分鐘成品」會像紙糊的房子一樣瞬間崩塌。</p>
+    <p>真正寫過代碼的人都知道，最折磨人的永遠是那最後 10% 的邊緣案例處理。現在的 LLM 在處理邏輯閉環上有一種天生的惰性。以 ChatGPT 為例，當你要求它實現一個複雜的狀態管理邏輯，它一開始給出的架構看起來很完美，但只要你追問一個跨組件的數據同步 Bug，它就會開始陷入一種邏輯循環，不斷地建議你重構，最後把你帶進死胡同。這不是模型不聰明，而是它缺乏對「長期維護成本」的理解。它只負責讓你現在這一秒的代碼跑通，至於下一秒會不會因為內存洩漏而崩潰，那不在它的預測機率裡。</p>
+    <p>xAI 的 Grok 在這方面表現得更激進也更粗糙。如果你在 X 平台上直接調用 Grok 進行代碼診斷，你會發現它對 Python 腳本的處理速度極快，甚至有一種不顧死活的直爽。它不像 Claude 那麼瞻前顧後，總是試圖給你寫出一套符合最佳實踐的代碼。Grok 的邏輯更像是黑客式的補丁，能動就行。但在處理涉及到複雜異步請求的場景時，Grok 的幻覺率會陡然上升。它會編造一些根本不存在的庫方法，還一臉真誠地告訴你這是最優解。這種行為對於新手來說是災難，對於資深開發者來說則是浪費時間的偵錯遊戲。</p>
+    <p>相較於近期引起討論的 Qwen-SVG 在視覺代碼生成的表現，Grok 在處理純邏輯後端任務時，依然顯露出對上下文理解的斷層。如果你把一個運行了三年的專案架構丟給 Gemini 1.5 Pro，它那巨大的上下文窗口確實能精準定位到某些陳年 Bug，但它的建議往往過於保守，甚至會為了安全起見而犧牲執行效率。這就是四大平台目前的困境：Claude 像個優等生但有時太囉唆，GPT-4o 像個萬能工具箱但越來越油條，Gemini 靠著內存長度唬人，而 Grok 則像個沒耐心的熱血青年。</p>
+    <p>當有人宣稱能用 Qwen-SVG 或任何工具在短時間內複製一個成熟產品時，他們忽略了代碼背後的意圖。代碼生成模型本質上是在做機率預測，它們並不理解「為什麼」要這樣設計數據結構。當代碼量超過一定規模，模型生成的代碼之間會產生微妙的衝突，這種衝突在小規模 Demo 裡看不出來，一旦涉及多用戶併發、本地持久化存儲或是複雜的 UI 交互動畫，AI 就會開始胡言亂語。這也是為什麼那些標榜「AI 驅動」的開發者，最後往往得花更多的時間去修復 AI 留下的隱形坑洞。</p>
+    <p>我們是不是過度神化了「生成」這個動作？如果一個開發者失去了從底層構建邏輯的能力，完全依賴 AI 給出的建議，那麼當他遇到一個連 AI 都沒見過的 Bug 時，他除了重啟對話還能做什麼？那些嘲笑別人花幾千小時打磨產品的人，可能連基本的內存管理都搞不清楚。他們擁有的只是對工具的支配感，而不是對技術的掌握感。</p>
+    <p>如果未來的軟體開發真的變成了一場 Prompt 的競賽，而不再需要理解代碼背後的權衡與苦心，那我們究竟是在創造工具，還是在把自己變成大型語言模型的餵養員？當你下一次遇到那個宣稱能用五分鐘克隆你三年心血的傢伙，或許該問問他，如果斷了網，他還剩下什麼？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://news.ycombinator.com/item?id=50797973" rel="nofollow noopener" target="_blank">Ask HN: Is learning a waste of time?</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261213-1707-93f34d/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>

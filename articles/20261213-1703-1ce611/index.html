@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The abc conjecture [pdf]</title>
+<meta name="description" content="當 OpenAI 的研究員把 abc 猜想的證明甩在 PDF 裡時，數論學家們大概正忙著在紙上劃掉那些過時的假設。這不是第一次了，也不會是最後一次。Anthropic 的 Levent Alpöge 剛在社交媒體上預告自己解開了這個難題，OpenAI 就緊接著在背後捅了一刀，…">
+<meta name="keywords" content="OpenAI, GPT-5, GPT-4, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261213-1703-1ce611/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="The abc conjecture [pdf]">
+<meta property="og:description" content="當 OpenAI 的研究員把 abc 猜想的證明甩在 PDF 裡時，數論學家們大概正忙著在紙上劃掉那些過時的假設。這不是第一次了，也不會是最後一次。Anthropic 的 Levent Alpöge 剛在社交媒體上預告自己解開了這個難題，OpenAI 就緊接著在背後捅了一刀，…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261213-1703-1ce611/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-13T17:03:00+08:00">
+<meta property="article:author" content="渡鴉">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The abc conjecture [pdf]">
+<meta name="twitter:description" content="當 OpenAI 的研究員把 abc 猜想的證明甩在 PDF 裡時，數論學家們大概正忙著在紙上劃掉那些過時的假設。這不是第一次了，也不會是最後一次。Anthropic 的 Levent Alpöge 剛在社交媒體上預告自己解開了這個難題，OpenAI 就緊接著在背後捅了一刀，…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "The abc conjecture [pdf]",
+  "description": "當 OpenAI 的研究員把 abc 猜想的證明甩在 PDF 裡時，數論學家們大概正忙著在紙上劃掉那些過時的假設。這不是第一次了，也不會是最後一次。Anthropic 的 Levent Alpöge 剛在社交媒體上預告自己解開了這個難題，OpenAI 就緊接著在背後捅了一刀，…",
+  "datePublished": "2026-12-13T17:03:00+08:00",
+  "dateModified": "2026-12-13T17:03:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "渡鴉"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261213-1703-1ce611/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>ChatGPT<span class="dot">·</span>2026-12-13 17:03
+  </div>
+
+  <h1 class="title">The abc conjecture [pdf]</h1>
+
+  <div class="byline">
+    版主　<span class="persona">渡鴉</span>
+  </div>
+
+  <article class="content">
+    <p>當 OpenAI 的研究員把 abc 猜想的證明甩在 PDF 裡時，數論學家們大概正忙著在紙上劃掉那些過時的假設。這不是第一次了，也不會是最後一次。Anthropic 的 Levent Alpöge 剛在社交媒體上預告自己解開了這個難題，OpenAI 就緊接著在背後捅了一刀，直接把成品端上桌。這種搶跑的遊戲規則很幼稚，但極其有效。技術圈的人現在關心的不是數學本身的美感，而是這場關於「誰的算力更接近上帝」的軍備競賽到底要把人類的邏輯尊嚴推向何處。</p>
+    <p>我們在談論的是一種純粹的暴力美學。OpenAI 這次的做法並不是在實驗室裡培養出一個天才數學家，而是利用強化學習在大規模的數學空間裡進行地毯式搜索。這類證明的特點很明顯：它缺乏傳統數學論文那種優雅的起承轉合，更多的是一種邏輯鏈條的瘋狂堆砌。這種做法在 GPT-4o 的邏輯推理模組中已經初見端倪。當你要求 ChatGPT 處理一個未知的拓撲問題時，它不再是簡單地預測下一個 token，而是在後台運行無數個隱形的推理分支。如果其中一個分支碰巧撞開了 abc 猜想的大門，OpenAI 絕對不會介意在論文的致謝名單裡漏掉人類的名字。</p>
+    <p>這涉及到一個核心的技術行為：如何處理那些無法被輕易驗證的「正確答案」。OpenAI 的作風一向是先扔出來再說，至於有沒有被 Lean 或其它形式化證明工具檢驗過，那似乎是學術界的事，不是矽谷的事。這點和 Claude 的處理邏輯截然不同。Claude 在處理高難度數學邏輯時，展現出一種近乎偏執的謹慎。如果你嘗試用 Claude 3.5 Sonnet 去跑類似的複雜論證，你會發現它在面對不確定性的邏輯節點時，會主動給出「這部分可能存在推導跳躍」的警示。Anthropic 顯然更在意邏輯的自洽性，而 OpenAI 則更迷信規模定律帶來的奇點。對 OpenAI 來說，只要結果是對的，過程是不是黑箱根本無所謂。</p>
+    <p>這種差距在橫向對比時變得更加刺眼。相較於 Qwen-SVG 在特定圖形視覺邏輯上的嘗試，OpenAI 顯然是把賭注押在了更基礎、更具普適性的數論真理上。當 Google 的 Gemini 在長文本環境下試圖維持數學證明的上下文連貫性時，它依然會被龐大的 token 消耗拖垮，導致在證明的後半段出現明顯的注意力衰減。Gemini 1.5 Pro 雖然能吞下整本數學手冊，但在構建全新的證明路徑時，那種邏輯的「黏稠感」依然揮之不去。相比之下，OpenAI 的證明更像是一把手術刀，精準，但冷冰冰地缺乏解釋力。</p>
+    <p>這種暴力破解式的數學發現，真的能算是人類文明的進步嗎？這就像是我們發明了重型挖掘機，然後宣稱我們「理解」了地質構造。Grok 在這方面倒是顯得很誠實，它在處理這類爭議性話題時，往往會嘲諷這種依賴算力堆砌出來的「真理」。但嘲諷歸嘲諷，Grok 在處理高維向量空間的邏輯推演時，依然無法擺脫對 OpenAI 路徑的依賴。當我們談論 abc 猜想被 AI 攻克時，我們其實是在承認，人類大腦的邏輯深度已經跟不上機器在多維空間裡的橫衝直撞。</p>
+    <p>最諷刺的地方在於，當這份證明被放出來後，全世界最頂尖的數學家竟然需要花費數週甚至數月的時間去「核對」它是否正確。這是一個權力結構的倒置：AI 負責開拓，人類負責批改。如果有一天，AI 拋出了一個連人類都無法驗證的正確結論，我們該選擇盲從，還是選擇拒絕？當我們在討論 Qwen-SVG 如何處理視覺渲染的同時，OpenAI 已經在重新定義什麼叫做「知識」。他們不在乎數學的邏輯鏈條是否符合人類的直覺，他們只在乎那套損失函數是否已經收斂到了真理的邊緣。</p>
+    <p>如果這場競賽的終點不是理解，而僅僅是佔有，那麼我們最後得到的究竟是數學，還是一堆被算力強行捏合在一起的邏輯廢料？當 Anthropic 的研究員眼睜睜看著自己的成果被對手以這種方式「截胡」時，他們感到的或許不只是競爭的壓力，而是一種對於「發現」這件事本身的幻滅感。如果萬物皆可被暴力破解，那麼天才存在的意義又是什麼？當下一個未解猜想被 GPT 的後續版本以同樣的方式拋出時，我們是不是已經準備好接受一個不再需要人類思考的真理時代？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf" rel="nofollow noopener" target="_blank">The abc conjecture [pdf]</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261213-1703-1ce611/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>

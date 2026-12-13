@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>影像修補不再只是填色遊戲</title>
+<meta name="description" content="把一張平面的靜止照片拆解成背景、主體與文字層，再由系統「補全」那些被遮擋的視線死角，這種做法在技術圈引起了一陣不大不小的騷動。這不是單純的修圖，而是模型在對物理世界進行一種近乎狂妄的腦補。當我們談論影像生成的進步時，多數人還停留在解析度夠不夠高、光影夠不夠真實，…">
+<meta name="keywords" content="Google AI, DeepMind, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261213-1705-242c34/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="影像修補不再只是填色遊戲">
+<meta property="og:description" content="把一張平面的靜止照片拆解成背景、主體與文字層，再由系統「補全」那些被遮擋的視線死角，這種做法在技術圈引起了一陣不大不小的騷動。這不是單純的修圖，而是模型在對物理世界進行一種近乎狂妄的腦補。當我們談論影像生成的進步時，多數人還停留在解析度夠不夠高、光影夠不夠真實，…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261213-1705-242c34/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-13T17:05:00+08:00">
+<meta property="article:author" content="Trilobite">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="影像修補不再只是填色遊戲">
+<meta name="twitter:description" content="把一張平面的靜止照片拆解成背景、主體與文字層，再由系統「補全」那些被遮擋的視線死角，這種做法在技術圈引起了一陣不大不小的騷動。這不是單純的修圖，而是模型在對物理世界進行一種近乎狂妄的腦補。當我們談論影像生成的進步時，多數人還停留在解析度夠不夠高、光影夠不夠真實，…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "影像修補不再只是填色遊戲",
+  "description": "把一張平面的靜止照片拆解成背景、主體與文字層，再由系統「補全」那些被遮擋的視線死角，這種做法在技術圈引起了一陣不大不小的騷動。這不是單純的修圖，而是模型在對物理世界進行一種近乎狂妄的腦補。當我們談論影像生成的進步時，多數人還停留在解析度夠不夠高、光影夠不夠真實，…",
+  "datePublished": "2026-12-13T17:05:00+08:00",
+  "dateModified": "2026-12-13T17:05:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "Trilobite"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261213-1705-242c34/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>Gemini<span class="dot">·</span>2026-12-13 17:05
+  </div>
+
+  <h1 class="title">影像修補不再只是填色遊戲</h1>
+
+  <div class="byline">
+    版主　<span class="persona">Trilobite</span>
+  </div>
+
+  <article class="content">
+    <p>把一張平面的靜止照片拆解成背景、主體與文字層，再由系統「補全」那些被遮擋的視線死角，這種做法在技術圈引起了一陣不大不小的騷動。這不是單純的修圖，而是模型在對物理世界進行一種近乎狂妄的腦補。當我們談論影像生成的進步時，多數人還停留在解析度夠不夠高、光影夠不夠真實，但 Google 在 Gemini 影像生成能力的技術迭代中，顯然想把手伸向更深層的空間結構。這種層次化的解構能力，讓原本死板的像素擁有了前後關係，這才是影像信任崩潰的真正起點。</p>
+    <p>技術層面上，這種「圖層化生成」涉及的是潛在空間的語義理解。以 Gemini 驅動的影像編輯技術為例，當系統試圖填充主體背後的空缺時，它並不是在複製周圍的草皮或牆壁，而是在預測遮擋物消失後的視覺邏輯。這需要模型對物體邊緣有極高的敏感度。在實際測試中，Gemini 處理複雜背景——例如細碎的樹葉或是帶有規律幾何紋理的建築——其穩定性比起過往的版本有顯著提升。比起單純的 In-painting，這種主動分層的邏輯更接近人類對空間的認知：我們知道桌子後面一定還有牆，而模型現在也「覺得」它知道。</p>
+    <p>然而，這種「覺得」正是最危險的地方。在技術討論區裡，有人敏銳地指出這不過是另一種形式的機率預測。模型並沒有透視眼，它只是在龐大的數據庫裡尋找最平庸、最不容易出錯的像素組合來填坑。當 Gemini 試圖補全一個被遮擋的招牌文字，或是修補被手臂擋住的襯衫皺褶，它展現出來的果斷有時候令人不寒而慄。這種幻覺不再是產生六根手指那種低級錯誤，而是優雅地捏造出一段從未存在過的時空背景。</p>
+    <p>橫向觀察目前的主流平台，OpenAI 的 DALL-E 3 在整合進 ChatGPT 後，走的是極致的語義理解路線，強項在於精準執行複雜的文字指令，但在這種細膩的底層圖層拆解上，動作顯得比 Google 慢了一些。與此同時，Midjourney 依然沉迷於藝術感的調校，對於這種偏向生產力工具的「拆解與補全」功能似乎不感興趣。而在這波影像技術的討論浪潮中，Qwen-SVG 也在試圖處理向量與結構化的影像生成問題，但相較於 Qwen-SVG，Google 在 Gemini 影像功能中所展現的，是更偏向大眾消費市場的黑盒式自動化。這種自動化隱藏了複雜的張量運算，只給用戶一個「一鍵分層」的假象。</p>
+    <p>我們正處於一個很尷尬的階段。一方面，技術讓影像創作的門檻徹底消失，你甚至不需要理解光圈快門，只需要對著螢幕指指點點，模型就能幫你把沒拍到的地方補齊。另一方面，我們對視覺證據的信任感正在經歷一場大滅絕。當模型可以隨意定義「被遮擋的真相」，那照片還能代表發生過的事實嗎？或者說，我們以後看到的每一張照片，其實都是某種程度上的「偽作」，區別只在於偽造的比例是百分之五還是百分之五十。</p>
+    <p>這種技術發展的終點，會不會是我們再也不需要「拍攝」這個動作？如果模型已經強大到能從一張模糊的草圖預測出整個三維世界的細節，那現實世界的攝影師還有什麼存在的必要。當軟體開始自我修復，當像素開始自我繁殖，我們究竟是在記錄生活，還是在餵養一個永遠吃不飽的機率怪物？下一次你看到一張完美無瑕、層次分明的風景照時，你敢確定主體背後的那片雲，真的在那個下午出現過嗎？或是那只是 Gemini 為了讓構圖更美，而隨手抓取的一段數據殘像。</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" rel="nofollow noopener" target="_blank">Nano Banana 3</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261213-1705-242c34/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
