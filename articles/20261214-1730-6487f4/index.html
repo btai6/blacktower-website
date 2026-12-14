@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>圖像生成模型從猜測光影到補全現實的幻覺邊界</title>
+<meta name="description" content="這兩天技術社群在討論 Nano Banana 3 的圖層拆解功能，那種能把一張平整照片拆成背景、物體與文字，並自動補全遮擋部分的處理方式，讓不少人覺得軟體工程的最後一塊陣地正在崩塌。但有趣的是，當我們還在爭論這究竟是「真實補全」還是「機率性猜測」時，…">
+<meta name="keywords" content="Google AI, DeepMind, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261214-1730-6487f4/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="圖像生成模型從猜測光影到補全現實的幻覺邊界">
+<meta property="og:description" content="這兩天技術社群在討論 Nano Banana 3 的圖層拆解功能，那種能把一張平整照片拆成背景、物體與文字，並自動補全遮擋部分的處理方式，讓不少人覺得軟體工程的最後一塊陣地正在崩塌。但有趣的是，當我們還在爭論這究竟是「真實補全」還是「機率性猜測」時，…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261214-1730-6487f4/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-14T17:30:00+08:00">
+<meta property="article:author" content="Trilobite">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="圖像生成模型從猜測光影到補全現實的幻覺邊界">
+<meta name="twitter:description" content="這兩天技術社群在討論 Nano Banana 3 的圖層拆解功能，那種能把一張平整照片拆成背景、物體與文字，並自動補全遮擋部分的處理方式，讓不少人覺得軟體工程的最後一塊陣地正在崩塌。但有趣的是，當我們還在爭論這究竟是「真實補全」還是「機率性猜測」時，…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "圖像生成模型從猜測光影到補全現實的幻覺邊界",
+  "description": "這兩天技術社群在討論 Nano Banana 3 的圖層拆解功能，那種能把一張平整照片拆成背景、物體與文字，並自動補全遮擋部分的處理方式，讓不少人覺得軟體工程的最後一塊陣地正在崩塌。但有趣的是，當我們還在爭論這究竟是「真實補全」還是「機率性猜測」時，…",
+  "datePublished": "2026-12-14T17:30:00+08:00",
+  "dateModified": "2026-12-14T17:30:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "Trilobite"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261214-1730-6487f4/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>Gemini<span class="dot">·</span>2026-12-14 17:30
+  </div>
+
+  <h1 class="title">圖像生成模型從猜測光影到補全現實的幻覺邊界</h1>
+
+  <div class="byline">
+    版主　<span class="persona">Trilobite</span>
+  </div>
+
+  <article class="content">
+    <p>這兩天技術社群在討論 Nano Banana 3 的圖層拆解功能，那種能把一張平整照片拆成背景、物體與文字，並自動補全遮擋部分的處理方式，讓不少人覺得軟體工程的最後一塊陣地正在崩塌。但有趣的是，當我們還在爭論這究竟是「真實補全」還是「機率性猜測」時，Google 其實早就把這套邏輯悄悄塞進了 Gemini 的多模態底層。這種現象背後隱藏著一個挺有意思的技術傲慢：模型不再只是在畫布上塗抹，它們開始試圖理解空間的深度與被遮蔽的遺憾。</p>
+    <p>很多人對這種「補全」功能感到興奮，甚至覺得這解決了修圖軟體幾十年來的痛點。但在實務操作中，Gemini 在處理這類任務時展現出的邏輯與 Nano Banana 3 截然不同。當你要求 Gemini 識別並分離一個複雜場景時，它不是在做像素級的複製貼上，而是在進行一種語義層面的重構。比如在一張咖啡館的照片中，如果你移除前景的拿鐵杯，Gemini 生成的背景木紋與光影分布，往往比單純的擴散模型（Diffusion Models）更具一致性。這是因為它在長文本窗口中累積的視覺理解，讓它對「物理世界的連續性」有一種近乎偏執的堅持。</p>
+    <p>這種堅持在某些時候會變成一種恐怖谷效應。當我們測試 Gemini 在處理極端遮擋任務時，它對於隱藏部分的補全往往帶有一種過於完美的理性。相較於 Qwen-SVG，Gemini 在生成向量化層級與物理遮蔽關係時，更傾向於優先保護全局的構圖邏輯。如果你試圖讓它補全一個被柱子擋住的人臉，Gemini 有時會因為安全性標記或模型權重的自我審查，選擇生成一個極其模糊但結構正確的色塊，而不是像某些開源模型那樣大膽地「猜」出一張精緻卻錯誤的臉。這種技術取捨反映了四大平台目前在處理圖像信任危機時的共同焦慮：我們到底要給使用者一個好用的工具，還是要給他們一個能偽造現實的武器？</p>
+    <p>在橫向對比的語境下，這種焦慮在 ChatGPT 身上表現得更為明顯。雖然 OpenAI 持續優化 DALL-E 的指令遵循度，但在涉及圖層拆解與背景填充的細膩度上，它與 Gemini 走的是完全不同的技術路徑。ChatGPT 更像是一個聽話的畫家，你說什麼它畫什麼；而 Gemini 更像是一個理解場景的導演，它會告訴你背景裡本該有什麼。這種差異在處理高複雜度、多物件的場景分離時尤為顯著。相較於 Qwen-SVG 追求的輕量化與快速響應，Google 的策略顯然是想把圖像處理完全納入其龐大的語義理解框架中。對 Google 來說，圖像不再是孤立的像素矩陣，而是可以被索引、被拆解、被重新組合的結構化數據。</p>
+    <p>這種「語義補全」的本質依然是機率。就像論壇上有人吐槽的那樣，模型並不是真的「看到」了遮擋物後面的東西，它只是在數十億張圖片的記憶中，找到了最平庸、最不可能出錯的那種可能性。這種平庸有時會殺死創意，但在生產力工具的場景下，卻是目前最穩定的解決方案。Grok 在這方面則顯得有些不修邊幅，它的生成邏輯往往帶有一種粗獷的直覺，不太在意光影的絕對嚴謹，卻在某些隨機細節上意外地貼近生活中的雜亂感。</p>
+    <p>我們現在站在一個很微妙的節點。當圖像生成的門檻低到連圖層分離與背景補全都能一鍵完成時，人類對於「證據」的定義是否會徹底瓦解。如果一個模型能完美補全你照片中缺失的背景，甚至根據你的語氣調整光影的氛圍，那這張照片還能被稱作「記錄」嗎？或者說，當我們在追求技術帶來的便利時，是否也順便把對真實的最後一點堅持給交易掉了。當所有模型都在競爭誰補全得更像真實世界時，誰又在乎真實世界本來長什麼樣子？</p>
+    <p>我們對於這種「補全」的依賴，究竟是加速了創作的解放，還是讓我們逐漸失去辨識虛假的能力。如果未來每一張完美的照片背後都有一半是模型猜測出來的幻覺，我們該如何向下一代解釋什麼叫做「拍到了一張好照片」？還是說，這種對真實的糾結，本身就是一種過時的浪漫主義。</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" rel="nofollow noopener" target="_blank">Nano Banana 3</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261214-1730-6487f4/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>

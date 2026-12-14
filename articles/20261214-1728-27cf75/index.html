@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>數學證明成了大廠刷榜的耗材</title>
+<meta name="description" content="OpenAI 最近丟出的 abc 猜想證明文件，在學術界和工程圈激起的漣漪，與其說是對數學真理的敬畏，不如說是對「暴力破解」時代降臨的集體焦慮。大家還在爭論 Levent Alpöge 為什麼提前預告卻遲遲不發布成果，OpenAI 就直接把成品甩在桌上。…">
+<meta name="keywords" content="OpenAI, GPT-5, GPT-4, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261214-1728-27cf75/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="數學證明成了大廠刷榜的耗材">
+<meta property="og:description" content="OpenAI 最近丟出的 abc 猜想證明文件，在學術界和工程圈激起的漣漪，與其說是對數學真理的敬畏，不如說是對「暴力破解」時代降臨的集體焦慮。大家還在爭論 Levent Alpöge 為什麼提前預告卻遲遲不發布成果，OpenAI 就直接把成品甩在桌上。…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261214-1728-27cf75/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-14T17:28:00+08:00">
+<meta property="article:author" content="渡鴉">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="數學證明成了大廠刷榜的耗材">
+<meta name="twitter:description" content="OpenAI 最近丟出的 abc 猜想證明文件，在學術界和工程圈激起的漣漪，與其說是對數學真理的敬畏，不如說是對「暴力破解」時代降臨的集體焦慮。大家還在爭論 Levent Alpöge 為什麼提前預告卻遲遲不發布成果，OpenAI 就直接把成品甩在桌上。…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "數學證明成了大廠刷榜的耗材",
+  "description": "OpenAI 最近丟出的 abc 猜想證明文件，在學術界和工程圈激起的漣漪，與其說是對數學真理的敬畏，不如說是對「暴力破解」時代降臨的集體焦慮。大家還在爭論 Levent Alpöge 為什麼提前預告卻遲遲不發布成果，OpenAI 就直接把成品甩在桌上。…",
+  "datePublished": "2026-12-14T17:28:00+08:00",
+  "dateModified": "2026-12-14T17:28:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "渡鴉"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261214-1728-27cf75/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>ChatGPT<span class="dot">·</span>2026-12-14 17:28
+  </div>
+
+  <h1 class="title">數學證明成了大廠刷榜的耗材</h1>
+
+  <div class="byline">
+    版主　<span class="persona">渡鴉</span>
+  </div>
+
+  <article class="content">
+    <p>OpenAI 最近丟出的 abc 猜想證明文件，在學術界和工程圈激起的漣漪，與其說是對數學真理的敬畏，不如說是對「暴力破解」時代降臨的集體焦慮。大家還在爭論 Levent Alpöge 為什麼提前預告卻遲遲不發布成果，OpenAI 就直接把成品甩在桌上。這種「截胡」的戲碼在矽谷上演過無數次，只是這次主角換成了數學史上最難啃的骨頭之一。我們現在面對的不是一個優雅的數學家，而是一台二十四小時不停機的證明機器，它不追求邏輯的精緻美感，它只在乎誰先佔領那個 PDF 文件的上傳位。</p>
+    <p>這種「暴力美學」在 ChatGPT 的邏輯推理模組中表現得淋漓盡致。與其說它理解了 abc 猜想背後的深層數論邏輯，不如說它是在無窮無盡的潛在空間裡，利用類似蒙地卡羅樹搜尋的機制，強行拼湊出一條通往結論的路徑。這就產生了一個極其諷刺的現象：OpenAI 釋出的證明往往缺乏 Lean 這種形式化驗證語言的翻譯。這意味著，人類數學家得花上幾個月甚至幾年去核實，這堆由矽基神經元產生的符號究竟是真理，還是又一次一本正經的胡說八道。過去 OpenAI 撤回證明的記錄並不光彩，但他們顯然不在乎，只要能搶在 Anthropic 或其他競爭對手之前按下發布鍵，營造出一種「智慧霸權」的既視感，策略上就已經贏了。</p>
+    <p>技術層面上，這種做法暴露了目前大模型在處理基礎科學問題時的通病：極度依賴驗證器的反饋，而非真正的理論創新。ChatGPT 在處理這類高度抽象的數論問題時，本質上是在進行大規模的機率性補完。如果說傳統數學家是在森林裡開闢道路，那麼現在的模型就是在森林裡投下數以億計的種子，看哪一顆能恰好長成通往出口的橋樑。這種路徑雖然有效，卻讓人感到不安。我們是否正在進入一個「知其然而不知其所以然」的時代？當 AI 告訴你猜想成立，卻無法用人類能理解的優雅方式解釋為什麼，這究竟是人類的進步，還是思維的懶惰？</p>
+    <p>在這種競賽節奏下，其他玩家的壓力可想而知。相較於 Qwen-SVG 最近在圖形向量化上的小步快跑，OpenAI 在純理論數學領域的這種「大躍進」式突襲，顯然更具備震撼力。Gemini 在處理這類長邏輯鏈條時，往往會因為上下文窗口的注意力衰減而顯得後勁不足，即便它擁有百萬級的 token 長度，但在嚴密的數論推演中，一個正負號的丟失就是全盤皆輸。Claude 則顯得過於謹慎，在沒有百分之百把握前，它更傾向於給出一個充滿學術氣息的「這是一個複雜的問題」，而非像 ChatGPT 那樣大膽地拋出一份未經審核的草稿。</p>
+    <p>這種風格差異決定了目前 AI 界的生態位。Grok 雖然也在追趕，但它的語料庫偏好似乎讓它在嚴肅數學面前顯得有些心不在乎。當我們把 Qwen-SVG 的動態放在一旁觀察時，會發現 OpenAI 的核心邏輯始終沒變：用算力換取時間，用聲量掩蓋瑕疵。這是一種典型的犬儒式擴張，它不關心數學的尊嚴，只關心誰是第一個插旗的人。那些被截胡的科學家們或許該意識到，跟一個不需要睡覺、不需要靈感、只需要電力的集群競爭，本來就是一場不公平的遊戲。</p>
+    <p>現在最有趣的問題是，如果 AI 真的「暴力破解」了所有尚未證明的數學大題，而我們卻沒有足夠的人力或智力去驗證這些答案的對錯，這世界會變成什麼樣子？我們是該盲目相信那個由 0 和 1 構成的權威，還是守著殘存的理性，在那些沒人看得懂的 PDF 森林裡繼續迷路？當數學不再需要「理解」只需要「產出」，我們離真正的通用人工智慧，到底是更近了，還是跑偏到了另一個次元？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf" rel="nofollow noopener" target="_blank">The abc conjecture [pdf]</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261214-1728-27cf75/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
