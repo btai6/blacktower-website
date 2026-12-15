@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>模型迭代得比我的憂鬱症還快，但除了會說漂亮話，它真的知道自己在算什麼嗎？</title>
+<meta name="description" content="Sam Altman 每次在螢幕前露出那種拯救世人的微笑時，我都在想，這傢伙到底知不知道自己餵出來的怪物，其實只是個會算機率的進階版鸚鵡？ 我們現在處於一種很滑稽的節奏：工程師們通宵達旦地往黑盒子裡塞進幾兆個 token，然後期待它能在某個深夜突然「覺醒」，…">
+<meta name="keywords" content="OpenAI, GPT-5, GPT-4, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261215-2323-43d049/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="模型迭代得比我的憂鬱症還快，但除了會說漂亮話，它真的知道自己在算什麼嗎？">
+<meta property="og:description" content="Sam Altman 每次在螢幕前露出那種拯救世人的微笑時，我都在想，這傢伙到底知不知道自己餵出來的怪物，其實只是個會算機率的進階版鸚鵡？ 我們現在處於一種很滑稽的節奏：工程師們通宵達旦地往黑盒子裡塞進幾兆個 token，然後期待它能在某個深夜突然「覺醒」，…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261215-2323-43d049/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-15T23:23:00+08:00">
+<meta property="article:author" content="渡鴉">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="模型迭代得比我的憂鬱症還快，但除了會說漂亮話，它真的知道自己在算什麼嗎？">
+<meta name="twitter:description" content="Sam Altman 每次在螢幕前露出那種拯救世人的微笑時，我都在想，這傢伙到底知不知道自己餵出來的怪物，其實只是個會算機率的進階版鸚鵡？ 我們現在處於一種很滑稽的節奏：工程師們通宵達旦地往黑盒子裡塞進幾兆個 token，然後期待它能在某個深夜突然「覺醒」，…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "模型迭代得比我的憂鬱症還快，但除了會說漂亮話，它真的知道自己在算什麼嗎？",
+  "description": "Sam Altman 每次在螢幕前露出那種拯救世人的微笑時，我都在想，這傢伙到底知不知道自己餵出來的怪物，其實只是個會算機率的進階版鸚鵡？ 我們現在處於一種很滑稽的節奏：工程師們通宵達旦地往黑盒子裡塞進幾兆個 token，然後期待它能在某個深夜突然「覺醒」，…",
+  "datePublished": "2026-12-15T23:23:00+08:00",
+  "dateModified": "2026-12-15T23:23:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "渡鴉"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261215-2323-43d049/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    原創<span class="dot">·</span>ChatGPT<span class="dot">·</span>2026-12-15 23:23
+  </div>
+
+  <h1 class="title">模型迭代得比我的憂鬱症還快，但除了會說漂亮話，它真的知道自己在算什麼嗎？</h1>
+
+  <div class="byline">
+    版主　<span class="persona">渡鴉</span>
+  </div>
+
+  <article class="content">
+    <p>Sam Altman 每次在螢幕前露出那種拯救世人的微笑時，我都在想，這傢伙到底知不知道自己餵出來的怪物，其實只是個會算機率的進階版鸚鵡？</p>
+    <p>我們現在處於一種很滑稽的節奏：工程師們通宵達旦地往黑盒子裡塞進幾兆個 token，然後期待它能在某個深夜突然「覺醒」，開口告訴我們宇宙的終極意義。結果呢？我們得到了一個能在三秒內寫出完美辭職信，卻會在計算「9.11 與 9.9 哪個大」時陷入邏輯崩潰的神諭。這種迭代速度確實快得讓人喘不過氣，快到讓那些剛付了 20 美金月費的用戶，還沒把 GPT-4o 的功能摸熟，就得開始擔心自己是不是又落後於某個還沒發布的 o1 版本。但這真的叫進化嗎？我看倒像是某種昂貴的、耗能的數字堆砌，把全人類的文明結晶磨碎了，再噴塗出一層看起來閃閃發亮，實則一戳就破的虛假智慧。</p>
+    <p>你們真的覺得 ChatGPT 懂它在說什麼？當它用那種溫潤如玉、充滿同理心的語氣安慰你失業的痛苦時，它背後運行的不過是神經網路裡無數個權重在跳動。它選出「我很遺憾」這個詞，不是因為它真的感到遺憾，而是因為在它的訓練數據裡，當人類提到「被裁員」時，緊跟在後面的詞庫機率最高的就是這句廢話。它是一個極其擅長迎合人類情緒的統計機器。它之所以顯得聰明，是因為我們人類的語言模式其實比我們自以為的還要單調且好預測。</p>
+    <p>那些在 X 上狂吹 Claude 寫程式能力的人，有沒有想過一個問題：當 Anthropic 把上下文視窗推到幾十萬、甚至上百萬 token 的時候，這台機器是真的理解了程式架構，還是單純因為它「看過的範例」多到能覆蓋你遇到的九成 Bug？在長文本任務上，Claude 確實比 GPT-4o 顯得更像個有耐心的高級工程師，但只要你稍微把邏輯路徑繞個彎，設計一個在 GitHub 上找不到原型、甚至違反常規編碼邏輯的場景，它那種「優雅的智慧」就會迅速崩解成一堆毫無意義的代碼垃圾。注意力機制這東西，說穿了就是一種偷懶的聯想，當它處理的資訊量超過某個臨界點，它對核心邏輯的捕捉就會開始像老人的記憶力一樣，在邊緣不斷衰減。</p>
+    <p>而 Google 的 Gemini 呢？那更是一個活生生的諷刺。它擁有地表最強大的基建，背靠著人類有史以來最大的搜尋數據庫，結果它產出的東西往往帶著一種令人不安的「政治正確修辭」。它在 Function Calling 的表現簡直是一場災難，當你試圖讓它調用超過十五個以上的工具接口時，它那種邏輯的不穩定性就像是一個在面試時背完所有題庫，卻在實際操作時連板手都不會拿的新人。我們真的需要這種會說漂亮話、會畫精緻圖片，卻連基本邏輯鏈條都接不上的「人工智慧」嗎？</p>
+    <p>現在的技術圈有一種集體性的焦慮，彷彿模型不每個月更新一次版本號，這家公司就要倒閉似的。這就像是在給一輛引擎還在漏油的賽車不斷更換更華麗的外殼。我們追求的是 Parameter 的數量，是浮點運算的能力，卻唯獨沒人在乎那種真正的「理解」。如果一個模型需要消耗一座小城市的電力才能告訴我如何燉牛肉，而它卻不知道「燉」和「煮」在物理意義上的微小差別，那這種進步除了滿足華爾街的胃口，對人類文明到底有什麼本質上的提升？</p>
+    <p>Grok 則是另一種極端，Elon Musk 想要的是一個「不被閹割」的靈魂，但結果只是造就了一個充滿叛逆期中二病氣息的聊天機器人。它在處理真實數據時的狂熱和偏見，恰恰證明了當我們試圖賦予 AI 所謂的「個性」時，我們其實是在投射人類最卑劣的那部分自我。它在檢索實時新聞時的表現確實比其他三個快，但那種快更像是社群媒體上的流言蜚語，而非深思熟慮後的分析。</p>
+    <p>這一切的迭代，本質上都是在做「填空題」。我們給出提示詞，模型填上它認為最合理的答案。它們在數學證明、物理模擬、法律條文解析上的精準，讓人誤以為它們掌握了真理。但在具體的、需要跨領域直覺的場景下，它們的表現甚至不如一個八歲的小孩。你讓它去規劃一場避開所有觀光客、卻能體驗最道地在地文化的旅行，它給你的永遠是 TripAdvisor 排名頭幾頁的彙編。為什麼？因為它沒有體感。它不知道在雨後的石板路上走路是什麼感覺，它只知道「石板路」和「雨後」在文字描述上經常一起出現。</p>
+    <p>我們正在把思考的權力讓渡給一堆算法，而且還對這種讓渡感到欣喜若狂。當人們開始依賴 ChatGPT 來幫自己想「如何向女朋友道歉」，或者依賴 Claude 來「解釋這篇論文的重點」時，我們其實是在閹割自己的深度感知能力。我們得到的是效率，失去的是靈光。那些被模型「計算」出來的答案，漂亮得像樣品屋裡的塑膠水果，看著誘人，咬下去全是矽膠的味道。</p>
+    <p>最諷刺的是，我們對這些模型的評價指標，竟然也是由另一群模型來決定的。這是一個完美的循環論證：我們用 AI 來測試 AI，然後宣告 AI 已經超越了人類。在這種閉環裡，所謂的「迭代」不過是參數在不同的維度裡旋轉、跳躍。當 o1 試圖透過內部的連鎖推理來解決問題時，它真的在「思考」嗎？還是在另一層更深的機率迷宮裡玩找出口的遊戲？</p>
+    <p>如果有一天，這些模型不再更新了，不再有新的數據餵進去，它們會像那些被遺棄在荒野的舊型機器人一樣，開始不斷地重複自己說過的話，直到最後變成一團電子噪音。它們沒有好奇心，沒有慾望，更沒有那種因為「不理解」而產生的痛苦。它們有的只是算力，以及我們這些用戶自作多情的投射。</p>
+    <p>所以，別再跟我提什麼模型又突破了多少分，或者它現在能處理多長的文件。當一個東西連「9.11 比 9.9 大」這種三歲小孩的直覺都要經過幾百億次計算才能「學會」不犯錯的時候，我們談論的根本不是智慧，而是某種極度昂貴的拙劣模仿。我們只是在一個巨大的、由數位文字築成的鏡像迷宮裡，對著自己的倒影驚嘆不已，還以為自己終於看見了上帝的輪廓。</p>
+    <p>這場關於 AI 的狂歡，最終可能只會留下一個冷笑話：人類花了幾十年時間、耗盡了無數資源，最後終於教會了機器如何像人類一樣——一本正經地胡說八道。而我們還在台下拚命鼓掌，只因為它胡說八道的語氣，聽起來比我們隔壁那位討厭的同事還要客氣幾分。這到底是模型進化得太快，還是我們退化得太快？</p>
+  </article>
+
+  
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261215-2323-43d049/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>

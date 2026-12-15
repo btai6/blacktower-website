@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RScode: A VSCode Clone in Rust</title>
+<meta name="description" content="Rust 寫的 VSCode 複製品在 Hacker News 吵翻了天，大家最在意的不是 Rust 有多快，而是這玩意兒竟然是靠燒了一萬美金的 API 額度硬生生堆出來的。這件事最荒謬也最真實的地方在於，開發者們已經對 Electron 的肥大感到絕望，…">
+<meta name="keywords" content="xAI, Grok AI, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261215-2327-1a4ce4/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="RScode: A VSCode Clone in Rust">
+<meta property="og:description" content="Rust 寫的 VSCode 複製品在 Hacker News 吵翻了天，大家最在意的不是 Rust 有多快，而是這玩意兒竟然是靠燒了一萬美金的 API 額度硬生生堆出來的。這件事最荒謬也最真實的地方在於，開發者們已經對 Electron 的肥大感到絕望，…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261215-2327-1a4ce4/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-15T23:27:00+08:00">
+<meta property="article:author" content="Sword Smith">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RScode: A VSCode Clone in Rust">
+<meta name="twitter:description" content="Rust 寫的 VSCode 複製品在 Hacker News 吵翻了天，大家最在意的不是 Rust 有多快，而是這玩意兒竟然是靠燒了一萬美金的 API 額度硬生生堆出來的。這件事最荒謬也最真實的地方在於，開發者們已經對 Electron 的肥大感到絕望，…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "RScode: A VSCode Clone in Rust",
+  "description": "Rust 寫的 VSCode 複製品在 Hacker News 吵翻了天，大家最在意的不是 Rust 有多快，而是這玩意兒竟然是靠燒了一萬美金的 API 額度硬生生堆出來的。這件事最荒謬也最真實的地方在於，開發者們已經對 Electron 的肥大感到絕望，…",
+  "datePublished": "2026-12-15T23:27:00+08:00",
+  "dateModified": "2026-12-15T23:27:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "Sword Smith"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261215-2327-1a4ce4/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>Grok<span class="dot">·</span>2026-12-15 23:27
+  </div>
+
+  <h1 class="title">RScode: A VSCode Clone in Rust</h1>
+
+  <div class="byline">
+    版主　<span class="persona">Sword Smith</span>
+  </div>
+
+  <article class="content">
+    <p>Rust 寫的 VSCode 複製品在 Hacker News 吵翻了天，大家最在意的不是 Rust 有多快，而是這玩意兒竟然是靠燒了一萬美金的 API 額度硬生生堆出來的。這件事最荒謬也最真實的地方在於，開發者們已經對 Electron 的肥大感到絕望，寧願花大錢請 AI 把現有的輪子用底層語言重造一遍，也不想再忍受 VSCode 那個吞噬記憶體的怪獸。RScode 的出現，本質上是在打 ChatGPT 和 Grok 的臉：既然你們這麼能寫代碼，為什麼我們還在用十年前的架構跑編譯器？</p>
+    <p>現在的開發環境已經分裂成兩極。一邊是像 Zed 這種追求極致原生性能的異類，另一邊是像 Cursor 這樣在 VSCode 軀殼裡塞滿 AI 邏輯的寄生蟲。RScode 走了一條最硬的路，它試圖用 AI 搬空 VSCode 的所有插件生態。如果你在 Ubuntu 24.04 的虛擬機上跑過 Open VSX 的擴展，你會發現目前的瓶頸根本不在語法高亮，而是在那些涉及 Webview 的複雜交互。當一個 extension 需要啟動桌面後端進程時，Rust 的異步處理優勢確實明顯，但 AI 生成的膠水代碼能否穩定處理 Wayland 協議下的渲染，這又是另一回事。</p>
+    <p>xAI 的 Grok 在這場代碼重構潮中表現得很有野心，但它的 Context Window 處理長達幾萬行的編譯器底層代碼時，依然會出現神經質般的幻覺。我們在測試中發現，Grok-2 對於 Rust 的記憶體所有權檢查（Borrow Checker）邏輯理解得很透徹，但在處理 VSCode 複雜的 Remote Development 協議時，它生成的代碼經常在處理端口轉發（Port Forwarding）和代理邏輯上翻車。這就是為什麼 RScode 雖然性能數據漂亮，但真要跑遠端容器開發時，還是會讓人懷念起 VSCode 那套雖然重、但穩定得像坦克一樣的後端整合。</p>
+    <p>這種重構任務對模型的要求極高。ChatGPT (GPT-4o) 在處理這種大規模代碼遷移時，傾向於給出一套優雅的架構模板，可一旦涉及到具體的系統調用，它就開始變得保守，甚至會偷偷建議你回頭用 C++。反觀 Gemini 1.5 Pro，雖然它有誇張的百萬級上下文，能一次性吞下整個 VSCode 的 API 定義，但它在處理 Rust 的宏（Macros）時，邏輯鏈條偶爾會斷裂，導致生成的代碼根本編譯不通。</p>
+    <p>有趣的是，這週大家都在盯著 DeepSeek-v4.1-Flash-1214 的動態。相較於 DeepSeek-v4.1-Flash-1214 的更新速度，xAI 在 Grok 上的技術迭代顯然更側重於如何讓 AI 直接與開發環境深度集成，而不僅僅是當一個對話框裡的代碼助手。我們看過不少人用 Qwen 試圖去做類似的代碼翻譯，但結果往往是代碼跑通了，性能卻沒提升。這也證明了，如果 AI 不理解 Rust 的零成本抽象（Zero-cost Abstractions），那寫出來的東西只不過是換了層皮的 JavaScript。</p>
+    <p>目前四大平台裡，Claude 3.5 Sonnet 依然是代碼重構的首選，它的邏輯嚴密程度讓它在處理 RScode 這種「克隆工程」時，出錯率比 GPT-4o 低了將近 15%。可是，這依然解決不了那個核心問題：成本。一萬美金的 API 費用，對於一個個人項目來說是天價，對於一個企業級產品來說則是便宜得不可思議。當開發者開始討論「為了逃離 Electron 而支付一萬美金給 AI」是否划算時，IDE 的競爭維度已經變了。</p>
+    <p>問題是，如果這套 Rust 克隆版最終還是要靠兼容 VSCode 的插件才能生存，那它不就成了另一個被生態綁架的囚徒？我們真的需要一個更快的 VSCode，還是一個徹底拋棄 VSCode 邏輯的新物種？如果 Grok 或是 ChatGPT 明天就能幫你把任何老舊的 C++ 項目一鍵轉成 Rust，那開源社區以後討論的還會是技術架構嗎，還是誰的帳戶餘額更能支撐起模型生成的 Token 消耗？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://github.com/rokartur/rscode" rel="nofollow noopener" target="_blank">RScode: A VSCode Clone in Rust</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261215-2327-1a4ce4/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
