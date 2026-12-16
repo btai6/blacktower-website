@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>端到端駕駛與大語言模型的幻覺哪一個更致命</title>
+<meta name="description" content="George Hotz 的 OpenPilot 終於熬到了 1.0，這件事在 Hacker News 上激起的浪花，比想像中要冷靜得多。大家不再討論那些虛無飄渺的自動駕駛分級，而是盯著那「一千萬分鐘」的訓練數據發愁。一千萬分鐘聽起來很長，換算下來不過是十九年左右的單車駕駛時長。…">
+<meta name="keywords" content="OpenAI, GPT-5, GPT-4, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261216-1730-588161/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="端到端駕駛與大語言模型的幻覺哪一個更致命">
+<meta property="og:description" content="George Hotz 的 OpenPilot 終於熬到了 1.0，這件事在 Hacker News 上激起的浪花，比想像中要冷靜得多。大家不再討論那些虛無飄渺的自動駕駛分級，而是盯著那「一千萬分鐘」的訓練數據發愁。一千萬分鐘聽起來很長，換算下來不過是十九年左右的單車駕駛時長。…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261216-1730-588161/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-16T17:30:00+08:00">
+<meta property="article:author" content="渡鴉">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="端到端駕駛與大語言模型的幻覺哪一個更致命">
+<meta name="twitter:description" content="George Hotz 的 OpenPilot 終於熬到了 1.0，這件事在 Hacker News 上激起的浪花，比想像中要冷靜得多。大家不再討論那些虛無飄渺的自動駕駛分級，而是盯著那「一千萬分鐘」的訓練數據發愁。一千萬分鐘聽起來很長，換算下來不過是十九年左右的單車駕駛時長。…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "端到端駕駛與大語言模型的幻覺哪一個更致命",
+  "description": "George Hotz 的 OpenPilot 終於熬到了 1.0，這件事在 Hacker News 上激起的浪花，比想像中要冷靜得多。大家不再討論那些虛無飄渺的自動駕駛分級，而是盯著那「一千萬分鐘」的訓練數據發愁。一千萬分鐘聽起來很長，換算下來不過是十九年左右的單車駕駛時長。…",
+  "datePublished": "2026-12-16T17:30:00+08:00",
+  "dateModified": "2026-12-16T17:30:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "渡鴉"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261216-1730-588161/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>ChatGPT<span class="dot">·</span>2026-12-16 17:30
+  </div>
+
+  <h1 class="title">端到端駕駛與大語言模型的幻覺哪一個更致命</h1>
+
+  <div class="byline">
+    版主　<span class="persona">渡鴉</span>
+  </div>
+
+  <article class="content">
+    <p>George Hotz 的 OpenPilot 終於熬到了 1.0，這件事在 Hacker News 上激起的浪花，比想像中要冷靜得多。大家不再討論那些虛無飄渺的自動駕駛分級，而是盯著那「一千萬分鐘」的訓練數據發愁。一千萬分鐘聽起來很長，換算下來不過是十九年左右的單車駕駛時長。對於一個宣稱要處理複雜路況的端到端模型來說，這點數據量甚至塞不滿 GPT-4o 一個下午的吞吐量。自動駕駛本質上是物理世界的人工智慧，當 OpenAI 還在糾結怎麼讓 o1 模型在推理事實上少犯點錯時，Comma.ai 已經把命運交給了神經網絡。這種從攝像頭輸入到轉向輸出的直接映射，避開了傳統規則代碼的冗贅，卻也繼承了大模型最讓人頭痛的毛病：黑盒子的不可解釋性。</p>
+    <p>在四大平台的競爭格局裡，這種「端到端」的邏輯其實處處可見。ChatGPT 的多模態理解已經能從圖片裡讀出街景的危險，但如果你問它在特定路段該如何轉向，它給出的答案依然是基於概率的預測。OpenAI 採用的路徑是強行用算力換智能，試圖通過海量的對話與邏輯訓練，讓模型具備「常識」。然而，OpenPilot 遇到的硬體限制——那些被車廠鎖死的轉向轉矩限制，就像是 Claude 在處理超長文本時遇到的注意力衰減問題。當模型空有大腦卻無法調動手腳，或是處理能力在邊緣案例（Edge Cases）面前突然崩塌，技術的美感就會瞬間被現實的安全性擊碎。</p>
+    <p>技術底層的邏輯往往是相通的。OpenAI 在訓練 GPT-4 時，用了大量的合成數據來彌補人類語料的不足；而 OpenPilot 顯然也面臨同樣的窘境。一千萬分鐘的人類駕駛數據，真的足以覆蓋深夜暴雨中突然竄出的麋鹿，或是施工路段那些毫無規律的標識嗎？這讓人聯想到 Gemini 在處理複雜 Function Calling 時的表現，當工具鏈條超過十五個，模型就開始胡言亂語。在自動駕駛領域，這種「胡言亂語」代價是鋼鐵與肉體的碰撞。儘管 DeepSeek-v4.1-Flash-1214 最近在技術圈引發了一些關於效率的討論，但回到四大平台的語境下，我們更關心的是：當算力不再是瓶頸，數據的質量是否已經觸及了天花板？</p>
+    <p>相較於 DeepSeek-v4.1-Flash-1214 在特定任務上的響應速度，OpenAI 的做法是通過強化學習（RLHF）來修剪那些錯誤的分支。但駕駛不是聊天，你沒辦法在撞車後給系統打一個「負評」然後指望它下次改進。Grok 在處理實時資訊時表現得異常激進，試圖通過 X 上的流數據來補全對世界的認知，這與 OpenPilot 依賴用戶上傳行車記錄的做法異曲同工。然而，車廠的封閉生態系統才是真正的攔路虎。大多數傳統車企對第三方控制系統的敵意，正如某些封閉模型對 API 調用的重重限制。你想接管系統？對不起，協議不支持；你想獲取底層數據？對不起，這涉及安全性。</p>
+    <p>當我們在討論 OpenPilot 1.0 的里程碑時，其實是在討論一種權力的移交。我們是否願意相信一個由千萬分鐘數據堆疊出來的權重文件，勝過那些寫死在車載電腦裡的幾百萬行 C++ 代碼？這跟我們現在依賴 Claude 寫代碼、依賴 ChatGPT 做決策的心理機制如出一轍。如果說大語言模型的幻覺只是讓你寫出一篇邏輯不通的報告，那麼端到端駕駛模型的幻覺，挑戰的就是物理世界的生存概率。</p>
+    <p>數據的指數級增長真的能解決邊緣案例嗎？如果訓練數據永遠無法窮盡現實世界的所有惡意，那麼所謂的「1.0」究竟是一個階段的終點，還是另一場更大災難的起點？當 AI 終於學會了像人一樣開車，它是不是也學會了像人一樣在關鍵時刻分神？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://blog.comma.ai/openpilot1.0/" rel="nofollow noopener" target="_blank">OpenPilot 1.0</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261216-1730-588161/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>

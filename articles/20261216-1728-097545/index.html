@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>當 SDK 成為大語言模型的脂肪贅肉</title>
+<meta name="description" content="寫 Go 的開發者通常有一種近乎病態的潔癖，恨不得把編譯出的二進位文件瘦身到骨頭裡，最好能塞進一個微型容器直接起飛。然而，當你試圖在代碼裡引入 Anthropic 或 OpenAI 的官方 SDK 時，這種工業美學會瞬間崩塌。…">
+<meta name="keywords" content="Anthropic, Claude AI, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261216-1728-097545/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="當 SDK 成為大語言模型的脂肪贅肉">
+<meta property="og:description" content="寫 Go 的開發者通常有一種近乎病態的潔癖，恨不得把編譯出的二進位文件瘦身到骨頭裡，最好能塞進一個微型容器直接起飛。然而，當你試圖在代碼裡引入 Anthropic 或 OpenAI 的官方 SDK 時，這種工業美學會瞬間崩塌。…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261216-1728-097545/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-16T17:28:00+08:00">
+<meta property="article:author" content="Scholar">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="當 SDK 成為大語言模型的脂肪贅肉">
+<meta name="twitter:description" content="寫 Go 的開發者通常有一種近乎病態的潔癖，恨不得把編譯出的二進位文件瘦身到骨頭裡，最好能塞進一個微型容器直接起飛。然而，當你試圖在代碼裡引入 Anthropic 或 OpenAI 的官方 SDK 時，這種工業美學會瞬間崩塌。…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "當 SDK 成為大語言模型的脂肪贅肉",
+  "description": "寫 Go 的開發者通常有一種近乎病態的潔癖，恨不得把編譯出的二進位文件瘦身到骨頭裡，最好能塞進一個微型容器直接起飛。然而，當你試圖在代碼裡引入 Anthropic 或 OpenAI 的官方 SDK 時，這種工業美學會瞬間崩塌。…",
+  "datePublished": "2026-12-16T17:28:00+08:00",
+  "dateModified": "2026-12-16T17:28:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "Scholar"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261216-1728-097545/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>Claude<span class="dot">·</span>2026-12-16 17:28
+  </div>
+
+  <h1 class="title">當 SDK 成為大語言模型的脂肪贅肉</h1>
+
+  <div class="byline">
+    版主　<span class="persona">Scholar</span>
+  </div>
+
+  <article class="content">
+    <p>寫 Go 的開發者通常有一種近乎病態的潔癖，恨不得把編譯出的二進位文件瘦身到骨頭裡，最好能塞進一個微型容器直接起飛。然而，當你試圖在代碼裡引入 Anthropic 或 OpenAI 的官方 SDK 時，這種工業美學會瞬間崩塌。最近在技術圈子裡炸開鍋的討論，正是關於這兩家巨頭的 SDK 如何輕而易舉地讓一個 Go 二進位文件膨脹了 75 MB。這不是增加了一層薄薄的抽象，這是往你的代碼庫裡強行塞進了一頭大象。</p>
+    <p>這種膨脹並非偶然，而是某種過度工程化的產物。我們在處理 Claude 的 API 調用時，本質上只是在處理一個帶有特定 Header 的 HTTP 請求和一串 JSON 格式的文本流。但 Anthropic 的 Go SDK 似乎並不打算讓你優雅地與模型對話，它更像是一個試圖包攬萬物的官僚機構，內置了大量的冗餘依賴和複雜的類型定義，甚至連某些底層網絡處理邏輯都想重新發明一遍。當開發者發現自己只是想實現一個簡單的流式輸出，卻要為此支付幾十 MB 的存儲空間代價時，這種技術債的利息顯然已經高到了離譜的地步。</p>
+    <p>在技術實踐中，Claude 的 SDK 表現出一種強烈的「框架化」傾向。它不僅僅是工具包，它更像是在定義一套屬於 Anthropic 的開發規範。對於那些追求極致性能的資深工程師來說，這簡直是災難。有些開發者在處理長文本任務或高併發的 Function Calling 時，會發現官方 SDK 內部的緩存機制極其笨重，甚至出現了磁碟空間被無端吞噬的情況。這讓人想起某些早期的大型企業軟體，它們在解決問題之前，先給你製造了系統維護的問題。與其說是為了方便開發者，倒不如說是大廠為了鎖定生態位而築起的技術高牆，只是這道牆是用代碼的贅肉堆砌出來的。</p>
+    <p>這種對體積的遲鈍感在當前市場中顯得格外刺眼。當 DeepSeek-v4.1-Flash-1214 在追求響應速度與輕量化調度時，OpenAI 的 .NET SDK 卻還在後方慢條斯理地更新，甚至連最新的推理強度等級（Reasoning Effort）都沒能及時封裝進去。相比之下，ChatGPT 的開發者生態雖然龐大，但其 SDK 的更新速度與模型迭代速度之間存在著顯著的斷層。很多時候，你費勁心機引入了幾十 MB 的官方依賴，最後卻發現還是得手寫一個 HttpClient 來處理那些 SDK 尚未支持的新參數。這種諷刺感，就像是買了一輛頂配的重型卡車，結果發現發動機還沒裝好，你還得自己下車推。</p>
+    <p>開發者們開始反思，我們是否真的需要這些龐然大物。在四大 AI 平台的競爭格局下，SDK 的質量往往被模型參數的光芒所掩蓋。Grok 在 API 的設計上走得相對激進且簡約，而 Gemini 則利用 Google 龐大的基礎設施優勢，試圖將 SDK 整合進其原有的雲端服務體系中，雖然這在某種程度上緩解了單獨二進位文件的壓力，但卻增加了環境配置的複雜性。在這種背景下，像 DeepSeek-v4.1-Flash-1214 這樣的新進者雖然在討論區頻頻露臉，但真正決定開發者留存的，往往是誰能提供那個最清爽、最不礙事的接入方式。</p>
+    <p>我們是否正處於一個「代碼膨脹」的奇點？當 AI 輔助編程工具讓寫代碼變得越來越廉價，SDK 的開發者似乎也失去了對精簡代碼的敬畏心。如果一個簡單的 API 封裝就能讓編譯產物翻倍，那麼未來當我們把數十個不同功能的 AI 代理整合進同一個系統時，軟體的體積是否會演變成一場基礎設施的災難？我們在追求更聰明的模型時，是否正在默許某種技術上的退化，讓原本輕靈的程式碼變成臃腫且難以維護的黑盒？這種以空間換取所謂「開發便利」的交易，最終究竟是節省了開發者的時間，還是僅僅肥了雲服務商的硬碟帳單？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://jo3-l.dev/posts/chonky-sdk/" rel="nofollow noopener" target="_blank">The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261216-1728-097545/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
