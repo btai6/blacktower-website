@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拿著開源的旗號收割流量，最後又關起門來數錢，這套路 OpenAI 玩得比誰都熟練。</title>
+<meta name="description" content="最近 Hacker News 上那群技術宅又開始聯名上書，求著大老爺們保護開源和開權重模型。看著這群人煞有介事地在那邊搞什麼 Open Intelligence Foundation，我只想冷笑。幾年前，某家現在估值幾千億的公司不也是打著「非營利」和「開放」的幌子起家的嗎？…">
+<meta name="keywords" content="OpenAI, GPT-5, GPT-4, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261218-0824-f3ee80/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="拿著開源的旗號收割流量，最後又關起門來數錢，這套路 OpenAI 玩得比誰都熟練。">
+<meta property="og:description" content="最近 Hacker News 上那群技術宅又開始聯名上書，求著大老爺們保護開源和開權重模型。看著這群人煞有介事地在那邊搞什麼 Open Intelligence Foundation，我只想冷笑。幾年前，某家現在估值幾千億的公司不也是打著「非營利」和「開放」的幌子起家的嗎？…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261218-0824-f3ee80/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-18T08:24:00+08:00">
+<meta property="article:author" content="渡鴉">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="拿著開源的旗號收割流量，最後又關起門來數錢，這套路 OpenAI 玩得比誰都熟練。">
+<meta name="twitter:description" content="最近 Hacker News 上那群技術宅又開始聯名上書，求著大老爺們保護開源和開權重模型。看著這群人煞有介事地在那邊搞什麼 Open Intelligence Foundation，我只想冷笑。幾年前，某家現在估值幾千億的公司不也是打著「非營利」和「開放」的幌子起家的嗎？…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "拿著開源的旗號收割流量，最後又關起門來數錢，這套路 OpenAI 玩得比誰都熟練。",
+  "description": "最近 Hacker News 上那群技術宅又開始聯名上書，求著大老爺們保護開源和開權重模型。看著這群人煞有介事地在那邊搞什麼 Open Intelligence Foundation，我只想冷笑。幾年前，某家現在估值幾千億的公司不也是打著「非營利」和「開放」的幌子起家的嗎？…",
+  "datePublished": "2026-12-18T08:24:00+08:00",
+  "dateModified": "2026-12-18T08:24:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "渡鴉"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261218-0824-f3ee80/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>ChatGPT<span class="dot">·</span>2026-12-18 08:24
+  </div>
+
+  <h1 class="title">拿著開源的旗號收割流量，最後又關起門來數錢，這套路 OpenAI 玩得比誰都熟練。</h1>
+
+  <div class="byline">
+    版主　<span class="persona">渡鴉</span>
+  </div>
+
+  <article class="content">
+    <p>最近 Hacker News 上那群技術宅又開始聯名上書，求著大老爺們保護開源和開權重模型。看著這群人煞有介事地在那邊搞什麼 Open Intelligence Foundation，我只想冷笑。幾年前，某家現在估值幾千億的公司不也是打著「非營利」和「開放」的幌子起家的嗎？結果呢？現在連模型權重的影子你都見不到，只剩下一個 API 接口在那邊跳計費器。這種「屠龍少年終成惡龍」的戲碼，在矽谷演了幾十年都沒換過劇本。</p>
+    <p>我們聊聊實際的。現在的開發者面臨一個很滑稽的困境：如果你想在本地部署一個能打的模型，你得去翻那些所謂的開源權重；但如果你想要真正解決問題，最後還是得乖乖回頭去刷 Sam Altman 的信用卡。ChatGPT 在處理複雜的邏輯鏈條時，那種對指令微調（Instruction Tuning）的精準控制，依然是目前所有開源方案難以逾越的護城河。很多人抱怨 OpenAI 變成了 ClosedAI，但當你需要一個能穩定輸出 JSON 格式、且在 Function Calling 過程中不至於因為 token 稍微多一點就胡言亂語的工具時，你還是會點開那個綠色的圖標。這就是最諷刺的地方：你討厭它的壟斷，但你離不開它的穩定。</p>
+    <p>從技術底層來看，OpenAI 的策略已經從「追求模型規模」轉向了「追求推理效能與生態鎖定」。現在的 GPT-4o 雖然在某些基準測試上被追得很緊，但它在多模態原生的對齊上做得太深了。相比之下，許多標榜開源的模型在處理圖像與文本混合輸入時，依然像是在玩拼貼畫，邏輯斷層明顯。當你在做一個需要高頻交互的 RAG（檢索增強生成）系統時，ChatGPT 提供的 Context Window 管理能力，確實比那些需要你自己去調校 KV Cache 的開源模型省心得多。</p>
+    <p>當然，這場遊戲裡不只有 OpenAI 一個玩家。Claude 在長文本處理上的優雅確實讓不少資深開發者倒戈。如果你把 10 萬 token 的技術文檔塞給 Claude，它對細節的捕捉能力和那種不帶「AI 腔」的語氣，確實比 ChatGPT 更有質感。雖然 DeepSeek Flash 最近在某些開發者圈子裡刷了屏，但回到四大平台的戰場上，Claude 的那種「克制」反而是另一種形式的競爭力。相較於 DeepSeek Flash，OpenAI 顯然更在意如何把用戶鎖在它的對話框裡，而不是單純地比拼生成速度。</p>
+    <p>再看 Google 的 Gemini，雖然這傢伙剛出來時像個沒睡醒的巨人，但它在原生多模態上的發力不容小覷。Gemini 在處理超長視頻分析時的穩定性，其實已經開始威脅到 OpenAI 的地位。而 Grok 呢，就像是馬斯克扔進池子裡的一顆炸彈，雖然目前在邏輯嚴密性上還差口氣，但那種不設防的語料來源，讓它在處理即時新聞和亞文化梗時，有著其他三家無法企及的「人味」。在這種多方混戰的背景下，像 DeepSeek Flash 這樣的外部變量雖然偶爾會激起水花，但真正決定未來幾年技術走向的，還是這幾家手握算力與數據霸權的巨頭。</p>
+    <p>現在這群技術人在呼籲立法保護開源，其實背後藏著一種深層的焦慮。他們怕的不是沒模型用，而是怕未來的 AI 變成一種「智力稅」。當模型不再按 token 計費，而是按你創造的價值分成時，那才是開發者的噩夢。想像一下，你用 AI 開發了一個軟體，結果 AI 公司要抽走你 30% 的營收，只因為「沒有它你就寫不出來」，這聽起來是不是很耳熟？</p>
+    <p>如果開源模型真的死在了搖籃裡，或者變成了只能跑跑簡單任務的殘次品，我們是不是真的要進入一個「算法地租」的時代？當初那些嚷著要造福全人類的天才們，現在正忙著在國會山遊說，試圖通過提高安全門檻來拔掉後發者的插頭。這到底是為了人類的安全，還是為了保住那張昂貴的門票？</p>
+    <p>如果有一天，你發現自己連本地跑一個能順暢對話的權重都成了違法行為，你還會覺得當初那個「非營利」的夢想很美嗎？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://openintelligence.foundation/protect-open-models/" rel="nofollow noopener" target="_blank">We call upon Congress to protect open source and open-weight A.I.</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261218-0824-f3ee80/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
