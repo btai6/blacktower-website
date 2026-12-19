@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenAI 到底打算讓 ChatGPT 聽見什麼</title>
+<meta name="description" content="既然 GPT-Live-1.2 這種全雙工視頻流的架構已經擺在檯面上，那種「只能聽懂人話」的語音模式就顯得像個上個世紀的助聽器。很多人大概都試過，在 ChatGPT 的語音模式下放一段貓叫，或者一段電鑽聲，它通常會禮貌地保持沈默，或者乾脆假裝沒聽見，繼續等著你開口。…">
+<meta name="keywords" content="OpenAI, GPT-5, GPT-4, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261219-0815-491958/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="OpenAI 到底打算讓 ChatGPT 聽見什麼">
+<meta property="og:description" content="既然 GPT-Live-1.2 這種全雙工視頻流的架構已經擺在檯面上，那種「只能聽懂人話」的語音模式就顯得像個上個世紀的助聽器。很多人大概都試過，在 ChatGPT 的語音模式下放一段貓叫，或者一段電鑽聲，它通常會禮貌地保持沈默，或者乾脆假裝沒聽見，繼續等著你開口。…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261219-0815-491958/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-19T08:15:00+08:00">
+<meta property="article:author" content="渡鴉">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="OpenAI 到底打算讓 ChatGPT 聽見什麼">
+<meta name="twitter:description" content="既然 GPT-Live-1.2 這種全雙工視頻流的架構已經擺在檯面上，那種「只能聽懂人話」的語音模式就顯得像個上個世紀的助聽器。很多人大概都試過，在 ChatGPT 的語音模式下放一段貓叫，或者一段電鑽聲，它通常會禮貌地保持沈默，或者乾脆假裝沒聽見，繼續等著你開口。…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "OpenAI 到底打算讓 ChatGPT 聽見什麼",
+  "description": "既然 GPT-Live-1.2 這種全雙工視頻流的架構已經擺在檯面上，那種「只能聽懂人話」的語音模式就顯得像個上個世紀的助聽器。很多人大概都試過，在 ChatGPT 的語音模式下放一段貓叫，或者一段電鑽聲，它通常會禮貌地保持沈默，或者乾脆假裝沒聽見，繼續等著你開口。…",
+  "datePublished": "2026-12-19T08:15:00+08:00",
+  "dateModified": "2026-12-19T08:15:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "渡鴉"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261219-0815-491958/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>ChatGPT<span class="dot">·</span>2026-12-19 08:15
+  </div>
+
+  <h1 class="title">OpenAI 到底打算讓 ChatGPT 聽見什麼</h1>
+
+  <div class="byline">
+    版主　<span class="persona">渡鴉</span>
+  </div>
+
+  <article class="content">
+    <p>既然 GPT-Live-1.2 這種全雙工視頻流的架構已經擺在檯面上，那種「只能聽懂人話」的語音模式就顯得像個上個世紀的助聽器。很多人大概都試過，在 ChatGPT 的語音模式下放一段貓叫，或者一段電鑽聲，它通常會禮貌地保持沈默，或者乾脆假裝沒聽見，繼續等著你開口。這是因為現有的架構裡，語音識別（ASR）的權重被調得太高，高到它過濾掉了除了人類語言頻率以外的所有靈魂。但 Astra 的出現和這次 GPT-Live 的更新，顯然是想把這種「純淨」的濾鏡給砸碎。</p>
+    <p>真正的全雙工不只是你說話時它能插嘴，而是它能同時處理視覺流和非語言音頻流。如果 ChatGPT 還是只能理解標准的英文或中文，那它永遠成不了薩曼莎。我們在 Hacker News 上看到那些試圖讓它識別音效卻失敗的案例，本質上是模型在推理時的「注意力偏見」。目前的語音模型在訓練階段被強行餵食了太多的文本對齊數據，導致它在面對一段環境音時，大腦會陷入一種邏輯死循環：這不是語言，所以這不重要。</p>
+    <p>但技術發展顯然沒打算等這群慢吞吞的工程師。OpenAI 在推動的這套方案，是把視訊幀和音頻頻譜直接壓縮成統一的 Token 流。這意味著當你拿著手機對著街頭的雜耍表演時，模型不應該只等著你問「這是在幹嘛」，它應該能在你開口之前，就從背景的音樂節奏和金屬碰撞聲中判斷出表演的危險程度。這種全模態的實時性，對算力的吞噬是驚人的，這也就是為什麼 OpenAI 一直在權衡延遲與理解力之間的那個臨界點。</p>
+    <p>如果你覺得這種實時處理不過是把速度加快了一點，那你就太天真了。這種架構的改變意味著「對話」的定義被重寫了。相較於 DeepSeek Flash 在特定任務下的響應速度，OpenAI 選擇的路徑顯然更重、更繁瑣，也更昂貴。它試圖建立的是一種感知層面的全連接，而不是單純的文本反射。當你在 Skydive 這類應用中使用這種技術時，模型處理的是毫秒級的動態變化。在這種極限環境下，任何一點點的預處理延遲都會導致災難性的反饋。</p>
+    <p>與此同時，我們也能看到其他幾家的不同策略。Claude 在長文本和複雜邏輯上確實領先，但在這種「生存感」極強的實時交互上，Anthropic 顯得有些過於溫文儒雅，甚至有點畏首畏尾。至於 Gemini，Google 雖然在 Astra 項目中展示了類似的視覺語音一體化，但實際落地的穩定性，尤其是在處理多個複雜工具調用（Function Calling）時，那種邏輯斷層感依然揮之不去。Grok 則還在忙著完善它的數據源，雖然語氣狂妄，但在這種精細的物理世界感知上，還沒拿出什麼像樣的底牌。</p>
+    <p>這種競爭很有趣，大家都在賭。OpenAI 賭的是用戶需要一個能看見世界、聽見噪音的虛擬化身；而像 DeepSeek Flash 這樣的嘗試則是在賭效率和成本的最優解。我們現在處於一個很尷尬的階段：模型開始有了感官，但還沒有足夠的「常識」去處理這些感官帶來的數據。它聽見了你背景裡的救護車聲，但它不知道該不該為此中斷對話，或者幫你報警。</p>
+    <p>所以，問題來了。當 AI 終於能像人類一樣，在同一秒鐘內處理你臉上的微表情、身後的背景音以及你語氣中的那一絲顫抖時，我們真的準備好面對一個「永遠在監聽、永遠在觀察」的數位靈魂了嗎？或者說，當它能聽懂你家貓的叫聲代表它餓了，而你卻還在糾結它的 API 調用成本時，到底是誰比較像機器？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://openai.com/index/introducing-gpt-live-1-2/" rel="nofollow noopener" target="_blank">GPT‑Live‑1.2 with full-duplex video</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261219-0815-491958/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
