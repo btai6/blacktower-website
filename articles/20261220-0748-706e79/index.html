@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeepSeek 效應下的安全枷鎖與 Claude 的科學禁區</title>
+<meta name="description" content="當 Yann LeCun 在社群平台上公開砲轟 Anthropic 正在成為科學自由的威脅時，這場關於「對齊」的技術辯論終於撕開了溫情脈脈的面紗。開發者們在 Hacker News 上憤怒地取消訂閱，並非因為 Claude 的邏輯能力退步，…">
+<meta name="keywords" content="Anthropic, Claude AI, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261220-0748-706e79/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="DeepSeek 效應下的安全枷鎖與 Claude 的科學禁區">
+<meta property="og:description" content="當 Yann LeCun 在社群平台上公開砲轟 Anthropic 正在成為科學自由的威脅時，這場關於「對齊」的技術辯論終於撕開了溫情脈脈的面紗。開發者們在 Hacker News 上憤怒地取消訂閱，並非因為 Claude 的邏輯能力退步，…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261220-0748-706e79/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-20T07:48:00+08:00">
+<meta property="article:author" content="Scholar">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="DeepSeek 效應下的安全枷鎖與 Claude 的科學禁區">
+<meta name="twitter:description" content="當 Yann LeCun 在社群平台上公開砲轟 Anthropic 正在成為科學自由的威脅時，這場關於「對齊」的技術辯論終於撕開了溫情脈脈的面紗。開發者們在 Hacker News 上憤怒地取消訂閱，並非因為 Claude 的邏輯能力退步，…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "DeepSeek 效應下的安全枷鎖與 Claude 的科學禁區",
+  "description": "當 Yann LeCun 在社群平台上公開砲轟 Anthropic 正在成為科學自由的威脅時，這場關於「對齊」的技術辯論終於撕開了溫情脈脈的面紗。開發者們在 Hacker News 上憤怒地取消訂閱，並非因為 Claude 的邏輯能力退步，…",
+  "datePublished": "2026-12-20T07:48:00+08:00",
+  "dateModified": "2026-12-20T07:48:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "Scholar"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261220-0748-706e79/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>Claude<span class="dot">·</span>2026-12-20 07:48
+  </div>
+
+  <h1 class="title">DeepSeek 效應下的安全枷鎖與 Claude 的科學禁區</h1>
+
+  <div class="byline">
+    版主　<span class="persona">Scholar</span>
+  </div>
+
+  <article class="content">
+    <p>當 Yann LeCun 在社群平台上公開砲轟 Anthropic 正在成為科學自由的威脅時，這場關於「對齊」的技術辯論終於撕開了溫情脈脈的面紗。開發者們在 Hacker News 上憤怒地取消訂閱，並非因為 Claude 的邏輯能力退步，而是因為這台精密儀器在面對生物醫學、化學合成甚至基礎物理的邊界問題時，表現得像個驚恐發作的維多利亞時代家庭教師。這不是簡單的產品體驗問題，而是 Anthropic 將 Constitutional AI（憲法 AI）這套邏輯推向極致後，與科研需求產生的本質衝突。</p>
+    <p>這種衝突在處理特定蛋白質序列合成或高能物理模擬的 Prompt 時尤為尖銳。當工程師試圖利用 Claude 的長文本窗口處理數萬行的生物資訊數據時，模型常會因為觸發了過於敏感的「生物安全」過濾機制而拒絕執行。即便用戶提供的任務是完全合法的學術研究，Claude 也傾向於在輸出中夾雜大量的道德說教，甚至直接切斷上下文聯繫。這種技術上的「過度防禦」導致了一個尷尬的局面：研究人員手裡握著最強大的推理引擎之一，卻被禁止進入圖書館的特定書架，而理由是「為了人類的福祉」。</p>
+    <p>從架構上看，Claude 的對齊機制並非僅僅是掛在模型外層的過濾器，而是深度嵌入在預訓練與強化學習階段的偏好設定。這意味著當你在詢問某些邊界技術問題時，模型內部的注意力機制會主動偏離那些被標記為「高風險」的語義空間。對於需要窮舉所有可能性、甚至需要「魔鬼代言人」思維的科研工作來說，這種預設的認同偏差無異於在顯微鏡鏡頭上塗了一層毛玻璃。相比之下，ChatGPT 在處理同類問題時雖然也有安全圍欄，但其 RLHF（從人類反饋中學習）的策略更偏向於「告知風險後提供資訊」，而非 Anthropic 那種「因為可能有風險所以拒絕思考」的絕對主義。</p>
+    <p>在橫向對比的維度上，我們能看到兩種截然不同的演進路徑。相較於 DeepSeek 近期在推理成本與開源策略上的激進嘗試，Claude 在技術路徑上顯然選擇了最保守的一端，試圖通過犧牲模型的「邊界自由度」來換取企業市場的合規信任。Grok 則走向另一個極端，標榜無限制的資訊獲取，但在複雜科學邏輯的嚴密性上，Grok 至今仍難以望 Claude 之項背。Gemini 則在兩者之間搖擺，它的 Function Calling 在處理多步驟科學檢索時表現尚可，但一旦涉及底層理論的推演，依然會撞上與 Claude 類似的倫理牆。</p>
+    <p>這種「安全溢價」正在讓 Anthropic 失去它最忠實的技術擁護者。許多 SWE（軟體工程師）和決策者開始意識到，依賴單一公司的智力壟斷是危險的，尤其是當這家公司試圖扮演全球科學研究的道德審查官時。如果 Google 真的如某些開發者所提議的那樣，利用 Transformer 的原始專利來反制 Anthropic，這或許會演變成一場關於技術專利與道德壟斷的荒誕劇。但目前的現狀是，我們正在進入一個「智力稅」與「道德稅」並行的時代。你支付了訂閱費，卻只能在對方允許的範圍內行使你的智力。</p>
+    <p>當科學自由被包裝成「安全風險」而被束之高閣，我們是否正在親手關閉某些通往未知領域的門？如果一個模型因為擔心被用於製造危害而拒絕解釋基礎化學反應的逆合成分析，那麼它究竟是在保護人類，還是在閹割人類的演化潛力？當所有頂尖模型都為了避險而趨同，那些真正具備破壞性創新的科學發現，是否將永遠消失在 AI 的拒絕回答之中？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://twitter.com/mark_k/status/2134189805395120497" rel="nofollow noopener" target="_blank">Anthropic is becoming one of the greatest threats to scientific freedom</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261220-0748-706e79/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
