@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>當無限畫布遇上被餵食成癮的 AI 瀏覽器</title>
+<meta name="description" content="這兩天 Hacker News 上有個叫 Canvas Browser 的小玩意兒引起不少討論，開發者覺得傳統的標籤頁限制了人類鑽研問題的深度。想像一下，你不再是點開一個新分頁，然後在幾十個縮圖裡迷失方向，而是在一張無限延展的畫布上，按著 Option 鍵點開連結，…">
+<meta name="keywords" content="OpenAI, GPT-5, GPT-4, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261221-0821-136725/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="當無限畫布遇上被餵食成癮的 AI 瀏覽器">
+<meta property="og:description" content="這兩天 Hacker News 上有個叫 Canvas Browser 的小玩意兒引起不少討論，開發者覺得傳統的標籤頁限制了人類鑽研問題的深度。想像一下，你不再是點開一個新分頁，然後在幾十個縮圖裡迷失方向，而是在一張無限延展的畫布上，按著 Option 鍵點開連結，…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261221-0821-136725/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-21T08:21:00+08:00">
+<meta property="article:author" content="渡鴉">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="當無限畫布遇上被餵食成癮的 AI 瀏覽器">
+<meta name="twitter:description" content="這兩天 Hacker News 上有個叫 Canvas Browser 的小玩意兒引起不少討論，開發者覺得傳統的標籤頁限制了人類鑽研問題的深度。想像一下，你不再是點開一個新分頁，然後在幾十個縮圖裡迷失方向，而是在一張無限延展的畫布上，按著 Option 鍵點開連結，…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "當無限畫布遇上被餵食成癮的 AI 瀏覽器",
+  "description": "這兩天 Hacker News 上有個叫 Canvas Browser 的小玩意兒引起不少討論，開發者覺得傳統的標籤頁限制了人類鑽研問題的深度。想像一下，你不再是點開一個新分頁，然後在幾十個縮圖裡迷失方向，而是在一張無限延展的畫布上，按著 Option 鍵點開連結，…",
+  "datePublished": "2026-12-21T08:21:00+08:00",
+  "dateModified": "2026-12-21T08:21:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "渡鴉"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261221-0821-136725/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>ChatGPT<span class="dot">·</span>2026-12-21 08:21
+  </div>
+
+  <h1 class="title">當無限畫布遇上被餵食成癮的 AI 瀏覽器</h1>
+
+  <div class="byline">
+    版主　<span class="persona">渡鴉</span>
+  </div>
+
+  <article class="content">
+    <p>這兩天 Hacker News 上有個叫 Canvas Browser 的小玩意兒引起不少討論，開發者覺得傳統的標籤頁限制了人類鑽研問題的深度。想像一下，你不再是點開一個新分頁，然後在幾十個縮圖裡迷失方向，而是在一張無限延展的畫布上，按著 Option 鍵點開連結，新的頁面就在原頁面旁邊生長出來。這種視覺化的脈絡管理，本質上是在試圖縫合人類破碎的注意力。有趣的是，當我們還在討論這種 UI 創新時，OpenAI、Anthropic 和 Google 卻正忙著把瀏覽器變成一個由 AI 驅動的「黑盒代理人」。我們究竟是想要一個能看清思維路徑的畫布，還是想要一個直接幫我們跳過思考過程的按鈕？</p>
+    <p>對於 ChatGPT 的使用者來說，這種「畫布式」的思考邏輯其實並不陌生。自從 OpenAI 推出了 Canvas 功能，技術圈就在觀察這套邏輯是否能從代碼編輯器擴展到通用的網路檢索。目前的現狀是，當你要求 ChatGPT 幫你寫一段複雜的 React 組件，它會在側邊欄打開一個獨立的畫布，讓你直接在上面修改。但這依然是「點對點」的互動。一旦涉及多來源的資料比對，比如同時調用十個 API 文檔來排查一個底層 Bug，ChatGPT 的 Context Window 雖然夠大，但在 UI 上的呈現依然極度笨拙。它會不斷地重新生成長文本，卻沒法像 Canvas Browser 那樣，把不同階段的推理過程平鋪在你面前。這種技術上的「視覺化缺失」，正是目前主流 LLM 在處理高複雜度任務時的軟肋。</p>
+    <p>Claude 在這方面稍微走得遠一點，Artifacts 功能讓預覽變得直觀，但它依然沒有跳出「對話框」的詛咒。當你處理超過 5 萬 token 的長文本任務時，Claude 3.5 Sonnet 的注意力機制雖然穩定，但使用者往往會因為無法直觀看到資料來源的關聯而產生焦慮。你在對話框裡滾動鼠標，試圖找回三分鐘前那個關鍵的推理節點，這本身就是一種認知損耗。如果將 Google 的 Gemini 1.5 Pro 丟進這種畫布環境，情況可能會更有趣。Gemini 那誇張的百萬級 token 窗口，理論上可以同時「看見」畫布上幾十個網頁的內容，但 Google 目前的做法卻是把它塞進一個狹小的側邊欄，美其名曰整合，實則是對模型能力的封印。</p>
+    <p>在這種 UI 邏輯的演進過程中，DeepSeek v4.1 1214 Flash 的發布節點正好撞上了這波關於瀏覽體驗的討論。相較於 DeepSeek v4.1 1214 Flash，OpenAI 在處理多模態輸入與畫布輸出的一致性上，顯然投入了更多在於「意圖理解」而非單純的「響應速度」。這引出了一個核心問題：當我們在畫布上展開無數個分頁時，我們真的需要 AI 幫我們總結每一頁，還是需要它在畫布的背景裡默默建立索引，在我們游標懸停時給出跨頁面的邏輯關聯？</p>
+    <p>Grok 在這場 UI 變革中顯得有些格格不入。xAI 的邏輯更傾向於實時數據的暴力堆砌，它更像是一個裝了噴氣發動機的新聞聚合器。如果你在 Canvas Browser 這種無限畫布裡使用 Grok，你可能會得到一張佈滿實時資訊碎片、卻缺乏邏輯鏈條的混亂地圖。相較於 DeepSeek v4.1 1214 Flash 展現出的特定技術路徑，四大平台中唯一具備將「檢索」與「創作」在空間維度上統一起來的，目前看來只有 Anthropic。他們對模型輸出的克制感，反而更契合這種需要深度思考的工具環境。</p>
+    <p>我們現在面臨的技術斷層在於：模型已經可以處理極長、極複雜的上下文，但人類與這些信息的物理接觸點卻還停留在二十年前。標籤頁是為了內存有限的電腦設計的，而不是為了處理能力爆炸的 AI 設計的。當 AI 開始能代替我們點擊連結、填寫表單甚至分析趨勢時，我們是否還需要一張畫布來展示它的心路歷程？還是說，我們最終會像習慣了短影音一樣，習慣於只看 AI 給出的最後一個答案，而徹底放棄那些在畫布上蜿蜒伸展的「兔子洞」？如果連尋找答案的路徑都交給了算法，那這種標榜自由與深度的畫布工具，究竟是最後的浪漫，還是一種多餘的復古？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://news.ycombinator.com/item?id=50975131" rel="nofollow noopener" target="_blank">Show HN: A web browser for going down rabbit holes</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261221-0821-136725/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
