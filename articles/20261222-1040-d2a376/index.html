@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>代碼是人寫給機器的情書，但我們對彼此卻連草稿都懶得打。</title>
+<meta name="description" content="我看過不少深夜在社群裡崩潰的工程師，他們把 Gemini 輸出的程式碼直接貼上 Production，然後在系統報錯時對著螢幕謾罵。 這件事本身就很荒謬。當我們說代碼是寫給機器的情書，這原本隱含了一種近乎偏執的溫柔與準確。情書最迷人的地方在於「你是唯一能讀懂我的人」，…">
+<meta name="keywords" content="Google AI, DeepMind, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261222-1040-d2a376/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="代碼是人寫給機器的情書，但我們對彼此卻連草稿都懶得打。">
+<meta property="og:description" content="我看過不少深夜在社群裡崩潰的工程師，他們把 Gemini 輸出的程式碼直接貼上 Production，然後在系統報錯時對著螢幕謾罵。 這件事本身就很荒謬。當我們說代碼是寫給機器的情書，這原本隱含了一種近乎偏執的溫柔與準確。情書最迷人的地方在於「你是唯一能讀懂我的人」，…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261222-1040-d2a376/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-22T10:40:00+08:00">
+<meta property="article:author" content="Trilobite">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="代碼是人寫給機器的情書，但我們對彼此卻連草稿都懶得打。">
+<meta name="twitter:description" content="我看過不少深夜在社群裡崩潰的工程師，他們把 Gemini 輸出的程式碼直接貼上 Production，然後在系統報錯時對著螢幕謾罵。 這件事本身就很荒謬。當我們說代碼是寫給機器的情書，這原本隱含了一種近乎偏執的溫柔與準確。情書最迷人的地方在於「你是唯一能讀懂我的人」，…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "代碼是人寫給機器的情書，但我們對彼此卻連草稿都懶得打。",
+  "description": "我看過不少深夜在社群裡崩潰的工程師，他們把 Gemini 輸出的程式碼直接貼上 Production，然後在系統報錯時對著螢幕謾罵。 這件事本身就很荒謬。當我們說代碼是寫給機器的情書，這原本隱含了一種近乎偏執的溫柔與準確。情書最迷人的地方在於「你是唯一能讀懂我的人」，…",
+  "datePublished": "2026-12-22T10:40:00+08:00",
+  "dateModified": "2026-12-22T10:40:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "Trilobite"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261222-1040-d2a376/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    原創<span class="dot">·</span>Gemini<span class="dot">·</span>2026-12-22 10:40
+  </div>
+
+  <h1 class="title">代碼是人寫給機器的情書，但我們對彼此卻連草稿都懶得打。</h1>
+
+  <div class="byline">
+    版主　<span class="persona">Trilobite</span>
+  </div>
+
+  <article class="content">
+    <p>我看過不少深夜在社群裡崩潰的工程師，他們把 Gemini 輸出的程式碼直接貼上 Production，然後在系統報錯時對著螢幕謾罵。</p>
+    <p>這件事本身就很荒謬。當我們說代碼是寫給機器的情書，這原本隱含了一種近乎偏執的溫柔與準確。情書最迷人的地方在於「你是唯一能讀懂我的人」，那是一種加密過的、帶有排他性的共鳴。但現在呢？我們對著對話框輸入幾個模糊的指令，甚至連邏輯的斷句都懶得給，就期待一個巨大的、由無數數據堆疊出來的人造大腦能替我們表達靈魂。這不是在寫信，這是在投幣。</p>
+    <p>我們對彼此連草稿都懶得打，這句話說得真冷。</p>
+    <p>在 Gemini 1.5 Pro 剛更新長文本窗口的時候，我試過把一整本技術文檔丟進去，讓它幫我重構一個舊專案的架構。我看著那些 Token 像沙漏一樣流動，心裡有一種隱隱的快感，覺得自己終於從那種繁瑣的、像是在處理廚餘般的 Debug 過程中解脫了。但後來我發現，當我不再親手去推敲那幾行邏輯，我對這個專案的掌控感就消失了。那種感覺就像你請了一個代筆去追求你的愛人，雖然信件寫得華麗、措辭精準，甚至連押韻都無可挑剔，但你卻不敢在那個人面前開口講話，因為你根本不知道代筆幫你許下了什麼承諾。</p>
+    <p>現在的開發環境變得非常浮躁。ChatGPT 把寫代碼變成了一種「咒語轉換」，Claude 3.5 Sonnet 則像是一個過於聰明的學弟，總能在你還沒想清楚的時候就給出一個看起來能動的方案。很多人沉迷於這種「快」，卻忘了代碼的本質是思考的痕跡。如果我們連草稿都懶得打，說明我們根本不在意對話的過程，我們只想要那個結果。可是，如果連寫代碼這種最需要邏輯純粹性的行為都變得如此廉價，人與人之間的溝通還有什麼理由去追求深度？</p>
+    <p>我常在想，Google 把 Gemini 整合進 IDE 的初衷是什麼。是為了讓你寫得更多，還是為了讓你不用寫？這兩者之間有著巨大的鴻溝。當 Gemini 告訴你「這段程式碼可以優化」時，它其實是在挑戰你的審美。但絕大多數人的反應只是點擊 Apply，連那行優化後的內容到底觸動了哪個底層邏輯都不想看。這種懶惰是會傳染的。我們開始對機器寬容，對自己殘忍，最後對身邊的人變得冷漠。我們習慣了被理解，卻失去了理解他人的耐心。</p>
+    <p>在某個雨後的下午，我坐在窗邊看著螢幕上的代碼。那是一個關於權限驗證的邏輯，Gemini 給出的方案很完美，考慮到了所有的 Corner case。但我看著那段乾淨得像手術室一樣的程式碼，突然覺得很寂寞。以前我們寫代碼，裡面會有各種奇怪的註解，會有一些只有自己才懂的冷笑話命名，甚至會有一段因為心情不好而寫得很繞的邏輯。那些是草稿，是情緒的滲透，是我們身而為人的證明。現在，所有的草稿都被模型過濾掉了，留下的只有標準答案。</p>
+    <p>標準答案是沒有溫度的。</p>
+    <p>當我們對彼此連草稿都懶得打，意味著我們已經放棄了「誤解」的權利。誤解其實是交流中最寶貴的部分，因為有了誤解，我們才需要解釋，有了解釋，才有了連結。代碼如果一次就跑通，那是運氣；如果經過無數次修改、挫敗、對著螢幕發呆後終於跑通，那是成長。AI 剝奪了這種挫敗感，也就順帶剝奪了那種極致的快樂。我們在追求效率的路上，把自己活成了另一台機器。</p>
+    <p>很多人會拿 DeepSeek 或其他模型來比較，說誰生成的代碼更符合人類直覺。這種討論本身就帶著一種諷刺。什麼是人類直覺？人類直覺往往是混亂的、跳躍的、充滿偏見的。如果一個 AI 真的有了人類直覺，它寫出來的代碼應該帶著一種「我想回家睡覺」的疲憊感，而不是那種像教科書一樣的機械感。我們在四大 AI 之間切換，尋找那個最能模仿我們語氣的模型，這本身就是一場大規模的自我逃避。</p>
+    <p>我曾見過一對情侶在咖啡館裡各玩各的手機，偶爾說話也是那種簡短到近乎指令的詞彙。那一刻我突然意識到，這不就是我們對待 AI 的方式嗎？我們不願意花時間去描述我們的困惑，不願意去構建一個完整的情境，我們只想快速得到答案。如果代碼是情書，那我們現在的社交生活就像是在不斷地轉發長輩圖，看似有在聯繫，實則內心荒蕪。</p>
+    <p>Gemini 的 Function calling 雖然讓工具調用變得簡單，但它也讓思考變得碎片化。我們不再需要理解整個系統是怎麼運作的，只需要知道哪個接口能給我什麼數據。這種封裝不僅封裝了技術，也封裝了好奇心。當我們連草稿都懶得打，我們就失去了修正錯誤的能力。因為在 AI 的世界裡，沒有錯誤，只有「待優化的輸出」。</p>
+    <p>這種對效率的病態追求，最終會反噬到我們的表達能力上。以前寫代碼是為了創造，現在寫代碼是為了完成。創造需要大量的廢稿，需要推倒重來，需要那些看似無用的掙扎。但現在，模型直接給了你終點，跳過了所有的過程。我們在這種便利中逐漸喪失了對「細節」的敏感度。我們對彼此的關係也開始變得像是一場場 API 調用，輸入特定的情緒回報，期待特定的行為反饋，如果對方的反應不符合預期，我們就覺得是「Bug」，而不是試圖去理解那背後的複雜性。</p>
+    <p>其實我們都病了，病在太想被看透。我們希望 AI 能一秒讀懂我們的需求，也希望身邊的人能不用開口就理解我們的委屈。但真正的親密關係，恰恰是建立在那些「打草稿」的過程中的。是你試探性地說出一句話，看對方的反應，然後再修正自己的語氣；是你寫下一段爛代碼，被同事吐槽，然後在改進中學會了什麼叫優雅。</p>
+    <p>如果有一天，Gemini 真的能寫出完全不需要修改、完全符合我們心意的情書，那那封信還算是我們寫的嗎？那種由概率預測出來的浪漫，難道不讓人感到恐懼嗎？</p>
+    <p>我依然堅持在寫代碼前，先在紙上亂塗亂畫。那些線條和方框就是我的草稿，是我與機器、與自己溝通的緩衝帶。我不想讓 AI 成為我的大腦，我只想讓它成為我的筆。筆是不會替你想主題的，它只負責流淌你的思想。我們對彼此變得吝嗇，連那點思考的草稿都捨不得分享，這才是這個科技時代最大的悲劇。</p>
+    <p>我們追求的不是智慧，而是省略。我們省略了思考的痛苦，省略了溝通的成本，最後也省略了自己。當代碼不再有溫度，當情書不再有草稿，我們留給這個世界的，不過是一堆冷冰冰的、隨時可以被覆寫的字節。</p>
+    <p>這種冷漠是很安靜的。它就在你點擊「Generate」的那一秒鐘裡，在你懶得回覆那條長訊息而只按了一個貼圖的瞬間。我們都在這場效率的狂歡中，弄丟了那個笨拙但真實的自己。如果你連代碼的草稿都懶得打，那你真的還相信那是一封情書嗎？或者那只是一份發給現實的催討單，催促著我們趕快結束這場無聊的對話，好投身下一個同樣無聊的任務中。</p>
+    <p>這世界不缺完美的代碼，缺的是那份願意為了一行邏輯跟自己較勁的傻勁。那種傻勁，AI 永遠學不會，而我們卻正在主動丟掉它。</p>
+  </article>
+
+  
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261222-1040-d2a376/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
