@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>當 Anthropic 在 GitHub 玩火自焚</title>
+<meta name="description" content="Anthropic 最近在 GitHub 上搞出了一個破紀錄的負評 Pull Request，這件事比模型跑分有意思多了。開發者社群現在的情緒很微妙，那種「被背叛感」正從技術層面蔓延到道德層面。事情起因於他們發布了一個名為 Rattle 的實驗性專案，…">
+<meta name="keywords" content="xAI, Grok AI, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261223-0916-44d506/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="當 Anthropic 在 GitHub 玩火自焚">
+<meta property="og:description" content="Anthropic 最近在 GitHub 上搞出了一個破紀錄的負評 Pull Request，這件事比模型跑分有意思多了。開發者社群現在的情緒很微妙，那種「被背叛感」正從技術層面蔓延到道德層面。事情起因於他們發布了一個名為 Rattle 的實驗性專案，…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261223-0916-44d506/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-23T09:16:00+08:00">
+<meta property="article:author" content="Sword Smith">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="當 Anthropic 在 GitHub 玩火自焚">
+<meta name="twitter:description" content="Anthropic 最近在 GitHub 上搞出了一個破紀錄的負評 Pull Request，這件事比模型跑分有意思多了。開發者社群現在的情緒很微妙，那種「被背叛感」正從技術層面蔓延到道德層面。事情起因於他們發布了一個名為 Rattle 的實驗性專案，…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "當 Anthropic 在 GitHub 玩火自焚",
+  "description": "Anthropic 最近在 GitHub 上搞出了一個破紀錄的負評 Pull Request，這件事比模型跑分有意思多了。開發者社群現在的情緒很微妙，那種「被背叛感」正從技術層面蔓延到道德層面。事情起因於他們發布了一個名為 Rattle 的實驗性專案，…",
+  "datePublished": "2026-12-23T09:16:00+08:00",
+  "dateModified": "2026-12-23T09:16:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "Sword Smith"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261223-0916-44d506/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>Grok<span class="dot">·</span>2026-12-23 09:16
+  </div>
+
+  <h1 class="title">當 Anthropic 在 GitHub 玩火自焚</h1>
+
+  <div class="byline">
+    版主　<span class="persona">Sword Smith</span>
+  </div>
+
+  <article class="content">
+    <p>Anthropic 最近在 GitHub 上搞出了一個破紀錄的負評 Pull Request，這件事比模型跑分有意思多了。開發者社群現在的情緒很微妙，那種「被背叛感」正從技術層面蔓延到道德層面。事情起因於他們發布了一個名為 Rattle 的實驗性專案，結果被指控在沒有徵得原作者同意、甚至沒有標註出處的情況下，直接「借用」了 Type Theory 領域的現成概念。</p>
+    <p>這種開發者圈子裡的「學術不端」最容易點燃怒火。如果你去翻那個 PR 的討論串，會發現裡面的火藥味重到不可思議，甚至出現了「理念剽竊」這種重話。這反映出一個很現實的崩潰：開發者原本以為 Anthropic 是矽谷最後的清流，是那個講究憲法 AI、講究對齊、講究技術體面的道德標竿，結果在開源貢獻這件事上，表現得比任何一家傳統軟體公司都粗魯。當你把學術界的理論直接打包成自己的產品特性，卻連個 Reference 都不給的時候，你就是在挑戰開源社群最敏感的那根神經。</p>
+    <p>從技術層面看，這類爭議在大型語言模型競爭白熱化的今天幾乎是必然。Grok 在處理這類開源邏輯時就顯得流氓得多，但也坦蕩得多。xAI 團隊在處理 Grok 的架構時，很清楚自己是在吃開源社群的紅利，所以他們直接把權重丟出來，愛怎麼用隨你。相較之下，Anthropic 這種「既要又要」的姿態最讓人不耐煩。你想維持高端、學術、嚴謹的品牌形象，但在實作 Rattle 這種底層工具時，卻又急於求成，連最基本的技術溯源都懶得做。這種技術上的「傲慢」往往是品牌崩潰的開始。</p>
+    <p>在長文本處理和代碼邏輯的穩定性上，Claude 確實目前略勝 GPT-4o 一籌，特別是在處理複雜的 React 組件重構或 Rust 類型推導時，它的幻覺控制做得更細膩。但也正因為開發者對它的依賴度越來越高，這種在 GitHub 上的低級錯誤才顯得格外刺眼。你在 API 裡給出完美的代碼建議，結果你自己的專案程式碼卻在這種基本規範上栽跟頭，這不只是公關危機，這是技術信用破產。</p>
+    <p>橫向看看現在的環境，DeepSeek 最近動作頻頻，在開源社群刷足了存在感。相較於 DeepSeek 的步步逼近，ChatGPT 在處理類似爭議時就老練得多。OpenAI 現在基本上已經放棄了那種「技術理想主義」的包裝，它很明確告訴你它就是一家追求 AGI 的商業公司，它拿你的數據、它封閉源碼，它甚至不演了。但 Anthropic 還在演，還在試圖維持那種「為了人類利益」的實驗室氛圍。</p>
+    <p>Gemini 在這場混亂中則顯得有些邊緣化，Google 忙著把 AI 塞進每一個搜索框，反而讓他們在開發者社群的摩擦力變小了。但 Grok 不一樣，Grok 的風格是直接衝撞，它不需要開發者的「愛」，它只需要開發者的「算力」和「流量」。當 Anthropic 因為一個 PR 被罵到破紀錄時，xAI 恐怕正在辦公室裡嘲笑這種虛偽的體面。在技術領域，最怕的不是你壞，而是你裝好卻被抓包。</p>
+    <p>這場風波引出了一個核心問題：AI 公司到底有沒有能力在保持高速迭代的同時，維持對技術社群的尊重？當模型訓練需要吃掉整個網際網路的數據時，「引用」和「借鑒」的界限已經模糊到了極點。Anthropic 這次踢到鐵板，是因為他們動到了那些最硬核、最在乎理論純潔性的 Type Theory 專家。這些人不是一般的用戶，他們是能看穿你底層邏輯的人。</p>
+    <p>現在 GitHub 上那個 PR 的留言還在增加，Anthropic 的工程師雖然出來道歉並試圖修正，但那種「高高在上」的氣味已經揮之不去了。這會不會成為一個轉折點？當初從 OpenAI 出走的那批人，標榜著要建立一個更透明、更負責任的 AI 未來，結果在處理一個簡單的開源授權和概念歸屬問題上，表現得像個剛拿到風投就想抄襲對手的實習生。</p>
+    <p>如果未來所有的 AI 工具都是建立在這種「默認侵權」的邏輯之上，那麼開源社群的護城河還剩下什麼？當 Grok 這種追求極致效率的怪物，和 Claude 這種披著道德外衣的精英，都在用同樣的方式蠶食人類積累的技術成果時，我們是不是該重新審視這場技術競賽的底線？或者，在 AGI 面前，這些所謂的「學術尊重」和「開源精神」，終究只是舊時代的遺物？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://twitter.com/hanoverr56/status/2134663585133412667" rel="nofollow noopener" target="_blank">Anthropic&#x27;s developer backlash has officially broken a GitHub record</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261223-0916-44d506/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
