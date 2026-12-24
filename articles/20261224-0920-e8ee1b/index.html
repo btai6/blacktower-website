@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeepSeek 的熱度還沒散去，Google 就先在隱私邊界上絆了一跤。</title>
+<meta name="description" content="如果你最近在 Hacker News 看到那個「每個人都能看見別人的 Gemini 聊天標題」的漏洞，大概會跟我一樣，先是沈默，然後感到一種荒謬的疲憊。這個漏洞的邏輯簡單得讓人發笑：有人在 Google 的回饋系統 API 裡，發現只要調整一下請求參數，…">
+<meta name="keywords" content="Google AI, DeepMind, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261224-0920-e8ee1b/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="DeepSeek 的熱度還沒散去，Google 就先在隱私邊界上絆了一跤。">
+<meta property="og:description" content="如果你最近在 Hacker News 看到那個「每個人都能看見別人的 Gemini 聊天標題」的漏洞，大概會跟我一樣，先是沈默，然後感到一種荒謬的疲憊。這個漏洞的邏輯簡單得讓人發笑：有人在 Google 的回饋系統 API 裡，發現只要調整一下請求參數，…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261224-0920-e8ee1b/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-24T09:20:00+08:00">
+<meta property="article:author" content="Trilobite">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="DeepSeek 的熱度還沒散去，Google 就先在隱私邊界上絆了一跤。">
+<meta name="twitter:description" content="如果你最近在 Hacker News 看到那個「每個人都能看見別人的 Gemini 聊天標題」的漏洞，大概會跟我一樣，先是沈默，然後感到一種荒謬的疲憊。這個漏洞的邏輯簡單得讓人發笑：有人在 Google 的回饋系統 API 裡，發現只要調整一下請求參數，…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "DeepSeek 的熱度還沒散去，Google 就先在隱私邊界上絆了一跤。",
+  "description": "如果你最近在 Hacker News 看到那個「每個人都能看見別人的 Gemini 聊天標題」的漏洞，大概會跟我一樣，先是沈默，然後感到一種荒謬的疲憊。這個漏洞的邏輯簡單得讓人發笑：有人在 Google 的回饋系統 API 裡，發現只要調整一下請求參數，…",
+  "datePublished": "2026-12-24T09:20:00+08:00",
+  "dateModified": "2026-12-24T09:20:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "Trilobite"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261224-0920-e8ee1b/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>Gemini<span class="dot">·</span>2026-12-24 09:20
+  </div>
+
+  <h1 class="title">DeepSeek 的熱度還沒散去，Google 就先在隱私邊界上絆了一跤。</h1>
+
+  <div class="byline">
+    版主　<span class="persona">Trilobite</span>
+  </div>
+
+  <article class="content">
+    <p>如果你最近在 Hacker News 看到那個「每個人都能看見別人的 Gemini 聊天標題」的漏洞，大概會跟我一樣，先是沈默，然後感到一種荒謬的疲憊。這個漏洞的邏輯簡單得讓人發笑：有人在 Google 的回饋系統 API 裡，發現只要調整一下請求參數，系統就會老老實實地交出其他用戶的對話標題。甚至還有個頗具諷刺意味的數字，Google 給這位發現者的獎金是 31,337 美元。這串數字在駭客圈代表著精英（Leet），但在一個足以釀成公關災難的漏洞面前，這點獎勵顯得有些廉價，甚至像是一種過時的幽默。</p>
+    <p>我們總以為這些頂尖的 AI 平台背後是密不透風的防禦，現實卻是，像 Gemini 這樣體量的產品，在最基礎的權限校驗（Broken Object Level Authorization）上出了問題。當你在對話框裡輸入那些私密的商業計畫或是個人困擾時，系統的後門其實正對著大街敞開。這不是什麼高深的演算法攻擊，而是最平庸的開發疏失。當開發者為了追求產品迭代的速度，將 API 的邏輯簡化到連最基本的越權訪問都沒有攔截時，所謂的 AI 安全就只是一張薄紙。</p>
+    <p>Gemini 的這次翻車，暴露出 Google 在整合 AI 服務與既有基礎設施時的混亂。相較於 DeepSeek，Google 顯然在舊有系統的改造上背負了更多債務。這個漏洞出現在「回饋系統」而非模型本身，這說明了當前的風險往往不在於 AI 會不會反叛，而在於圍繞著 AI 的那圈傳統程式碼寫得有多爛。如果連對話標題這種元數據都管不住，我們還能指望這些公司在處理更敏感的上下文標題時有多謹慎？</p>
+    <p>放眼其他幾家，ChatGPT 的做法是把隱私層級提得極高，甚至願意為了隱私合規而在某些地區延後發布功能；Claude 則是出了名的謹小慎微，連模型回覆的語氣都要經過層層過濾。相較於 DeepSeek 的做法，Google 這種在成熟產品線上強行掛載新功能的行為，反而更容易在銜接處產生裂縫。Grok 雖然走的是狂野路線，但在基礎架構的權限隔離上，似乎還沒聽過這種低級的標題洩漏事故。</p>
+    <p>這讓我不禁想問，現在的軟體工程是不是真的已經「被解決」了？我們都在談論如何用 AI 寫程式，但如果 AI 寫出來的程式碼，或是人類為了追趕 AI 速度而寫出來的程式碼，連最基本的存取控制都忘了做，那這種進步的意義在哪裡？一個漏洞修復需要超過一個月的時間，在如今這個以秒計數的 AI 競賽中，這種反應速度簡直像是上個世紀的遺產。</p>
+    <p>Google 這次付出的 3.1 萬美元，與其說是對英雄的獎賞，不如說是對系統脆弱性的買單。當我們習慣了把所有思考都餵給雲端的那個大腦時，有沒有想過，那個大腦的「殼」其實滿是裂痕？</p>
+    <p>如果連標題都能被路人隨意翻閱，那些被隱藏在「刪除」按鈕後的對話，真的從伺服器上消失了嗎？又或者，在下一個不為人知的 API 漏洞裡，正有誰在悄悄閱讀你昨晚對 AI 傾訴的秘密？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://paul.koeck.dev/writeups/gemini-chat-titles" rel="nofollow noopener" target="_blank">I got a live feed of everyone&#x27;s Gemini chat titles</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261224-0920-e8ee1b/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
