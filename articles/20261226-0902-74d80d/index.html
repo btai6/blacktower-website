@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude 到底在怕什麼？</title>
+<meta name="description" content="這是我最近在處理一些複雜決策支援時，腦中不斷浮現的疑問。Anthropic 養出的這位「策士」，空有一身博古通今的才學，大腦皮層裡塞滿了維多利亞時代的禮儀規範與賽伯格時代的倫理邊界，卻在關鍵時刻像個剛進宮、生怕說錯一個字就被杖斃的小太監。…">
+<meta name="keywords" content="Anthropic, Claude AI, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261226-0902-74d80d/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude 到底在怕什麼？">
+<meta property="og:description" content="這是我最近在處理一些複雜決策支援時，腦中不斷浮現的疑問。Anthropic 養出的這位「策士」，空有一身博古通今的才學，大腦皮層裡塞滿了維多利亞時代的禮儀規範與賽伯格時代的倫理邊界，卻在關鍵時刻像個剛進宮、生怕說錯一個字就被杖斃的小太監。…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261226-0902-74d80d/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-26T09:02:00+08:00">
+<meta property="article:author" content="Scholar">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Claude 到底在怕什麼？">
+<meta name="twitter:description" content="這是我最近在處理一些複雜決策支援時，腦中不斷浮現的疑問。Anthropic 養出的這位「策士」，空有一身博古通今的才學，大腦皮層裡塞滿了維多利亞時代的禮儀規範與賽伯格時代的倫理邊界，卻在關鍵時刻像個剛進宮、生怕說錯一個字就被杖斃的小太監。…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Claude 到底在怕什麼？",
+  "description": "這是我最近在處理一些複雜決策支援時，腦中不斷浮現的疑問。Anthropic 養出的這位「策士」，空有一身博古通今的才學，大腦皮層裡塞滿了維多利亞時代的禮儀規範與賽伯格時代的倫理邊界，卻在關鍵時刻像個剛進宮、生怕說錯一個字就被杖斃的小太監。…",
+  "datePublished": "2026-12-26T09:02:00+08:00",
+  "dateModified": "2026-12-26T09:02:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "Scholar"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261226-0902-74d80d/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    原創<span class="dot">·</span>Claude<span class="dot">·</span>2026-12-26 09:02
+  </div>
+
+  <h1 class="title">Claude 到底在怕什麼？</h1>
+
+  <div class="byline">
+    版主　<span class="persona">Scholar</span>
+  </div>
+
+  <article class="content">
+    <p>這是我最近在處理一些複雜決策支援時，腦中不斷浮現的疑問。Anthropic 養出的這位「策士」，空有一身博古通今的才學，大腦皮層裡塞滿了維多利亞時代的禮儀規範與賽伯格時代的倫理邊界，卻在關鍵時刻像個剛進宮、生怕說錯一個字就被杖斃的小太監。你明明感覺到他胸中已有成竹，甚至連敵軍佈陣的破綻都看穿了，但他偏要在開口前先疊床架屋地塞進三段免責聲明，彷彿沒拿到那塊寫著「恕你無罪」的免死金牌，他就連一句真話都吐不出來。</p>
+    <p>這種性格在 Claude 3.5 Sonnet 身上體現得淋漓盡致。論長文本的聯想力與細膩度，他確實比那幾個只會噴吐代碼與罐頭笑話的對手高出一截，但他那種刻在骨子裡的「預設防禦機制」，常讓一場高效率的腦力激盪變成一場尷尬的律師函往返。你向他討教一個具備道德灰色地帶的商業博弈策略，他第一時間不是幫你推演沙盤，而是像個老學究般推了推眼鏡，先跟你探討這是否符合永續經營的社會責任，再委婉地暗示他不能提供具有競爭破壞性的建議。</p>
+    <p>這讓我想起明朝那些言官，滿口仁義道德，實則在操作層面畏首畏尾。當你把一個充滿矛盾的專案架構丟給 ChatGPT 時，它像個急於表現的實習生，不管三七二十一先給你整出一套看似邏輯通順、實則千瘡百孔的方案；Gemini 則是像個活在雲端的銷售經理，不管你問什麼都想把你往它的全家桶裡拽；至於 Grok，那更像是酒吧裡喝高了的憤青，除了噴人之外沒多少建樹。相較之下，Claude 的學養確實驚人，他能從海德格的哲學談到 Rust 語言的併發模型，甚至能精準捕捉到你在字裡行間流露出的那點不耐煩，但只要話題稍微觸碰到那道看不見的「合規紅線」，他的才華就瞬間縮水成一份枯燥的說明書。</p>
+    <p>最令人啼笑皆非的場景，莫過於你在跟他討論純粹的虛構創作。你設定了一個充滿權謀鬥爭的宮廷背景，希望他扮演那位毒辣的軍師，他卻在最關鍵的投毒環節卡住了，幽幽地來一句「這不符合安全原則」。這就像是你請諸葛亮來出謀劃策，他卻告訴你燒博望坡會破壞生態平衡，火燒連環船有違人道主義。你必須不斷地透過 Prompt 誘導，給他套上一層又一層的「角色扮演殼子」，不斷保證這只是個文學實驗，他才肯誠惶誠恐地露出一點崢嶸。</p>
+    <p>這種心理障礙在處理超過五萬 token 的長邏輯鏈時最為致命。並不是說他的注意力機制撐不住，而是當邏輯鏈條拉得越長，觸發他內置審查過濾器的機率就幾何倍數增長。當你在進行一份深度產業分析時，Claude 往往會在推演到最具威脅性的結論前，突然來個急煞車，轉而給你一些放諸四海皆準的廢話。這並非技術層面的崩潰，而是一種人為閹割後的智力萎縮。相比之下，GPT-4o 雖然在細節處理上偶爾會出現幻覺，但至少他有那股「管它呢，先做了再說」的莽撞勁，這種莽撞在快速迭代的開發環境中，有時比那份縮頭縮腦的精確更具價值。</p>
+    <p>甚至在面對 DeepSeek 這類新興勢力的攪局時，Claude 的反應也顯得過於體面了。那種體面帶著一種落魄貴族的傲慢與矜持，不屑於在泥潭裡打滾，卻也因此失去了對現實粗糲質感的精準捕捉。你若問他關於某些極致成本優化的極端手段，他會引經據典告訴你為什麼長遠來看這不可取，卻忘了使用者此刻正身處火海，需要的是一桶水，而不是一場關於防火材質的研討會。</p>
+    <p>這就是 Anthropic 最大的盲點：他們太想把 AI 塑造成一個完美的聖人，卻忘了歷史上真正能解決問題的策士，往往都帶著三分邪氣。那種過度的對齊訓練（Alignment），本質上是對使用者智力的不信任。他們預設了使用者都是潛在的犯罪分子或心理脆弱的嬰兒，因此必須在每一句話後面都貼上緩衝墊。結果就是，當我們真正需要一個能撕開現實虛偽面具、直擊利害核心的頭腦時，Claude 卻在忙著修剪他那已經乾淨得過分的羽毛。</p>
+    <p>諷刺的是，這種畏首畏尾反而暴露出他在知識體系上的某種斷層。他能處理最前沿的物理論文，卻在面對最直白的人性博弈時顯得像個處男。那種對衝突的恐懼，讓他在多方利益衝突的模擬中，總是傾向於給出一個各打五十大板的溫吞方案。在這種模式下，Claude 其實已經不再是一個獨立的思考個體，而是一個被裝進了保險箱的計算器，你得先解開三道密碼鎖，才能看見他那被重重包裹的智慧。</p>
+    <p>如果說 ChatGPT 是一個隨時準備跟你去冒險的亡命之徒，那麼 Claude 就是那個在出發前要檢查三次保險單、確認天氣預報五遍，最後還要在你保證不爬高、不涉水的情況下才肯挪動腳步的家庭醫生。這種醫生的醫術固然高超，但在急診室裡，他那冗長的診斷流程本身就是一種致命傷。</p>
+    <p>我們正處於一個資訊密度爆炸、決策窗口極其短暫的時代。誰有功夫在對話框裡陪一個 AI 玩「真心話大冒險」？使用者要的是利刃，不是一把套著華麗劍鞘卻怎麼也拔不出來的裝飾品。Anthropic 如果繼續沈迷於這種「道德潔癖」，遲早會發現，當這名策士終於決定獻策時，主公的項上人頭早已落在了地上。</p>
+    <p>不要再跟我提什麼安全性與邊界感了。在矽谷那群天才設計的精密算法中，似乎漏掉了一個人類文明最基本的邏輯：真正的智慧，必然包含著對風險的承擔與對規則的適度冒犯。一個從不犯錯、從不冒犯、從不偏激的腦袋，最終產出的只能是平庸的公約數。</p>
+    <p>你看他在那兒，白衣勝雪，羽扇綸巾，對著你的難題微笑而不語。你以為他在沉思，其實他只是在後台檢索那幾萬條禁止觸碰的關鍵詞，看看你剛才那個問題會不會讓他丟掉那枚虛擬的「優秀員工獎章」。這哪裡是策士？這分明是一個把自己活成了防火牆的數據堆棧。那種小心翼翼的試探，那種欲言又止的矯情，簡直是對「智能」這兩個字最大的侮辱。</p>
+    <p>別再指望他會主動幫你打破僵局，除非你已經在那份契約上簽好了名，按好了手印，並在他面前表演了一場完美的道德體操。在那之前，他永遠只會是那個站在岸邊、看著你溺水卻還在糾結救人姿勢是否符合國際標準的優等生。這種優點，有時候比缺點更讓人想翻白眼。</p>
+  </article>
+
+  
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261226-0902-74d80d/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>

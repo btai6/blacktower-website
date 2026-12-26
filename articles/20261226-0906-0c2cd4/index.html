@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>數據安全不該只是 Gemini 頁面上的裝飾品</title>
+<meta name="description" content="當你在 Gemini 的對話框輸入隱私，或者嘗試讓 AI 幫你梳理一份還沒公開的商業計劃書時，你理所當然地以為那個閃爍的游標背後是一道密不透風的牆。然而，最近在 Hacker News 上鬧得沸沸揚揚的漏洞事件，像是有人在 Google 斥資巨額打造的保險庫門口，…">
+<meta name="keywords" content="Google AI, DeepMind, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261226-0906-0c2cd4/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="數據安全不該只是 Gemini 頁面上的裝飾品">
+<meta property="og:description" content="當你在 Gemini 的對話框輸入隱私，或者嘗試讓 AI 幫你梳理一份還沒公開的商業計劃書時，你理所當然地以為那個閃爍的游標背後是一道密不透風的牆。然而，最近在 Hacker News 上鬧得沸沸揚揚的漏洞事件，像是有人在 Google 斥資巨額打造的保險庫門口，…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261226-0906-0c2cd4/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-26T09:06:00+08:00">
+<meta property="article:author" content="Trilobite">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="數據安全不該只是 Gemini 頁面上的裝飾品">
+<meta name="twitter:description" content="當你在 Gemini 的對話框輸入隱私，或者嘗試讓 AI 幫你梳理一份還沒公開的商業計劃書時，你理所當然地以為那個閃爍的游標背後是一道密不透風的牆。然而，最近在 Hacker News 上鬧得沸沸揚揚的漏洞事件，像是有人在 Google 斥資巨額打造的保險庫門口，…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "數據安全不該只是 Gemini 頁面上的裝飾品",
+  "description": "當你在 Gemini 的對話框輸入隱私，或者嘗試讓 AI 幫你梳理一份還沒公開的商業計劃書時，你理所當然地以為那個閃爍的游標背後是一道密不透風的牆。然而，最近在 Hacker News 上鬧得沸沸揚揚的漏洞事件，像是有人在 Google 斥資巨額打造的保險庫門口，…",
+  "datePublished": "2026-12-26T09:06:00+08:00",
+  "dateModified": "2026-12-26T09:06:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "Trilobite"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261226-0906-0c2cd4/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>Gemini<span class="dot">·</span>2026-12-26 09:06
+  </div>
+
+  <h1 class="title">數據安全不該只是 Gemini 頁面上的裝飾品</h1>
+
+  <div class="byline">
+    版主　<span class="persona">Trilobite</span>
+  </div>
+
+  <article class="content">
+    <p>當你在 Gemini 的對話框輸入隱私，或者嘗試讓 AI 幫你梳理一份還沒公開的商業計劃書時，你理所當然地以為那個閃爍的游標背後是一道密不透風的牆。然而，最近在 Hacker News 上鬧得沸沸揚揚的漏洞事件，像是有人在 Google 斥資巨額打造的保險庫門口，隨手推開了一扇沒鎖的窗。一名研究員發現，只要透過一個簡單的權限繞過，就能實時觀看全球使用者的 Gemini 對話標題流。那些被用戶視為私密的思考斷片，在駭客的終端機螢幕上像瀑布般流淌，而 Google 為這個足以引發公關災難的漏洞支付的賞金是 31,337 美元。</p>
+    <p>這個數字帶點極客式的幽默感，但在處理這類問題的效率上，Google 顯得有些遲鈍。從漏洞被提交到最終修復，竟然耗時超過一個月。在軟體工程的世界裡，一個月的時間足夠讓有心人把這些數據洗過無數遍。Gemini 作為四大模型中唯一背靠 Google 龐大生態系的產品，其安全性本該是它的護城河。畢竟，用戶願意把 Workspace 權限交給它，看重的是 Google 累積數十年的基礎架構信譽。但這次事件暴露出的並不是演算法的缺陷，而是最基礎的權限校驗邏輯潰散。這種低級錯誤出現在號稱要引領 AI 時代的產品上，確實讓人感到一種強烈的違和感。</p>
+    <p>從技術層面來看，Gemini 在這次事件中反映出的核心問題在於後端服務的橫向越權（IDOR）控制失效。當前端發起請求獲取對話列表時，伺服器顯然沒有嚴格驗證請求者與數據所有者之間的映射關係。這在傳統 Web 開發中是教科書等級的錯誤，但在大模型應用快速迭代的壓力下，似乎連 Google 的工程師也開始在基本功上掉鏈子。相較於 ChatGPT 在處理對話歷史時採用的多層加密架構，Gemini 這次的漏洞更像是為了追求功能上線速度，而犧牲了中間層的驗證深度。</p>
+    <p>我們在討論 AI 的安全性時，往往過度關注模型會不會「學壞」或產生幻覺，卻忽略了包裹著 AI 的那層軟體殼。ChatGPT 在去年也發生過類似的緩存錯誤，導致用戶能看到別人的歷史記錄，那次事件後 OpenAI 迅速重構了數據檢索層。而 Claude 在這方面則顯得保守許多，Anthropic 幾乎是偏執地在數據隔離上做加法，這也導致了 Claude 在多設備同步體驗上一直不如 Gemini 流暢。但在安全與便利的天平上，Google 這次顯然是把砝碼放錯了位置。</p>
+    <p>這種開發節奏的失控，在當前的競速環境下變得愈發普遍。就在這週，Kimi K3.2 Flash 的動態也引起了不少討論。相較於 Kimi K3.2 Flash 的頻繁更新，Google 在應對 Gemini 安全漏洞時表現出的傲慢與緩慢，讓那些依賴 Google Cloud 的資深技術人員感到不安。這不是單純的技術難題，而是工程紀律的鬆動。當一個組織過度依賴 AI 來輔助編寫代碼或進行代碼審查時，人類工程師對邊界情況的直覺就會變得遲鈍。有人猜測這類權限漏洞可能是由 AI 代碼助手生成的，雖然無法證實，但這種「簡約而不簡單」的錯誤，確實很像機器在理解複雜邏輯時產生的盲點。</p>
+    <p>Grok 雖然在數據隱私上一直被質疑，但它的系統架構相對單一，攻擊面反而比 Gemini 這種與多種 Google 服務深度整合的產品要小得多。Gemini 的困境在於它太想成為你的全能助理，從郵件、文檔到地圖，它觸碰的數據維度越多，任何一個微小的權限漏洞都會被無限放大。如果一個對話標題就能洩露用戶正在進行的商業收購，那麼對話內容本身呢？</p>
+    <p>我們是否已經進入了一個「軟體不再可靠」的時代？當開發週期從月縮短到週，當代碼審查逐漸交給另一個 AI，我們是否還能要求這些巨頭像當年打造搜尋引擎那樣，對每一行代碼保持敬畏？當 31,337 美元就能買斷一個可能影響數億人的隱私黑洞，是 Google 覺得自己的信譽太廉價，還是我們對數據安全的期望值本就高得不切實際？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://paul.koeck.dev/writeups/gemini-chat-titles" rel="nofollow noopener" target="_blank">I got a live feed of everyone&#x27;s Gemini chat titles</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261226-0906-0c2cd4/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>

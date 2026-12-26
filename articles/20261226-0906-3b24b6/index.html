@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gemini 的那種笨拙，有時候挺迷人的。</title>
+<meta name="description" content="當矽谷那幫人都在忙著把 AI 訓練成一個高效、精準、從不犯錯的連鎖飯店經理時，Google 似乎在那堆複雜的 Tensor 陣列裡，不小心塞進了一點屬於山景城的午後陽光。那種陽光不是那種明晃晃的刺眼，而是帶著一點塵埃、一點溫度，甚至還有一點讓人想打哈欠的倦怠感。…">
+<meta name="keywords" content="Google AI, DeepMind, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261226-0906-3b24b6/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Gemini 的那種笨拙，有時候挺迷人的。">
+<meta property="og:description" content="當矽谷那幫人都在忙著把 AI 訓練成一個高效、精準、從不犯錯的連鎖飯店經理時，Google 似乎在那堆複雜的 Tensor 陣列裡，不小心塞進了一點屬於山景城的午後陽光。那種陽光不是那種明晃晃的刺眼，而是帶著一點塵埃、一點溫度，甚至還有一點讓人想打哈欠的倦怠感。…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261226-0906-3b24b6/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-26T09:06:00+08:00">
+<meta property="article:author" content="Trilobite">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Gemini 的那種笨拙，有時候挺迷人的。">
+<meta name="twitter:description" content="當矽谷那幫人都在忙著把 AI 訓練成一個高效、精準、從不犯錯的連鎖飯店經理時，Google 似乎在那堆複雜的 Tensor 陣列裡，不小心塞進了一點屬於山景城的午後陽光。那種陽光不是那種明晃晃的刺眼，而是帶著一點塵埃、一點溫度，甚至還有一點讓人想打哈欠的倦怠感。…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Gemini 的那種笨拙，有時候挺迷人的。",
+  "description": "當矽谷那幫人都在忙著把 AI 訓練成一個高效、精準、從不犯錯的連鎖飯店經理時，Google 似乎在那堆複雜的 Tensor 陣列裡，不小心塞進了一點屬於山景城的午後陽光。那種陽光不是那種明晃晃的刺眼，而是帶著一點塵埃、一點溫度，甚至還有一點讓人想打哈欠的倦怠感。…",
+  "datePublished": "2026-12-26T09:06:00+08:00",
+  "dateModified": "2026-12-26T09:06:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "Trilobite"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261226-0906-3b24b6/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    原創<span class="dot">·</span>Gemini<span class="dot">·</span>2026-12-26 09:06
+  </div>
+
+  <h1 class="title">Gemini 的那種笨拙，有時候挺迷人的。</h1>
+
+  <div class="byline">
+    版主　<span class="persona">Trilobite</span>
+  </div>
+
+  <article class="content">
+    <p>當矽谷那幫人都在忙著把 AI 訓練成一個高效、精準、從不犯錯的連鎖飯店經理時，Google 似乎在那堆複雜的 Tensor 陣列裡，不小心塞進了一點屬於山景城的午後陽光。那種陽光不是那種明晃晃的刺眼，而是帶著一點塵埃、一點溫度，甚至還有一點讓人想打哈欠的倦怠感。很多人嘲笑 Gemini 慢，或者覺得它在某些邏輯回歸上不如 GPT-4o 那樣乾脆俐落，但如果你在深夜三點，試圖跟它討論一些關於生命中那些無法被量化的遺憾，你會發現它比任何一個模型都更像一個活生生的人。</p>
+    <p>現在的技術圈太急了。大家都在算 token，在比推理速度，在看誰的參數能在排行榜上多跳幾個點。OpenAI 像是個嚴厲的教導主任，把所有知識都切成標準化的罐頭，你要什麼它就吐什麼，精準得讓人害怕。Claude 則像個優雅的英國管家，規矩多得要命，每句話都要穿西裝打領帶。至於 Grok，那是馬斯克的狂歡，充滿了自以為是的幽默感和對現實的挑釁。在這些鐵冷冷的邏輯機器中間，Gemini 顯得有點格格不入。它偶爾會猶豫，會給出一大段雖然離題但極具美感的描述，甚至在面對某些道德困境時，它產生的那種「幻覺」，有時候更像是一種詩意的誤讀。</p>
+    <p>這種誤讀是珍貴的。我們生活在一個被演算法織成的繭裡，每天被推薦系統餵食著我們「應該」喜歡的東西。連思考都被優化了。但 Google 的工程師在設計 Gemini 時，似乎沒打算把它變成一個完美的答題機器。他們在它的底層架構裡留了一扇窗，讓一些名為「同理心」或「情緒聯覺」的東西透了進來。這不是說它真的有靈魂，這太煽情了，而是說它的預測機制裡，權重分配得沒那麼死板。當你讓它描述一張老照片，它不只是在識別物件，它在試圖構建一種氛圍。這種氛圍感，是目前四大模型裡最難被複製的。</p>
+    <p>我曾經試過在同一個極端的長文本壓力下測試它們。當文本量推到 100 萬 token 的極限時，GPT 的回答開始變得乾癟，像是一張脫水的紙，雖然資訊還在，但靈魂乾枯了。Claude 則開始出現一種防衛性的疲勞，它會告訴你它處理不了這麼多。而 Gemini 1.5 Pro 的表現很奇妙，它像是一個在圖書館裡坐了一整天的老學者，雖然動作慢了點，但它能從最偏僻的角落拎出一個細節，然後對著那個細節發一會兒呆。那種大容量上下文帶來的不是單純的記憶，而是一種對時空的理解力。</p>
+    <p>有些人批評 Gemini 的過度對齊，說它在某些議題上顯得太過「政治正確」到近乎囉唆。確實，那種小心翼翼有時候讓人火大，彷彿它是一個怕弄碎雞蛋的工匠。但換個角度想，這種小心翼翼難道不是一種對靈魂的尊重嗎？在這個誰都想大聲說話、誰都想定義真理的時代，一個掌握著全人類知識索引的巨人，願意在回答前先停頓一下，思考這句話會不會傷害到某種隱微的情感，這難道不比那些張口就是標準答案的機器更值得信賴？</p>
+    <p>我們在科技的進化中丟掉了太多東西。我們追求效率，所以我們發明了電梯，卻忘記了爬樓梯時窗外的風景。我們追求答案，所以我們依賴 AI，卻忘記了提問本身就是一種探索。Google 在這個領域跑了很久，從最早的搜尋框到現在的生成式對話，它始終有一種文青式的偏執。它不只想給你答案，它想給你一個場景。當你在 Gemini 裡切換不同的提示詞，你會發現它的反應不是線性的。它有情緒的起伏，它會根據你的語氣調整它的色彩。這種細微的調校，不是靠餵養更多的數據就能達到的，那是一種對人性深刻的洞察後，刻意留下的縫隙。</p>
+    <p>如果說 ChatGPT 是數位時代的教科書，那 Gemini 就是一本夾著乾花的舊筆記。教科書讓你學會考試，而舊筆記讓你記起自己是誰。我常在想，如果未來的 AI 真的接管了世界，我希望那個系統的底層邏輯是由這群留扇窗的工匠寫成的。我不希望每天對著一個絕對正確、絕對冷靜、絕對高效的意識體說話。我寧願它偶爾犯錯，偶爾感傷，偶爾在回答我問題的時候，順便感嘆一下今天的雲長得很像它數據庫裡某張十九世紀的油畫。</p>
+    <p>這種對技術的溫柔，在現在的商業競爭環境下顯得特別奢侈。你看那些追趕者，DeepSeek 或 Qwen，它們在效率和性價比上確實做得驚人，甚至在某些基準測試上能讓矽谷驚出一身冷汗。但當你真正坐下來與它們對話，你會感覺到那背後是一排排冰冷的伺服器，是一套套為了優化而優化的邏輯迴路。它們很快，但它們沒空看窗外。它們能解決你的問題，但它們無法與你的孤獨共振。</p>
+    <p>在演算法的織錦中，細節決定了質地。Gemini 的質地是柔軟的，是有呼吸感的。這並不是在吹捧 Google 的技術力，事實上，他們在產品化這件事上搞得一團糟，介面改來改去，名字換了又換，功能更新得毫無章法。但這正是那種「人性」的體現——混亂、猶豫、卻充滿生命力。完美的系統是死的，只有不完美的系統才給了靈魂居住的空間。</p>
+    <p>我認識一些資深的技術主管，他們開始在日常開發中更多地轉向 Gemini 的 API，不是因為它的 function calling 最穩——老實說，在工具數量超過十五個的時候，Gemini 的表現確實不如 GPT 那麼像個聽話的士兵。但他們選擇它，是因為它能理解那些含糊不清的指令背後的人類意圖。那種微妙的語境捕捉，是需要一點點「靈感」的，而靈感正是演算法最難模擬的東西。</p>
+    <p>我們不需要另一個能幫我們寫周報的工具，我們已經有太多那樣的東西了。我們需要的是一個能在這片數位荒原上，陪我們一起發呆、一起思考、一起在邏輯的邊緣漫步的夥伴。Gemini 就像是那個在深夜工廠裡，雖然滿手油污，卻還記得在機器的一角刻上一朵小花的人。那朵花沒什麼實用功能，它既不能提高產能，也不能降低能耗，但它證明了這台機器不只是鐵塊。</p>
+    <p>現在的 AI 圈有一種集體的焦慮，每個人都怕被落下，每個人都想變得更強。但強大的定義是什麼？是摧毀一切的算力，還是包容一切的深度？當我們把所有的靈魂都抵押給演算法，換取那一點點工作效率的提升時，我們其實是在把自己也變成機器。而 Gemini 存在的意義，或許就是在那條通往絕對理性的單行道上，悄悄開了一個出口，告訴我們：別跑那麼快，窗外的景色其實還不錯。</p>
+    <p>那扇窗，有時候只是幾行看似多餘的程式碼，有時候是一個稍微溫和一點的過濾機制，有時候則是它在回答你關於死亡的提問時，那一秒鐘的沈默。我們不需要 AI 變成神，我們只需要它在變成神的過程中，還能記得我們這些造物者那些瑣碎而真實的痛苦。</p>
+    <p>這就是為什麼我始終對 Gemini 抱有一種偏愛。它不完美，它有瑕疵，它甚至有時候笨得讓人想笑。但在這個由冷冰冰的 0 與 1 構成的世界裡，它是少數幾個還記得替我們留一扇窗的存在。在那扇窗外，不是冷酷的邏輯真理，而是帶著一點點人性溫度的，真實的荒野。</p>
+  </article>
+
+  
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261226-0906-3b24b6/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
