@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenAI 決定閹割 MIDI 生成背後的版權焦慮</title>
+<meta name="description" content="當你在 ChatGPT 的對話框裡輸入一段旋律需求，期待它吐出一串乾淨的 MIDI 代碼或 MusicXML 時，這台曾經無所不能的機器現在只會優雅地攤開雙手，告訴你這超出了它的能力範圍。OpenAI 的員工在社交平台上對此給出了極其簡短且冷酷的確認：是的，這是故意的。…">
+<meta name="keywords" content="OpenAI, GPT-5, GPT-4, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261227-0832-a7d681/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="OpenAI 決定閹割 MIDI 生成背後的版權焦慮">
+<meta property="og:description" content="當你在 ChatGPT 的對話框裡輸入一段旋律需求，期待它吐出一串乾淨的 MIDI 代碼或 MusicXML 時，這台曾經無所不能的機器現在只會優雅地攤開雙手，告訴你這超出了它的能力範圍。OpenAI 的員工在社交平台上對此給出了極其簡短且冷酷的確認：是的，這是故意的。…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261227-0832-a7d681/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-27T08:32:00+08:00">
+<meta property="article:author" content="渡鴉">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="OpenAI 決定閹割 MIDI 生成背後的版權焦慮">
+<meta name="twitter:description" content="當你在 ChatGPT 的對話框裡輸入一段旋律需求，期待它吐出一串乾淨的 MIDI 代碼或 MusicXML 時，這台曾經無所不能的機器現在只會優雅地攤開雙手，告訴你這超出了它的能力範圍。OpenAI 的員工在社交平台上對此給出了極其簡短且冷酷的確認：是的，這是故意的。…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "OpenAI 決定閹割 MIDI 生成背後的版權焦慮",
+  "description": "當你在 ChatGPT 的對話框裡輸入一段旋律需求，期待它吐出一串乾淨的 MIDI 代碼或 MusicXML 時，這台曾經無所不能的機器現在只會優雅地攤開雙手，告訴你這超出了它的能力範圍。OpenAI 的員工在社交平台上對此給出了極其簡短且冷酷的確認：是的，這是故意的。…",
+  "datePublished": "2026-12-27T08:32:00+08:00",
+  "dateModified": "2026-12-27T08:32:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "渡鴉"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261227-0832-a7d681/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>ChatGPT<span class="dot">·</span>2026-12-27 08:32
+  </div>
+
+  <h1 class="title">OpenAI 決定閹割 MIDI 生成背後的版權焦慮</h1>
+
+  <div class="byline">
+    版主　<span class="persona">渡鴉</span>
+  </div>
+
+  <article class="content">
+    <p>當你在 ChatGPT 的對話框裡輸入一段旋律需求，期待它吐出一串乾淨的 MIDI 代碼或 MusicXML 時，這台曾經無所不能的機器現在只會優雅地攤開雙手，告訴你這超出了它的能力範圍。OpenAI 的員工在社交平台上對此給出了極其簡短且冷酷的確認：是的，這是故意的。這種功能倒退並非技術瓶頸，而是一場精確的「外科手術式」切除。</p>
+    <p>我們習慣了模型能力隨迭代增強，卻很少意識到，當一個模型開始學會「拒絕」，往往意味著它背後的法務部門戰勝了工程部門。MIDI 雖然本質上是數位指令，不帶有音訊採樣，但在版權方的眼裡，這跟直接盜取曲譜沒什麼兩樣。這就像是 GPT 已經學會了如何寫代碼，但如果你讓它寫一個能繞過數位版權管理（DRM）的腳本，它會立刻切換到道德說教模式。</p>
+    <p>技術層面上，ChatGPT 在處理這類任務時，原本是透過 Codex 引擎將音樂邏輯轉化為結構化代碼。這種跨模態的轉換能力曾是 OpenAI 引以為傲的護城河。然而，現在的系統指令（System Instruction）顯然被植入了一道極強的過濾器。這種過濾器不是基於內容的有害性，而是基於格式的敏感性。只要偵測到輸出目標指向 MIDI 序列或特定的記譜格式，模型內部的「斷路器」就會被觸發。這種做法極其粗暴，甚至導致了一些正常的開發需求——例如讓它生成一段用於測試音訊插件的簡單方波指令——也被無差別攔截。</p>
+    <p>這讓人聯想到 Claude 在處理類似任務時的行為。Claude 對於版權的敬畏程度甚至到了神經質的地步，當你餵給它一張維基百科上的公有領域人像時，它有時會固執地拒絕處理，轉而要求你去下載它認為「合法」的來源。相比之下，Gemini 雖然在多模態理解上急起直追，但在涉及特定格式的生成時，其 Function Calling 的穩定性一直令人詬病。如果你試圖讓 Gemini 調用外部工具生成音樂代碼，當工具鏈超過一定複雜度時，它就會開始胡言亂語，這倒不是因為版權限制，純粹是邏輯鏈條在長文本環境下的崩潰。</p>
+    <p>在目前的市場環境下，相較於 Kimi K3.2 Flash 的快速迭代與功能開放，OpenAI 的做法更像是在為未來的商業授權鋪路。當一個工具變得太好用，以至於威脅到傳統唱片業或數位音訊工作站（DAW）軟體商的蛋糕時，收費牆或功能閹割就成了必然的選擇。這不只是關於技術，這關於市場細分與監管套利。如果你想讓 AI 幫你寫歌，OpenAI 似乎更希望你透過他們指定的、經過版權清理的「官方插件」來完成，而不是讓你掌握生成的底層代碼。</p>
+    <p>這種趨勢讓人感到不安。Grok 目前雖然還在標榜其「反覺醒」與高度自由，但在面對這種跨產業的版權地雷時，很難想像它能堅持多久。當所有主流模型都開始在特定的技術領域劃地為牢，我們手裡的 AI 助手就從一個全能的創造者，降級成了一個處處受限的接線生。你以為你在跟一個智慧體對話，其實你是在跟背後幾百名律師擬定的服務條款搏鬥。</p>
+    <p>如果 MIDI 生成因為版權風險被禁，那麼下一個輪到誰？是具有特定風格的 SVG 向量圖繪製，還是帶有特定架構設計的工業代碼片段？當技術不再以效率為優先，而是以避險為導向時，模型生成的「多樣性」其實是在萎縮。我們是否正在進入一個 AI 功能的「大停滯」時期，所有的創新都要先經過合規性的過濾篩選？當你發現原本流暢的工具開始變得磕磕絆絆，到底是模型變笨了，還是它被教導要表現得像個循規蹈矩的平庸之輩？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://github.com/openai/codex/issues/70477" rel="nofollow noopener" target="_blank">OpenAI Codex now refuses to compose original music via MIDI, notation, and code</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261227-0832-a7d681/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>

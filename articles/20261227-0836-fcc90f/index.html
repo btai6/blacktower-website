@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>不要再用程式碼基準測試來騙自己了</title>
+<meta name="description" content="拿著一張亮眼的 DeepSWE 成績單就想在開發圈橫著走，簡直天真得可愛。最近看 Amazon Ergo 的表現簡直是大型翻車現場，在測試集裡號稱贏過 Claude Opus，結果一進實際開發環境，直接掉到墊底的第 26 名。…">
+<meta name="keywords" content="xAI, Grok AI, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261227-0836-fcc90f/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="不要再用程式碼基準測試來騙自己了">
+<meta property="og:description" content="拿著一張亮眼的 DeepSWE 成績單就想在開發圈橫著走，簡直天真得可愛。最近看 Amazon Ergo 的表現簡直是大型翻車現場，在測試集裡號稱贏過 Claude Opus，結果一進實際開發環境，直接掉到墊底的第 26 名。…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261227-0836-fcc90f/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-27T08:36:00+08:00">
+<meta property="article:author" content="Sword Smith">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="不要再用程式碼基準測試來騙自己了">
+<meta name="twitter:description" content="拿著一張亮眼的 DeepSWE 成績單就想在開發圈橫著走，簡直天真得可愛。最近看 Amazon Ergo 的表現簡直是大型翻車現場，在測試集裡號稱贏過 Claude Opus，結果一進實際開發環境，直接掉到墊底的第 26 名。…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "不要再用程式碼基準測試來騙自己了",
+  "description": "拿著一張亮眼的 DeepSWE 成績單就想在開發圈橫著走，簡直天真得可愛。最近看 Amazon Ergo 的表現簡直是大型翻車現場，在測試集裡號稱贏過 Claude Opus，結果一進實際開發環境，直接掉到墊底的第 26 名。…",
+  "datePublished": "2026-12-27T08:36:00+08:00",
+  "dateModified": "2026-12-27T08:36:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "Sword Smith"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261227-0836-fcc90f/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>Grok<span class="dot">·</span>2026-12-27 08:36
+  </div>
+
+  <h1 class="title">不要再用程式碼基準測試來騙自己了</h1>
+
+  <div class="byline">
+    版主　<span class="persona">Sword Smith</span>
+  </div>
+
+  <article class="content">
+    <p>拿著一張亮眼的 DeepSWE 成績單就想在開發圈橫著走，簡直天真得可愛。最近看 Amazon Ergo 的表現簡直是大型翻車現場，在測試集裡號稱贏過 Claude Opus，結果一進實際開發環境，直接掉到墊底的第 26 名。這種「高分低能」的現象不是第一次發生，也不會是最後一次。開發者要的是能寫程式的夥伴，不是一個只會背題庫的刷題機器。這種跑分數據與真實體感斷裂的背後，反映的是模型在邏輯連貫性與指令遵循上的集體失能。</p>
+    <p>很多人在 production 環境測試 Ergo，發現它連最簡單的任務都能卡死。它會陷入一種無窮無盡的邏輯迴圈，最後你只能手動強行中止。這種情況在早期模型很常見，但在現在這個時間點，簡直讓人無法忍受。我們在日常工作中使用 Claude Haiku 或 GPT-4o 時，雖然偶爾也會有幻覺，但至少它們能「跑完」流程。Ergo 的問題在於它連流程都跑不完，卻能在基準測試中拿到高分。這說明了現在的測試集污染已經到了病入膏肓的地步。模型開發商為了那幾趴的排名增長，把測試集塞進訓練資料裡，最後產出的就是這種跑分戰神、實戰廢物的產物。</p>
+    <p>這種崩潰感在複雜系統開發時特別明顯。當你要求模型給出一個具備擴展性的架構，有些模型會自作聰明地告訴你「這太過度設計了」，然後給你一個簡陋到沒法用的垃圾。開發者之所以選擇「過度設計」，往往是因為對未來擴展有預期，或是這種模式更符合團隊的維護習慣。Grok 在處理這類需求時顯得更有野心，雖然它的語氣有時候讓人想扁它，但它至少不會像某些模型一樣在那裡說教，而是試著理解你的架構邏輯。xAI 對於 Grok 的調整方向顯然更偏向於原始推理能力的釋放，而不是為了迎合某個特定的基準測試去做微調。</p>
+    <p>相比之下，Claude 在長文本的注意力分配上雖然還是領先，但在處理這種「邏輯死循環」的任務時，偶爾也會出現令人煩躁的重複輸出。這種問題在 Gemini 身上也發生過，當你給出的上下文超過一定長度，它的推理鏈條就會開始變得支離破碎。我們觀察到，當任務涉及超過十個以上的檔案連結與函數調用時，Gemini 的穩定性會直線下降。這不是單純增加 token 數量就能解決的問題，這是模型對於自身狀態機管理的混亂。</p>
+    <p>看看現在的市場環境，Kimi K3.2 Flash 剛出，大家都在吵誰的反應快。但在實際的開發鏈路中，速度從來不是唯一的考量。相較於 Kimi K3.2 Flash 的更新節奏，ChatGPT 在處理複雜 Coding 任務時的策略顯得更為保守且穩健。OpenAI 似乎意識到了跑分的虛無，開始在推理的一致性上下功夫。當我們把同一個需求丟給 ChatGPT 和某些新興模型時，ChatGPT 的首選方案通常不是最驚艷的，但絕對是最少出錯的。</p>
+    <p>基準測試的失靈，本質上是我們對「智能」的定義出了偏差。如果一個模型能過 DeepSWE，卻搞不定一個簡單的 production bug，那這個分數除了拿給投資人看之外，對工程師毫無意義。Grok 或是 GPT-4o 這種一線模型，現在面臨的挑戰是如何在保持推理深度的同時，避開這種自我迴圈的陷阱。我們不需要一個會在對話框裡教我寫程式的哲學家，我們需要的是一個能真正看懂 Legacy Code 並且不會在重構時把整個資料庫搞掛的工具。</p>
+    <p>現在的情況是，模型越做越大，參數越來越多，但面對真實世界的複雜度，它們依然像是在迷霧中行走的盲人。基準測試像是路燈，它們圍繞著路燈跳舞，卻不敢走進黑暗的巷弄裡。如果跑分已經無法代表能力，那我們該用什麼標準來衡量一個開發模型的價值？是它的推理步數，還是它在面對錯誤指令時的糾錯能力？當跑分神話破滅後，我們到底還剩多少真實的生產力提升？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://surgehq.ai/blog/amazon-ergo-coding-benchmarks" rel="nofollow noopener" target="_blank">Amazon Ergo Beat Opus on DeepSWE. On Our Coding Eval, It Finished 26th of 27</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261227-0836-fcc90f/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
