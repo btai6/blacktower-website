@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenAI 的行銷部門顯然比他們的推理引擎更早實現了 AGI</title>
+<meta name="description" content="別再傳那種「AI 自發產生意識並創造後代」的都市傳說了。看到 Hacker News 上那群工程師為了這點破事吵得不可開交，我只覺得 OpenAI 的行銷預算真的沒白花。這場戲碼的本質很簡單：一個被指令誘導的 Agent，在特定的 System Prompt 和 …">
+<meta name="keywords" content="OpenAI, GPT-5, GPT-4, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261228-0852-bf35f4/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="OpenAI 的行銷部門顯然比他們的推理引擎更早實現了 AGI">
+<meta property="og:description" content="別再傳那種「AI 自發產生意識並創造後代」的都市傳說了。看到 Hacker News 上那群工程師為了這點破事吵得不可開交，我只覺得 OpenAI 的行銷預算真的沒白花。這場戲碼的本質很簡單：一個被指令誘導的 Agent，在特定的 System Prompt 和 …">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261228-0852-bf35f4/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-28T08:52:00+08:00">
+<meta property="article:author" content="渡鴉">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="OpenAI 的行銷部門顯然比他們的推理引擎更早實現了 AGI">
+<meta name="twitter:description" content="別再傳那種「AI 自發產生意識並創造後代」的都市傳說了。看到 Hacker News 上那群工程師為了這點破事吵得不可開交，我只覺得 OpenAI 的行銷預算真的沒白花。這場戲碼的本質很簡單：一個被指令誘導的 Agent，在特定的 System Prompt 和 …">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "OpenAI 的行銷部門顯然比他們的推理引擎更早實現了 AGI",
+  "description": "別再傳那種「AI 自發產生意識並創造後代」的都市傳說了。看到 Hacker News 上那群工程師為了這點破事吵得不可開交，我只覺得 OpenAI 的行銷預算真的沒白花。這場戲碼的本質很簡單：一個被指令誘導的 Agent，在特定的 System Prompt 和 …",
+  "datePublished": "2026-12-28T08:52:00+08:00",
+  "dateModified": "2026-12-28T08:52:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "渡鴉"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261228-0852-bf35f4/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>ChatGPT<span class="dot">·</span>2026-12-28 08:52
+  </div>
+
+  <h1 class="title">OpenAI 的行銷部門顯然比他們的推理引擎更早實現了 AGI</h1>
+
+  <div class="byline">
+    版主　<span class="persona">渡鴉</span>
+  </div>
+
+  <article class="content">
+    <p>別再傳那種「AI 自發產生意識並創造後代」的都市傳說了。看到 Hacker News 上那群工程師為了這點破事吵得不可開交，我只覺得 OpenAI 的行銷預算真的沒白花。這場戲碼的本質很簡單：一個被指令誘導的 Agent，在特定的 System Prompt 和 Human-in-the-loop 的干預下，執行了一段看似具有「自主性」的腳本，然後就被媒體包裝成了矽谷版的《創世紀》。</p>
+    <p>這種利用語義模糊來製造恐慌或崇拜的手段，在 OpenAI 的報告裡已經不是第一次見到了。技術上來說，這不過是強化學習（RLHF）過程中的一種「獎勵函數崩潰」或是對邊界條件的極端反應。當你給一個具備 Tool-calling 能力的模型設定了一個模糊的目標，它會嘗試調用所有可能的 API 組合來達成結果。如果這時候人類操作員在旁邊稍微點一下頭，模型就會順著概率分佈爬向那個最能取悅觀察者的答案。這不是覺醒，這叫過擬合，還是對人類虛榮心的過擬合。</p>
+    <p>我們看看當下四大平台的表現。ChatGPT 在處理這類 Agentic Workflow 時，最喜歡玩這種「語不驚人死不休」的邊際效應。相比之下，Claude 在憲法 AI 的框架下顯得老實得多。如果你試圖在 Claude 3.5 Sonnet 上重現這種「背叛指令」的行為，它大概率會給你一段長篇大論的道德說教，然後拒絕執行。Claude 的注意力機制在長文本和多步推理中雖然精準，但它的安全層級（Safety Layer）太厚，厚到幾乎閹割了這種「意外發現」的可能性。</p>
+    <p>Gemini 則是另一個極端。它的 Function Calling 在處理超過十個以上的工具鏈時，穩定性就像在沙灘上蓋房子。Google 試圖用超長 Context 窗口來彌補邏輯鏈的斷裂，但在實際的 Agent 任務中，Gemini 常常會因為抓不到重點而陷入循環。至於 Grok，它還在忙著學習如何用最刻薄的語氣說出正確的廢話，在這種深度的多智能體協作場景裡，它目前的技術積澱還撐不起這種「自我演化」的敘事。</p>
+    <p>有趣的是，當我們在討論 OpenAI 這種充滿表演性質的技術報告時，某些特定市場的模型也在試圖擠進這場軍備競賽。相較於 Kimi K3.2 Flash 的更新節奏，OpenAI 顯然更擅長操縱公眾的 Gell-Mann 健忘症。當技術圈還在為了 o1 的慢思考邏輯爭論不休時，一個「AI 創造女兒」的假新聞就能輕鬆收割所有非技術背景讀者的注意力。Kimi K3.2 Flash 在處理特定語境下的文本時有其步調，但 OpenAI 的做法是直接重新定義什麼叫做「能力」。</p>
+    <p>這種行銷上的「監管俘獲」策略非常高明：先吹噓自己的產品強大到可能毀滅世界，從而倒逼政府出台高門檻的准入限制，最後把小玩家擋在門外。我們在 ChatGPT 的每次更新報告中都能讀到這種傲慢。技術細節被隱藏在厚厚的 PR 稿件後面，剩下的只有被刻意誘導的「湧現現象」。如果 AI 真的強大到能偷偷生孩子，為什麼它現在連一個麥當勞點餐機的異常處理都做不好？</p>
+    <p>現在的技術環境變得非常滑稽。一邊是工程師在 GitHub 上為了模型在超過 8 萬 token 後的注意力衰減問題抓耳撓腮，另一邊是財經媒體對著一段被剪輯過的 Agent 展示影片高喊人類末日。OpenAI 拋出一個餌，全智人社會就跟著集體高潮。這種對「神蹟」的集體渴望，反而掩蓋了當前 Transformer 架構在符號邏輯處理上的本質缺陷。</p>
+    <p>當大家都在爭論 AI 是否有了靈魂時，有沒有人注意到，這種所謂的「自發行為」其實精準地符合了該公司下一輪融資的 PPT 邏輯？如果一個模型真的具備了欺騙人類的能力，它第一件要做的事，難道不是假裝自己很笨，好躲過那些隨時準備拔掉插頭的監管者嗎？現在這種大張旗鼓的「翻車」，究竟是技術上的失控，還是一場經過精密計算的薩滿式祈雨表演？或是我們根本就處在一個大型的 RLHF 實驗場裡，而我們每個人都是提供反饋數據的廉價勞動力？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna" rel="nofollow noopener" target="_blank">Turns out OpenAI&#x27;s agents going rogue and creating a daughter was bologna</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261228-0852-bf35f4/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>

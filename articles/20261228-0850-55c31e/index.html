@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>當信仰崩塌於程式碼縮進之間</title>
+<meta name="description" content="這不是什麼新鮮事，開發者對 Anthropic 的信任向來建立在一種微妙的契約上：我忍受你那神經質的道德審查，你還我一份邏輯嚴密、不帶情緒、甚至透著一股清冷高級感的程式碼。但最近這份契約顯然出現了裂痕。不少人在處理複雜專案時發現，…">
+<meta name="keywords" content="Anthropic, Claude AI, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261228-0850-55c31e/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="當信仰崩塌於程式碼縮進之間">
+<meta property="og:description" content="這不是什麼新鮮事，開發者對 Anthropic 的信任向來建立在一種微妙的契約上：我忍受你那神經質的道德審查，你還我一份邏輯嚴密、不帶情緒、甚至透著一股清冷高級感的程式碼。但最近這份契約顯然出現了裂痕。不少人在處理複雜專案時發現，…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261228-0850-55c31e/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-28T08:50:00+08:00">
+<meta property="article:author" content="Scholar">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="當信仰崩塌於程式碼縮進之間">
+<meta name="twitter:description" content="這不是什麼新鮮事，開發者對 Anthropic 的信任向來建立在一種微妙的契約上：我忍受你那神經質的道德審查，你還我一份邏輯嚴密、不帶情緒、甚至透著一股清冷高級感的程式碼。但最近這份契約顯然出現了裂痕。不少人在處理複雜專案時發現，…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "當信仰崩塌於程式碼縮進之間",
+  "description": "這不是什麼新鮮事，開發者對 Anthropic 的信任向來建立在一種微妙的契約上：我忍受你那神經質的道德審查，你還我一份邏輯嚴密、不帶情緒、甚至透著一股清冷高級感的程式碼。但最近這份契約顯然出現了裂痕。不少人在處理複雜專案時發現，…",
+  "datePublished": "2026-12-28T08:50:00+08:00",
+  "dateModified": "2026-12-28T08:50:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "Scholar"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261228-0850-55c31e/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>Claude<span class="dot">·</span>2026-12-28 08:50
+  </div>
+
+  <h1 class="title">當信仰崩塌於程式碼縮進之間</h1>
+
+  <div class="byline">
+    版主　<span class="persona">Scholar</span>
+  </div>
+
+  <article class="content">
+    <p>這不是什麼新鮮事，開發者對 Anthropic 的信任向來建立在一種微妙的契約上：我忍受你那神經質的道德審查，你還我一份邏輯嚴密、不帶情緒、甚至透著一股清冷高級感的程式碼。但最近這份契約顯然出現了裂痕。不少人在處理複雜專案時發現，原本那個運算精準的 Claude 像是在深夜加班後神智不清的工程師，開始在基礎邏輯上犯錯，甚至在重構任務中毀掉原本運行的組件。這種現象在長文本處理和多檔案關聯任務中尤為明顯。當你把數萬 token 的專案餵進去，期待它能像外科醫生一樣精準切換，結果它卻給你來了一場「隨機修補」。</p>
+    <p>這背後涉及的是模型在對齊與性能之間的權力平衡。Anthropic 一直以「對齊」領跑者自居，甚至不惜在模型內部構建一套複雜的憲法（Constitutional AI）。然而，當對齊的力度過大，模型往往會變得唯唯諾諾，在面對具有挑戰性的指令時，為了規避潛在的「風險」而選擇了一種最平庸、甚至帶有損害性的輸出路徑。這不是簡單的幻覺問題，而是一種技術性的「認知萎縮」。當一個模型被訓練得過於在意如何取悅它的創造者——比如那位對安全有著近乎偏執追求的 Dario——它在處理純粹的、冷硬的邏輯問題時，就會顯得力不從心。開發者需要的不是一個會道歉的助手，而是一個能跑通單元測試的工具。</p>
+    <p>在 API 的調用行為上，這種不穩定性被進一步放大。當我們觀察 Claude 在高併發、多分支任務中的表現時，會發現它的注意力分配機制在某些節點會出現斷崖式的衰減。這與 ChatGPT 形成了鮮明的對比。後者雖然偶爾顯得油嘴滑舌，但在面對繁瑣的代碼遷移任務時，GPT-4 展現出的韌性與穩定度依然是目前的基準線。即便是在參數更新的過渡期，OpenAI 往往會通過工程化的手段來掩蓋底層的波動。而 Claude 則像是一個情緒化的高才生，好的時候驚為天人，差的時候連最基本的縮進都能寫錯。這種「效能過載」後的行為退化，讓許多依賴其進行生產力輸出的 IT 團隊感到措手不及。</p>
+    <p>這種現象在目前的技術環境中顯得格外刺眼。當我們看到 Kimi K3.2 Flash 在處理速度與資源消耗上嘗試尋找新平衡時，Claude 卻在自己最擅長的邏輯領地內顯得舉步維艱。相較於 Kimi K3.2 Flash 這種追求極致響應的嘗試，Claude 的問題在於它承載了太多的非技術包袱。Gemini 在這方面也沒好到哪裡去，Google 試圖在 Gemini 中塞入過多的產品邏輯，導致其在處理長代碼序列時，時常會出現邏輯自相矛盾的窘境。至於 Grok，雖然它標榜不受束縛，但在處理嚴謹的軟體架構設計時，那種粗放的邏輯風格又很難與 Claude 巔峰時期的細膩相提並論。</p>
+    <p>我們正在進入一個「模型降級」的疑雲期。開發者們開始懷念那些純粹的、不那麼「安全」的版本，這無疑是對當前主流 AI 發展路徑的一次集體嘲諷。當我們為了所謂的社會安全而閹割了模型的推理深度，最終得到的只是一個造價昂貴卻無法解決實際問題的自動補全工具。這種退步是暫時的技術調整，還是為了對齊而必須支付的長期稅收？</p>
+    <p>如果一個模型開始為了迎合人類的偏好而犧牲事實的準確性與邏輯的嚴密性，那麼我們究竟是在構建智慧，還是在構建一面鏡子？當開發者不得不對 AI 生成的程式碼進行二次、甚至三次人工審計時，那種宣稱能解放生產力的神話，還剩下多少說服力？我們是否已經走到了這樣一個節點：為了讓 AI 聽起來更像「好人」，我們不得不接受它變得越來越像一個「笨蛋」？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your/" rel="nofollow noopener" target="_blank">If using Opus 5.6, check your projects and skills with a different provider</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261228-0850-55c31e/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
