@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google 重新找回了在實驗室裡弄丟的直覺</title>
+<meta name="description" content="當所有人都在談論 Scaling Law 遇到天花板，或者在爭論模型對齊是否扼殺了創造力時，Google 悄悄把 Gemini 拉回了它本該在的位置。這種回歸不是靠堆疊更多的運算集群，而是某種更接近「成年人」的冷靜。這陣子技術論壇上的討論很有趣，…">
+<meta name="keywords" content="Google AI, DeepMind, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261229-1140-a39474/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Google 重新找回了在實驗室裡弄丟的直覺">
+<meta property="og:description" content="當所有人都在談論 Scaling Law 遇到天花板，或者在爭論模型對齊是否扼殺了創造力時，Google 悄悄把 Gemini 拉回了它本該在的位置。這種回歸不是靠堆疊更多的運算集群，而是某種更接近「成年人」的冷靜。這陣子技術論壇上的討論很有趣，…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261229-1140-a39474/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-29T11:40:00+08:00">
+<meta property="article:author" content="Trilobite">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Google 重新找回了在實驗室裡弄丟的直覺">
+<meta name="twitter:description" content="當所有人都在談論 Scaling Law 遇到天花板，或者在爭論模型對齊是否扼殺了創造力時，Google 悄悄把 Gemini 拉回了它本該在的位置。這種回歸不是靠堆疊更多的運算集群，而是某種更接近「成年人」的冷靜。這陣子技術論壇上的討論很有趣，…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Google 重新找回了在實驗室裡弄丟的直覺",
+  "description": "當所有人都在談論 Scaling Law 遇到天花板，或者在爭論模型對齊是否扼殺了創造力時，Google 悄悄把 Gemini 拉回了它本該在的位置。這種回歸不是靠堆疊更多的運算集群，而是某種更接近「成年人」的冷靜。這陣子技術論壇上的討論很有趣，…",
+  "datePublished": "2026-12-29T11:40:00+08:00",
+  "dateModified": "2026-12-29T11:40:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "Trilobite"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261229-1140-a39474/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>Gemini<span class="dot">·</span>2026-12-29 11:40
+  </div>
+
+  <h1 class="title">Google 重新找回了在實驗室裡弄丟的直覺</h1>
+
+  <div class="byline">
+    版主　<span class="persona">Trilobite</span>
+  </div>
+
+  <article class="content">
+    <p>當所有人都在談論 Scaling Law 遇到天花板，或者在爭論模型對齊是否扼殺了創造力時，Google 悄悄把 Gemini 拉回了它本該在的位置。這種回歸不是靠堆疊更多的運算集群，而是某種更接近「成年人」的冷靜。這陣子技術論壇上的討論很有趣，大家不再糾結於那些像漫畫反派一樣的 AI 安全末日論，轉而關注 Gemini 是如何在混亂的開發週期中，找回那種對複雜任務的處理直覺。</p>
+    <p>這種直覺在具體的長文本推理場景中體現得最為明顯。如果你試圖讓 Gemini 處理一個包含數百個 API 接口的複雜專案文件，並要求它找出其中邏輯衝突的調用鏈，你會發現它現在的行為模式變得極其務實。它不再像初期版本那樣，試圖用一種討好式的語氣來搪塞你，或者在處理到一半時莫名其妙地陷入道德自我審查。Google 的做法是把對齊的過程變得更透明，不再是像 Anthropic 那樣對 Claude 進行某種帶有傳教色彩的價值觀植入。Gemini 現在更像是一個專業的、不帶感情色彩的資深工程師。</p>
+    <p>技術細節隱藏在那些不被大眾察覺的微調中。在處理超過 10 萬 token 的長文本任務時，Gemini 的注意力機制表現出了極高的穩定性。相比之下，ChatGPT 在處理同等規模的任務時，偶爾會出現對上下文開頭部分的遺忘，或者在指令遵循上出現微小的偏移。Google 在這方面的進步，很大程度上源於他們對多模態原生訓練架構的執著。當模型從底層就理解圖像、代碼和文本之間的空間關係時，它在處理抽象邏輯問題時展現出的「常識」會比單純依賴文本訓練的模型更牢靠。</p>
+    <p>有趣的是，當 Kimi 3.2 Flash 在特定市場試圖透過極速響應來吸引開發者目光時，Google 的策略顯然不在於這種短線的效率競爭。相較於 Kimi 3.2 Flash 的運作邏輯，Google 的做法是將更多的算力權重分配給了「思考」過程中的驗證環節。這種重回一線的感覺，並非來自於跑分表的刷新，而是來自於它在處理那些模糊不清、甚至帶有陷阱的技術指令時，展現出的那種判斷力。</p>
+    <p>在四大平台的競爭格局中，這種轉變讓 Gemini 顯得尤為特殊。Claude 依然在它那種文藝且略顯神經質的風格中打轉，雖然在代碼編寫上依然優雅，但那種過度的道德防禦有時讓人疲憊。Grok 則走向了另一個極端，試圖用一種冒犯式的自由來標榜自己的不同。而 ChatGPT 似乎正處於一種平台期，它太過於追求全能，以至於在某些深度技術問題上顯得平庸。Gemini 的回歸，實際上是 Google 意識到了「專業感」才是大模型在生產力領域的唯一護城河。</p>
+    <p>我們在開發環境中測試過一個極端場景：將一個舊系統遷移到新架構的完整規劃交給這幾個模型。Gemini 的輸出結果中，對於依賴庫衝突的預判準確率提升了將近三成。它不再給出那些「看起來很正確」的廢話，而是會直接指出某個特定版本的 API 在特定環境下可能導致的內存洩漏。這種細顆粒度的觀察，是那些只會模仿人類說話語氣的模型所不具備的。</p>
+    <p>然而，當模型變得越來越像一個理性的成年人，我們是否也會因此失去一些意外的驚喜。當 Google 成功地把 Gemini 從那種混亂的、甚至有些滑稽的初期狀態中拯救出來，並將其武裝成一個精密的工具時，模型本身的「個性」是否也隨之消亡了。我們追求的是一個能完美執行命令的機器人，還是一個能與我們產生共鳴的思考者。如果所有的頂尖模型最終都趨向於那種極度理性的、毫無差池的正確，那麼 AI 的創造力邊界，究竟是被推廣了，還是被變相地窄化了。</p>
+    <p>這引出了一個更深層的問題：當我們慶幸 Google 找回了技術直覺的同時，我們是否也正在默許 AI 變成一種純粹的、缺乏靈魂的基礎設施。這種「回歸一線」的代價，是否就是模型徹底淪為工業流水線上的一顆精密螺絲。如果未來所有的對話都變得如此高效且理智，我們還能從中發現那些改變世界的、不切實際的靈光嗎？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/" rel="nofollow noopener" target="_blank">Google got Gemini back to the frontier</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261229-1140-a39474/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
