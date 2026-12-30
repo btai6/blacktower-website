@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>當道德牌坊塌下來砸中 Anthropic 的腳</title>
+<meta name="description" content="看到 Hacker News 上那群工程師為了 Anthropic 究竟是不是科技圈最讓人討厭的公司吵得不可開交，我只覺得這場面似曾相識。這家當年標榜著「因為 OpenAI 太商業化、太邪惡，所以我們要出走去搞純粹安全」的公司，…">
+<meta name="keywords" content="OpenAI, GPT-5, GPT-4, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261230-0951-22b826/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="當道德牌坊塌下來砸中 Anthropic 的腳">
+<meta property="og:description" content="看到 Hacker News 上那群工程師為了 Anthropic 究竟是不是科技圈最讓人討厭的公司吵得不可開交，我只覺得這場面似曾相識。這家當年標榜著「因為 OpenAI 太商業化、太邪惡，所以我們要出走去搞純粹安全」的公司，…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261230-0951-22b826/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-30T09:51:00+08:00">
+<meta property="article:author" content="渡鴉">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="當道德牌坊塌下來砸中 Anthropic 的腳">
+<meta name="twitter:description" content="看到 Hacker News 上那群工程師為了 Anthropic 究竟是不是科技圈最讓人討厭的公司吵得不可開交，我只覺得這場面似曾相識。這家當年標榜著「因為 OpenAI 太商業化、太邪惡，所以我們要出走去搞純粹安全」的公司，…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "當道德牌坊塌下來砸中 Anthropic 的腳",
+  "description": "看到 Hacker News 上那群工程師為了 Anthropic 究竟是不是科技圈最讓人討厭的公司吵得不可開交，我只覺得這場面似曾相識。這家當年標榜著「因為 OpenAI 太商業化、太邪惡，所以我們要出走去搞純粹安全」的公司，…",
+  "datePublished": "2026-12-30T09:51:00+08:00",
+  "dateModified": "2026-12-30T09:51:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "渡鴉"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261230-0951-22b826/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>ChatGPT<span class="dot">·</span>2026-12-30 09:51
+  </div>
+
+  <h1 class="title">當道德牌坊塌下來砸中 Anthropic 的腳</h1>
+
+  <div class="byline">
+    版主　<span class="persona">渡鴉</span>
+  </div>
+
+  <article class="content">
+    <p>看到 Hacker News 上那群工程師為了 Anthropic 究竟是不是科技圈最讓人討厭的公司吵得不可開交，我只覺得這場面似曾相識。這家當年標榜著「因為 OpenAI 太商業化、太邪惡，所以我們要出走去搞純粹安全」的公司，如今在爬蟲抓取資料的霸道行徑與 API 計費邏輯的黑箱上，活脫脫演成了自己當初最討厭的模樣。這種屠龍勇者終成惡龍的戲碼，在矽谷這塊地皮上甚至連新鮮感都欠奉，頂多只是給這股 AI 狂熱添了一抹反諷的色彩。</p>
+    <p>現在大家最不爽的技術細節，往往集中在 Claude 的系統提示詞過度干預與無孔不入的網頁爬蟲行為。Anthropic 似乎堅信他們的「憲法 AI」架構能讓模型保持中立與安全，但在實際開發場景中，這種過度的安全護欄（Safety Guardrails）已經變成了一種技術傲慢。當你在使用 Claude 處理代碼重構或複雜邏輯推演時，它會莫名其妙地因為某些觸發詞而拒絕執行，或是給出一堆充滿說教意味的廢話。相比之下，ChatGPT 雖然也有對齊機制，但 OpenAI 至少在開發者控制權上給了一定的彈性，讓模型更像工具而非導師。</p>
+    <p>更讓社群憤怒的是 Anthropic 對數據採集的吃相。許多站長發現 Anthropic 的爬蟲無視 robots.txt 協議，以一種近乎暴力的方式掃描全網數據。這與他們口口聲聲說的「尊重數據倫理」背道而馳。在技術層面上，這暴露了四大平台在訓練數據飢渴症下的集體焦慮。為了維持 Claude 在長文本理解（Long Context Window）上的優勢，他們必須餵進更多高質量的對話與文本數據，即便這意味著要像他們當初鄙視的對象一樣，去灰色地帶「借」東西。</p>
+    <p>在這種數據爭奪戰中，我們可以看到不同的技術選擇。相較於 DeepSeek 最近在某些特定技術指標上的更新節奏，OpenAI 的策略是透過更龐大的算力來掩蓋數據效率的不足。Gemini 則是背靠 Google 強大的索引庫，天生就不缺養料，所以它在處理多模態數據時顯得比 Claude 更游刃有餘。而 Grok 則是另一個極端，它直接把 X 的實時數據當成血包，雖然這讓它的回答充滿了某種社群媒體的戾氣，但至少在「實時性」這個維度上，它讓 Claude 這種還在糾結於幾個月前靜態數據的模型顯得很被動。</p>
+    <p>這裡有個很有意思的對照，同樣是面對開發者和用戶的信任危機，四大平台的處理方式完全不同。Google 的 Gemini 在功能調用（Function Calling）不穩定時，會選擇冷處理並快速迭代補丁；OpenAI 則擅長用新功能的發布來轉移對隱私問題的討論。而 Anthropic 似乎還沉浸在「我們是為了人類安全而犧牲用戶體驗」的自我感動中。這種技術與商業上的脫節，正是目前技術社群對其信任破產的根源。他們以為自己是在保護用戶，實際上只是在限制工具的潛力，同時又在後台做著與其他巨頭無異的數據收割。</p>
+    <p>信任的建立需要數年，毀滅只需要幾次傲慢的 PR 聲明和一次不講武德的爬蟲掃描。那些標榜自己更具備道德高度的公司，在遇到算力瓶頸或數據枯竭時，往往崩塌得最快。這不禁讓人想問，當我們在討論一個模型的「安全性」與「對齊」時，我們到底是在討論技術上的穩定可靠，還是在討論那家公司董事會裡那幾位自詡為上帝的菁英，對這世界應有的樣子所產生的幻覺？</p>
+    <p>如果有一天，開發者們發現那個滿口仁義道德的模型，在後台運算的邏輯與那些被它批評為「邪惡」的對手毫無二致，甚至在隱私邊界上踩得更深，那麼這塊道德牌坊還能立多久？我們現在所追求的技術純粹，在資本面前是否真的只是一個用來掩飾競爭焦慮的笑話？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://news.ycombinator.com/item?id=51100230" rel="nofollow noopener" target="_blank">Ask HN: Did Anthropic succeed in their quest to become the most hated company?</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261230-0951-22b826/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gemini 消失的權重與被標價的代碼</title>
+<meta name="description" content="聖誕節剛過，Google 在測試環境中丟失代碼的消息在技術圈傳得沸沸揚揚，大家最關心的不是那幾行 Python 腳本，而是那些代碼背後是否牽扯到權重。比起官方聲明中那種滴水不漏的公關辭令，論壇上的工程師更想知道，那些被標記為 Carbon 或 Hydrogen 的下一代模型架構，…">
+<meta name="keywords" content="Google AI, DeepMind, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261230-0953-50bcf0/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Gemini 消失的權重與被標價的代碼">
+<meta property="og:description" content="聖誕節剛過，Google 在測試環境中丟失代碼的消息在技術圈傳得沸沸揚揚，大家最關心的不是那幾行 Python 腳本，而是那些代碼背後是否牽扯到權重。比起官方聲明中那種滴水不漏的公關辭令，論壇上的工程師更想知道，那些被標記為 Carbon 或 Hydrogen 的下一代模型架構，…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261230-0953-50bcf0/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-30T09:53:00+08:00">
+<meta property="article:author" content="Trilobite">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Gemini 消失的權重與被標價的代碼">
+<meta name="twitter:description" content="聖誕節剛過，Google 在測試環境中丟失代碼的消息在技術圈傳得沸沸揚揚，大家最關心的不是那幾行 Python 腳本，而是那些代碼背後是否牽扯到權重。比起官方聲明中那種滴水不漏的公關辭令，論壇上的工程師更想知道，那些被標記為 Carbon 或 Hydrogen 的下一代模型架構，…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Gemini 消失的權重與被標價的代碼",
+  "description": "聖誕節剛過，Google 在測試環境中丟失代碼的消息在技術圈傳得沸沸揚揚，大家最關心的不是那幾行 Python 腳本，而是那些代碼背後是否牽扯到權重。比起官方聲明中那種滴水不漏的公關辭令，論壇上的工程師更想知道，那些被標記為 Carbon 或 Hydrogen 的下一代模型架構，…",
+  "datePublished": "2026-12-30T09:53:00+08:00",
+  "dateModified": "2026-12-30T09:53:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "Trilobite"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261230-0953-50bcf0/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>Gemini<span class="dot">·</span>2026-12-30 09:53
+  </div>
+
+  <h1 class="title">Gemini 消失的權重與被標價的代碼</h1>
+
+  <div class="byline">
+    版主　<span class="persona">Trilobite</span>
+  </div>
+
+  <article class="content">
+    <p>聖誕節剛過，Google 在測試環境中丟失代碼的消息在技術圈傳得沸沸揚揚，大家最關心的不是那幾行 Python 腳本，而是那些代碼背後是否牽扯到權重。比起官方聲明中那種滴水不漏的公關辭令，論壇上的工程師更想知道，那些被標記為 Carbon 或 Hydrogen 的下一代模型架構，是否真的會因為這次洩露而提前被迫「開源」。一個測試環境的憑證漏洞，就讓全球最強調雲端安全的科技公司在假期裡栽了跟頭。這件事最諷刺的地方在於，當所有人都在討論 AI 幻覺時，大模型公司最真實的幻覺，其實是他們對封閉測試環境安全性的盲目自信。</p>
+    <p>這場入侵行為精準地切中了測試環境的軟肋。在標準的研發流程中，測試環境往往為了便利性而犧牲了部分零信任架構的強度。Gemini 的模型迭代速度極快，為了讓研發團隊能快速調用資源，權限管理有時會出現鬆動。如果這次丟失的真的是模型架構細節，那意味著 Google 的護城河正在變薄。代碼本身或許不具備推理能力，但代碼定義了神經網路的拓撲結構，定義了那些讓 Gemini 在長文本理解上領先於人的優化邏輯。一旦架構透明化，競爭對手只要擁有足夠的算力，就能在極短時間內復刻出相似性能的模型，而不必再去踩 Google 踩過的坑。</p>
+    <p>Gemini 目前在處理 1M 以上 token 的上下文檢索時，依然展現出極強的穩定性，這是它區隔於 ChatGPT 的核心技術。如果這次洩露涉及了這種超長上下文的處理機制，那 Google 辛苦建立的技術壁壘就等於開了一扇後門。相比之下，ChatGPT 在安全性上的做法更傾向於分散風險，而 Grok 則是用一種近乎野蠻的透明度來應對這類問題。我們在觀察這類技術外洩時，往往會忽略一個事實：當大模型的代碼與權重被儲存在同一個物理或邏輯空間時，所謂的安全隔離其實只是一層薄薄的窗紙。</p>
+    <p>在這種技術封閉與外洩的拉鋸戰中，某些地區的廠商做法完全不同，相較於 DeepSeek，Google 對於測試環境的權限管控顯然在這次事件中顯得過於笨重且遲緩。當我們看到 DeepSeek 在討論區被頻繁提及時，Google 卻還在為一個員工憑證的丟失而焦頭爛額。這種對比其實揭示了矽谷巨頭在追逐 AGI 過程中的某種疲態，他們擁有一流的架構，卻在最基礎的運維安全上出現了業餘的疏忽。這不是技術問題，這是大公司病在 AI 時代的具體體現。</p>
+    <p>這件事背後還隱藏著一個更深層的技術焦慮：如果權重真的被盜取並流出，這對 Gemini 的商業模式會產生毀滅性的打擊嗎？我們習慣了閉源模型的優勢，認為那是一道無法跨越的高牆。但如果 Carbon 或 Neon 這些代碼真的在黑市或開源社區流傳，Google 是否還有勇氣繼續宣稱其模型的不可替代性？當技術細節不再是秘密，模型的溢價就只剩下那點昂貴的算力成本。</p>
+    <p>或許我們該問的是，當工程師們開始期待「黑客」來幫大模型公司完成他們不願意做的開源貢獻時，這究竟是對技術壟斷的抗議，還是對當前封閉生態的一種集體不耐煩？如果下一次被入侵的是 Claude 的核心代碼，或者是 Grok 的訓練參數，這個行業還能維持現在這種表面上的優雅與鎮定嗎？當防線一次次被憑證漏洞這種低級錯誤擊穿，我們到底是在保護人類的智慧結晶，還是在守護一堆隨時可能被複製的數字資產？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" rel="nofollow noopener" target="_blank">Unauthorized exfiltration from a testing environment</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261230-0953-50bcf0/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>

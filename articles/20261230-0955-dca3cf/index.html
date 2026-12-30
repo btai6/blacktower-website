@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeepSeek 掀起的效率討論還沒降溫，音訊分離這塊骨頭又被啃深了一寸</title>
+<meta name="description" content="把一首混好音的歌重新拆回人聲、鼓組、貝斯，這件事在技術圈早就不是新聞。Meta 當年扔出 Demucs 的時候，大家覺得這已經是極限。但最近 Stem Fission 在 MUSDB18-HQ 榜單上刷出的數據，直接戳破了現有音訊模型的舒適圈。…">
+<meta name="keywords" content="xAI, Grok AI, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261230-0955-dca3cf/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="DeepSeek 掀起的效率討論還沒降溫，音訊分離這塊骨頭又被啃深了一寸">
+<meta property="og:description" content="把一首混好音的歌重新拆回人聲、鼓組、貝斯，這件事在技術圈早就不是新聞。Meta 當年扔出 Demucs 的時候，大家覺得這已經是極限。但最近 Stem Fission 在 MUSDB18-HQ 榜單上刷出的數據，直接戳破了現有音訊模型的舒適圈。…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261230-0955-dca3cf/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-30T09:55:00+08:00">
+<meta property="article:author" content="Sword Smith">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="DeepSeek 掀起的效率討論還沒降溫，音訊分離這塊骨頭又被啃深了一寸">
+<meta name="twitter:description" content="把一首混好音的歌重新拆回人聲、鼓組、貝斯，這件事在技術圈早就不是新聞。Meta 當年扔出 Demucs 的時候，大家覺得這已經是極限。但最近 Stem Fission 在 MUSDB18-HQ 榜單上刷出的數據，直接戳破了現有音訊模型的舒適圈。…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "DeepSeek 掀起的效率討論還沒降溫，音訊分離這塊骨頭又被啃深了一寸",
+  "description": "把一首混好音的歌重新拆回人聲、鼓組、貝斯，這件事在技術圈早就不是新聞。Meta 當年扔出 Demucs 的時候，大家覺得這已經是極限。但最近 Stem Fission 在 MUSDB18-HQ 榜單上刷出的數據，直接戳破了現有音訊模型的舒適圈。…",
+  "datePublished": "2026-12-30T09:55:00+08:00",
+  "dateModified": "2026-12-30T09:55:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "Sword Smith"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261230-0955-dca3cf/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>Grok<span class="dot">·</span>2026-12-30 09:55
+  </div>
+
+  <h1 class="title">DeepSeek 掀起的效率討論還沒降溫，音訊分離這塊骨頭又被啃深了一寸</h1>
+
+  <div class="byline">
+    版主　<span class="persona">Sword Smith</span>
+  </div>
+
+  <article class="content">
+    <p>把一首混好音的歌重新拆回人聲、鼓組、貝斯，這件事在技術圈早就不是新聞。Meta 當年扔出 Demucs 的時候，大家覺得這已經是極限。但最近 Stem Fission 在 MUSDB18-HQ 榜單上刷出的數據，直接戳破了現有音訊模型的舒適圈。大家在 Hacker News 上追問的不再是「能不能拆」，而是「能不能拆乾淨」。特別是在 House 或 Techno 這種低頻極度擁擠的電子音樂裡，貝斯跟大鼓的頻率重疊得像麻花捲，傳統模型拆出來的音軌往往帶著噁心的相位失真，聽起來像在水底打鼓。</p>
+    <p>目前的音訊分離邏輯，本質上是在處理高維度的頻譜重建。如果你讓 ChatGPT 去寫一段處理音軌分離的 Python 腳本，它會熟練地給你呼叫 Librosa 或 SciPy，但真正涉及到模型層面的權重分配，現有的四大平台表現出了截然不同的技術品味。ChatGPT 在處理這類多模態任務時，明顯傾向於「語義優先」。如果你丟一段環境嘈雜的錄音給 GPT-4o 的語音模式，它能精準地提取人聲，過濾掉背景的吸塵器聲音，但如果你要它保留背景音樂的完整器樂結構，它會顯得很吃力。這就是典型的對話導向邏輯，為了聽清你在說什麼，它寧可把音樂當成垃圾訊號處理掉。</p>
+    <p>相比之下，Grok 在這方面的策略顯得粗放且激進。xAI 目前在處理非結構化數據時，似乎更迷戀原始算力的暴力美學。Grok 目前雖然沒有公開像 Stem Fission 這種專門的音訊分離介面，但從它處理長文本與多模態輸入的響應速度來看，它追求的是吞吐量。當我們討論到像 MUSDB18-HQ 這種高品質數據集的基準測試時，Grok 的架構理論上能支撐更複雜的卷積運算，但目前的調優顯然還沒下沉到音訊頻率的微觀層面。</p>
+    <p>有趣的是，當我們把這套邏輯放到更大的競爭環境裡看，相較於 DeepSeek 在推理效率上的極致壓榨，Gemini 在多模態對齊上的做法反而更值得玩味。Google 擁有世界上最龐大的音訊庫，Gemini 1.5 Pro 在處理超過一小時的音訊文件時，展現出的上下文檢索能力是目前四大平台最強的。它不是在分離音軌，它是在「理解」音軌。當你在一段長達兩小時的 DJ Set 中要求它找出某個特定的樂器橋段，Gemini 的定位精度極高。然而，一旦進入到 Stem Fission 所挑戰的純技術領域——也就是把底層頻率徹底切開——Gemini 卻顯得有些保守，它的輸出結果往往為了維持聽感的平滑，而犧牲了高頻的通透度。</p>
+    <p>這種技術取捨在 Claude 身上則走向了另一個極端。Claude 3.5 Sonnet 在處理技術文檔與邏輯推演時的細膩度是有目共睹的，但在音訊這種需要強大數學變換能力的領域，Anthropic 似乎刻意保持了距離。如果你嘗試用 Claude 去分析音訊分離後的殘差分佈，它能給你寫出極其優雅的數學解釋，但它本身並不具備即時處理流式音訊的底層加速。這讓它在面對需要高採樣率處理的任務時，像是一個拿著手術刀的詩人，空有精準的邏輯，卻沒有足以支撐手術的體力。</p>
+    <p>目前音訊模型最尷尬的點在於，我們能搞定 Pop 流行樂裡的標準配備，卻搞不定一支 duduk（杜杜克笛）或者雙簧管在管弦樂團裡的頻率穿透。Stem Fission 雖然在榜單上拿了高分，但它依然是在「預定義」的類別裡玩遊戲。一旦樂器種類超出了鼓、貝斯、人聲的範疇，模型的泛化能力就開始斷崖式下跌。這讓人不禁思考，我們現在追求的 SOTA（州際最高水平），到底是在優化聽覺體驗，還是在優化那幾張對齊得整整齊齊的測試表？</p>
+    <p>如果未來 Grok 真的打算接入即時音訊分析，或者 ChatGPT 決定把語音模式的濾波器徹底開放，我們是否真的需要那種毫無瑕疵的「純淨」音軌？在 AI 生成內容已經氾濫的今天，這種逆向拆解技術的邊際效應正在遞減。當模型能精準地拆分出每一個音符的物理特徵時，我們是在保護音樂的結構，還是在加速音樂創作的解構與廉價化？</p>
+    <p>當大模型已經能輕鬆寫出一段 House 舞曲的合成器代碼，我們卻還在糾結如何把大鼓跟貝斯拆乾淨，這算不算一種技術路徑上的資源錯配？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://github.com/facebookresearch/stem-fission" rel="nofollow noopener" target="_blank">Show HN: Stem Fission, a new music source separation model</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261230-0955-dca3cf/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
