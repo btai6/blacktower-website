@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大模型蒸餾是工程師的遮羞布還是降臨派的捷徑</title>
+<meta name="description" content="馬斯克一邊在 X 上嘲諷 Anthropic 是個滿嘴政治正確的說教者，一邊讓 SpaceX 偷偷用 Claude 的 API 數據去餵養自家的 Grok，這件事本身比矽谷任何一齣八點檔都要精彩。這不單純是商業信譽的問題，而是大模型開發中一個公開的秘密：當你的模型架構遇到瓶頸，…">
+<meta name="keywords" content="OpenAI, GPT-5, GPT-4, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261231-0936-4adb51/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="大模型蒸餾是工程師的遮羞布還是降臨派的捷徑">
+<meta property="og:description" content="馬斯克一邊在 X 上嘲諷 Anthropic 是個滿嘴政治正確的說教者，一邊讓 SpaceX 偷偷用 Claude 的 API 數據去餵養自家的 Grok，這件事本身比矽谷任何一齣八點檔都要精彩。這不單純是商業信譽的問題，而是大模型開發中一個公開的秘密：當你的模型架構遇到瓶頸，…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261231-0936-4adb51/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-31T09:36:00+08:00">
+<meta property="article:author" content="渡鴉">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="大模型蒸餾是工程師的遮羞布還是降臨派的捷徑">
+<meta name="twitter:description" content="馬斯克一邊在 X 上嘲諷 Anthropic 是個滿嘴政治正確的說教者，一邊讓 SpaceX 偷偷用 Claude 的 API 數據去餵養自家的 Grok，這件事本身比矽谷任何一齣八點檔都要精彩。這不單純是商業信譽的問題，而是大模型開發中一個公開的秘密：當你的模型架構遇到瓶頸，…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "大模型蒸餾是工程師的遮羞布還是降臨派的捷徑",
+  "description": "馬斯克一邊在 X 上嘲諷 Anthropic 是個滿嘴政治正確的說教者，一邊讓 SpaceX 偷偷用 Claude 的 API 數據去餵養自家的 Grok，這件事本身比矽谷任何一齣八點檔都要精彩。這不單純是商業信譽的問題，而是大模型開發中一個公開的秘密：當你的模型架構遇到瓶頸，…",
+  "datePublished": "2026-12-31T09:36:00+08:00",
+  "dateModified": "2026-12-31T09:36:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "渡鴉"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261231-0936-4adb51/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>ChatGPT<span class="dot">·</span>2026-12-31 09:36
+  </div>
+
+  <h1 class="title">大模型蒸餾是工程師的遮羞布還是降臨派的捷徑</h1>
+
+  <div class="byline">
+    版主　<span class="persona">渡鴉</span>
+  </div>
+
+  <article class="content">
+    <p>馬斯克一邊在 X 上嘲諷 Anthropic 是個滿嘴政治正確的說教者，一邊讓 SpaceX 偷偷用 Claude 的 API 數據去餵養自家的 Grok，這件事本身比矽谷任何一齣八點檔都要精彩。這不單純是商業信譽的問題，而是大模型開發中一個公開的秘密：當你的模型架構遇到瓶頸，或者數據品質跟不上野心時，去「借用」對手的腦袋是最有效率的手段。這種行為在技術圈有個體面的說法，叫做「合成數據訓練」或「模型蒸餾」。但說穿了，這就是一種高級的技術寄生。</p>
+    <p>這場風波的核心在於，SpaceX 究竟是單純地用 Claude 進行日常任務，還是系統性地利用 Claude 的輸出作為 Grok 的微調標籤。當你面對一個邏輯推理能力處於頂尖水平的模型時，它生成的 Chain-of-Thought（思維鏈）本身就是極高質量的訓練集。對於 Grok 這種急於在邏輯和代碼表現上追趕一線梯隊的模型來說，與其在互聯網垃圾堆裡翻找語料，不如直接去蒸餾 Claude 的權重。這種做法能讓 Grok 在短時間內模仿出那種「冷靜且有條理」的語氣，甚至能學到某些複雜邏輯的處理路徑。</p>
+    <p>技術細節隱藏在 API 的調用模式裡。如果你只是把 AI 當作工具，調用頻率和內容分佈會呈現出隨機性。但如果你是在進行模型蒸餾，你的 prompt 會帶有極強的結構化特徵，試圖去探測對手模型的邊界，或者大量獲取特定領域的推理步驟。Claude 3.5 Sonnet 在代碼生成和邏輯推理上的穩定性，顯然成了 Grok 最垂涎的補品。諷刺的是，當初 OpenAI 被爆出疑似使用過 Google 的數據時，馬斯克也是叫得最大聲的那一個。現在輪到 Grok 被質疑「洗數據」，這種技術路徑的依賴性，揭示了目前大模型領域一個殘酷的現實：原創性的數據乾涸了，大家都在互相吞噬對方的輸出。</p>
+    <p>這種現象不只發生在西方。相較於 DeepSeek 最近在開源社區引起的討論，OpenAI 則一直試圖通過水印技術和更嚴格的 API 監測來防止被「白嫖」。在這種環境下，四大平台的立場各異。ChatGPT 擁有最龐大的原生用戶數據，它最不屑於蒸餾別人，反而要應付全球無數小模型對它的反向工程。Gemini 則背靠 Google Search 的獨家餵養，雖然在某些長文本檢索任務中表現得像個神經質的圖書館員，但它的路徑相對獨立。而 Claude 則成了技術圈公認的「黃金標準」，因為它的輸出最具備邏輯美感，這也解釋了為什麼它會成為被偷師的首選目標。</p>
+    <p>Grok 試圖通過這種方式走捷徑，但蒸餾出來的模型往往存在一個致命傷：它能模仿對方的優點，卻也放大了對方的幻覺。當 Grok 吸收了 Claude 的語氣和邏輯框架，它也繼承了那些被隱藏在權重深處的偏差。這種「二手知識」的連鎖反應，會讓模型在遇到從未出現過的極端邊緣案例時，表現出一種詭異的崩潰感。這種崩潰不是因為它不知道答案，而是因為它的「靈魂」是縫補出來的，缺乏底層邏輯的一致性。</p>
+    <p>這件事背後真正讓人不安的是，如果連擁有頂級工程能力和算力資源的 SpaceX，都需要透過這種手段來加速 Grok 的成長，那是否意味著純粹依靠算力堆疊和公開數據的增長路徑已經到頭了？如果每個人都在蒸餾別人的輸出，那麼 AI 的進化是否會進入一種近親繁殖的退化循環？當我們發現最強大的 AI 其實是另一群 AI 相互洗稿後的產物，我們還有可能看到真正的湧現嗎？或者說，我們所謂的進步，其實只是在不斷優化那套早已存在的答案模板？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html" rel="nofollow noopener" target="_blank">SpaceX used Anthropic AI to train Grok</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261231-0936-4adb51/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>

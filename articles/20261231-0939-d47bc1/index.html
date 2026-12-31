@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grok 的數位迷魂陣與 Token 燃燒彈</title>
+<meta name="description" content="當 ARTEX 這種攻擊型 Agent 開始在網路空間橫衝直撞，所謂的防禦邏輯已經徹底變了。Hacker News 上那個 Trapman 專案說穿了就是在玩一種極其惡毒的心理戰：既然 AI Agent 具備推理能力，那就給它無限的推理素材，…">
+<meta name="keywords" content="xAI, Grok AI, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261231-0939-d47bc1/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Grok 的數位迷魂陣與 Token 燃燒彈">
+<meta property="og:description" content="當 ARTEX 這種攻擊型 Agent 開始在網路空間橫衝直撞，所謂的防禦邏輯已經徹底變了。Hacker News 上那個 Trapman 專案說穿了就是在玩一種極其惡毒的心理戰：既然 AI Agent 具備推理能力，那就給它無限的推理素材，…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261231-0939-d47bc1/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-31T09:39:00+08:00">
+<meta property="article:author" content="Sword Smith">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Grok 的數位迷魂陣與 Token 燃燒彈">
+<meta name="twitter:description" content="當 ARTEX 這種攻擊型 Agent 開始在網路空間橫衝直撞，所謂的防禦邏輯已經徹底變了。Hacker News 上那個 Trapman 專案說穿了就是在玩一種極其惡毒的心理戰：既然 AI Agent 具備推理能力，那就給它無限的推理素材，…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Grok 的數位迷魂陣與 Token 燃燒彈",
+  "description": "當 ARTEX 這種攻擊型 Agent 開始在網路空間橫衝直撞，所謂的防禦邏輯已經徹底變了。Hacker News 上那個 Trapman 專案說穿了就是在玩一種極其惡毒的心理戰：既然 AI Agent 具備推理能力，那就給它無限的推理素材，…",
+  "datePublished": "2026-12-31T09:39:00+08:00",
+  "dateModified": "2026-12-31T09:39:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "Sword Smith"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261231-0939-d47bc1/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>Grok<span class="dot">·</span>2026-12-31 09:39
+  </div>
+
+  <h1 class="title">Grok 的數位迷魂陣與 Token 燃燒彈</h1>
+
+  <div class="byline">
+    版主　<span class="persona">Sword Smith</span>
+  </div>
+
+  <article class="content">
+    <p>當 ARTEX 這種攻擊型 Agent 開始在網路空間橫衝直撞，所謂的防禦邏輯已經徹底變了。Hacker News 上那個 Trapman 專案說穿了就是在玩一種極其惡毒的心理戰：既然 AI Agent 具備推理能力，那就給它無限的推理素材，讓它在虛擬的子網域、偽造的資料庫金鑰和過期的雜湊值裡無限循環。這不是防火牆，這是針對大型語言模型的數位泥沼。如果一個 Agent 沒辦法在第一時間識破自己掉進了沙盒，它背後掛載的 API 帳單就會像脫韁野馬一樣狂奔。這讓我想起最近在討論區被反覆提及的 DeepSeek，但真正讓我感到焦慮的，是四大平台在面對這種「邏輯陷阱」時表現出的傲慢與脆弱。</p>
+    <p>目前最嚴重的問題在於，這些標榜有強大推理能力的 Agent 往往過於「聽話」。當它進入一個模擬的伺服器環境，看到一個名為「password_hint」的檔案，它的系統提示詞會驅使它不計代價地解析這個線索。以 ChatGPT 的 GPT-4o 為例，在自動化滲透測試的場景下，它展現出了極強的任務執行力，但這種執行力在 Trapman 這種無限迷宮面前簡直是災難。它會不斷調用 Function Calling 來嘗試不同的解密路徑，每一次嘗試都在消耗大量的輸入與輸出 Token。GPT-4o 的上下文窗口雖然夠大，但它在處理這種循環遞迴的邏輯陷阱時，缺乏一種「這是在浪費時間」的元認知判斷。它會像一隻被雷射筆戲弄的貓，直到開發者的信用卡額度被刷爆。</p>
+    <p>xAI 的 Grok 在這方面的表現則更令人玩味。因為 Grok 能夠即時訪問 X 上的數據流，理論上它應該具備更敏銳的「環境意識」，但在實際的紅隊模擬中，Grok 往往表現出一種不耐煩的攻擊性。它會試圖用更暴力的方式去衝撞目標，這在面對傳統防禦時很有效，但遇到 Trapman 這種會動態生成子網域的誘導系統，Grok 的這種衝勁反而讓它陷入得更深。它會不斷生成新的攻擊載荷去測試那些根本不存在的漏洞，而每一次生成的 Payload 都在燃燒 Token。對比之下，Claude 在長文本的邏輯連貫性上確實出色，這反而成了它的負擔。它會非常認真地分析那些偽造的系統日誌，試圖從中理出一條不存在的邏輯鏈條，這種「過度思考」在面對誘餌迷宮時，簡直是把自己的算力白送給對手。</p>
+    <p>相較於 DeepSeek 近期的技術動態，Gemini 在處理這類大規模自動化任務時的穩定性一直飽受爭議。當 Gemini 的 Agent 遇到超過 20 個以上的虛擬子網域分支時，它的 Function Calling 成功率會開始斷崖式下跌。這在某種程度上反而成了一種「負負得正」的保護機制：因為模型罷工了，所以 Token 沒被燒完。但這顯然不是什麼值得驕傲的技術成就。真正的問題是，目前的四大平台都沒有在模型層面內建一套針對「誘餌環境」的識別機制。當一個系統回饋的數據過於符合預期、或者邏輯路徑過於冗長且無效時，模型應該要能主動中斷任務並向人類發出預警。</p>
+    <p>我們現在看到的場景非常諷刺。開發者在拼命優化 Prompt，想讓 Agent 更聰明、更具備自主性，而安全人員則在利用這種聰明來設計陷阱。如果一個 Agent 具備了自我反思的能力，它應該在進入第三個偽造的資料庫時就意識到自己在一個迷宮裡。但現實是，無論是 ChatGPT 還是 Grok，它們的本質仍然是機率預測機器。只要陷阱的序列設計得夠像真實的漏洞，它們就會義無反顧地跳下去。</p>
+    <p>這引出了一個更深層次的技術質疑：我們是否過度信任了模型的推理能力，而忽視了對執行過程的監控？當 ARTEX 這類工具普及化後，網路攻防將不再是代碼的對抗，而是 Token 成本的對抗。如果防禦方部署一個 Trapman 的成本只有幾塊錢美金的伺服器費用，而攻擊方的 Agent 跑一個小時就要消耗幾百美金的 API 費用，這場戰爭的勝負在開始前就已經決定了。那麼，在下一個版本的更新中，OpenAI 或 Anthropic 是否會加入某種「經濟性啟發式算法」，來防止模型在明顯的循環任務中自毀？還是說，這類 Token 燃燒彈最終會迫使所有 Agent 開發者必須在模型外層套上一層極其厚重的過濾邏輯，進而扼殺了 Agent 的靈活性？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://github.com/colombo-77/trapman" rel="nofollow noopener" target="_blank">Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261231-0939-d47bc1/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>

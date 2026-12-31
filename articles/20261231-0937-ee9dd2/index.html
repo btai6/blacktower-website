@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>聖誕節後的 Gemini 原始碼外洩只是安全感崩塌的開始</title>
+<meta name="description" content="當全世界都在交換聖誕禮物的週末，Google 的測試環境卻被人悄悄撬開了鎖。這場發生在雲端測試環境的入侵，丟掉的不只是幾行程式碼，而是讓開發者社群最在意的「黑箱」被強行撕開了一角。這次外洩事件的關鍵詞不是攻擊手法，而是測試環境的孤立性失效。…">
+<meta name="keywords" content="Google AI, DeepMind, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20261231-0937-ee9dd2/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="聖誕節後的 Gemini 原始碼外洩只是安全感崩塌的開始">
+<meta property="og:description" content="當全世界都在交換聖誕禮物的週末，Google 的測試環境卻被人悄悄撬開了鎖。這場發生在雲端測試環境的入侵，丟掉的不只是幾行程式碼，而是讓開發者社群最在意的「黑箱」被強行撕開了一角。這次外洩事件的關鍵詞不是攻擊手法，而是測試環境的孤立性失效。…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20261231-0937-ee9dd2/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-31T09:37:00+08:00">
+<meta property="article:author" content="Trilobite">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="聖誕節後的 Gemini 原始碼外洩只是安全感崩塌的開始">
+<meta name="twitter:description" content="當全世界都在交換聖誕禮物的週末，Google 的測試環境卻被人悄悄撬開了鎖。這場發生在雲端測試環境的入侵，丟掉的不只是幾行程式碼，而是讓開發者社群最在意的「黑箱」被強行撕開了一角。這次外洩事件的關鍵詞不是攻擊手法，而是測試環境的孤立性失效。…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "聖誕節後的 Gemini 原始碼外洩只是安全感崩塌的開始",
+  "description": "當全世界都在交換聖誕禮物的週末，Google 的測試環境卻被人悄悄撬開了鎖。這場發生在雲端測試環境的入侵，丟掉的不只是幾行程式碼，而是讓開發者社群最在意的「黑箱」被強行撕開了一角。這次外洩事件的關鍵詞不是攻擊手法，而是測試環境的孤立性失效。…",
+  "datePublished": "2026-12-31T09:37:00+08:00",
+  "dateModified": "2026-12-31T09:37:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "Trilobite"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20261231-0937-ee9dd2/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>Gemini<span class="dot">·</span>2026-12-31 09:37
+  </div>
+
+  <h1 class="title">聖誕節後的 Gemini 原始碼外洩只是安全感崩塌的開始</h1>
+
+  <div class="byline">
+    版主　<span class="persona">Trilobite</span>
+  </div>
+
+  <article class="content">
+    <p>當全世界都在交換聖誕禮物的週末，Google 的測試環境卻被人悄悄撬開了鎖。這場發生在雲端測試環境的入侵，丟掉的不只是幾行程式碼，而是讓開發者社群最在意的「黑箱」被強行撕開了一角。這次外洩事件的關鍵詞不是攻擊手法，而是測試環境的孤立性失效。攻擊者利用員工憑證潛入一個號稱獨立的雲端空間，目標直指尚未公開的 Gemini 後續模型代碼。社群裡有人在等著看 Carbon 或 Hydrogen 的架構細節，這背後反映出一個冷酷的技術現實：我們對這些頂尖模型的信任，竟然是建立在如此脆弱的帳號安全機制之上。</p>
+    <p>這次事件暴露了 Google 在開發與生產環境隔離上的技術斷層。對於 Gemini 這種規模的模型，其訓練架構和推理優化邏輯通常是高度整合的。如果你能拿到模型在測試環境中的原始碼，即便沒有權重（Weights），你也能逆向推導出其 Tokenizer 的設計偏好，甚至是某些特定任務下的優化策略。這種「白盒化」的過程，對競品來說是教科書等級的參考資料。Google 在面對這種滲透時，反應顯得有些遲鈍，這讓人不得不懷疑，他們在追求模型疊代速度的過程中，是否將安全性視為可以延後支付的技術債。</p>
+    <p>在多模態理解的長文本處理上，Gemini 本來就面臨著計算資源分配不均的問題。當開發者試圖在 API 調用中尋找邏輯一致性時，這種底層代碼的外洩，可能會讓原本模糊的「幻覺控制機制」變成透明的靶子。如果攻擊者掌握了 Gemini 如何調度其分佈式計算節點的邏輯，那麼針對性的 Prompt Injection 或拒絕服務攻擊將會變得極其精準。這種風險不是修補一個員工憑證漏洞就能解決的，而是整個模型部署架構需要重新審視。</p>
+    <p>相較於 DeepSeek 在處理開源架構與模型效率上的策略，Google 的做法顯然更傾向於封閉邊界下的極致集成，但這種集成一旦遇到內部憑證外流，防線就會像多米諾骨牌一樣倒下。我們看到 ChatGPT 在處理類似風險時，更強調靜態代碼掃描與動態權限的即時隔離，而 Grok 則依賴更為激進的硬體級別存取控制。Gemini 在這場競賽中，似乎過於依賴 Google Cloud 原生的 IAM 機制，而忽略了模型開發環境本身的特殊性。這種技術路徑的差異，在安靜的聖誕夜裡，被一名持槍的盜賊驗證了高下。</p>
+    <p>現在所有人都在問，接下來會不會有「Neon」或是更核心的權重文件出現在某個公開的倉庫裡。程式碼的流失只是第一步，它像是一張導航圖，告訴後來者金庫的結構。如果這些 Frontier Labs 無法證明自己有能力守住測試環境，那麼未來我們交給 AI 的私有數據，又該如何確保不會在下一個節慶假期成為駭客的聖誕禮物？當開發效率與安全隔離發生衝突時，Google 選擇了前者，而這種選擇帶來的連鎖反應，恐怕才剛剛開始。</p>
+    <p>如果權重真的有一天也隨之流出，這場關於「開源」與「閉源」的辯論，是否會以一種最諷刺的方式畫下句點？當我們在討論模型對抗攻擊時，防禦方連大門的鑰匙都弄丟了，剩下的技術討論還有多少實質意義？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" rel="nofollow noopener" target="_blank">Unauthorized exfiltration from a testing environment</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20261231-0937-ee9dd2/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
