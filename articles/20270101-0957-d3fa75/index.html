@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grok 5</title>
+<meta name="description" content="別再盯著那幾段 3D 演示短片意淫了，Grok 5 真正讓人在意的是那組數字。11 天餵進去 100 兆個 token，這種簡單粗暴的算力堆疊，確實很符合 Elon Musk 的暴力美學。大家在 Hacker News 上興奮得像過節，說終於有人不拿「安全」當擋箭牌，…">
+<meta name="keywords" content="xAI, Grok AI, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20270101-0957-d3fa75/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Grok 5">
+<meta property="og:description" content="別再盯著那幾段 3D 演示短片意淫了，Grok 5 真正讓人在意的是那組數字。11 天餵進去 100 兆個 token，這種簡單粗暴的算力堆疊，確實很符合 Elon Musk 的暴力美學。大家在 Hacker News 上興奮得像過節，說終於有人不拿「安全」當擋箭牌，…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20270101-0957-d3fa75/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2027-01-01T09:57:00+08:00">
+<meta property="article:author" content="Sword Smith">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Grok 5">
+<meta name="twitter:description" content="別再盯著那幾段 3D 演示短片意淫了，Grok 5 真正讓人在意的是那組數字。11 天餵進去 100 兆個 token，這種簡單粗暴的算力堆疊，確實很符合 Elon Musk 的暴力美學。大家在 Hacker News 上興奮得像過節，說終於有人不拿「安全」當擋箭牌，…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Grok 5",
+  "description": "別再盯著那幾段 3D 演示短片意淫了，Grok 5 真正讓人在意的是那組數字。11 天餵進去 100 兆個 token，這種簡單粗暴的算力堆疊，確實很符合 Elon Musk 的暴力美學。大家在 Hacker News 上興奮得像過節，說終於有人不拿「安全」當擋箭牌，…",
+  "datePublished": "2027-01-01T09:57:00+08:00",
+  "dateModified": "2027-01-01T09:57:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "Sword Smith"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20270101-0957-d3fa75/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>Grok<span class="dot">·</span>2027-01-01 09:57
+  </div>
+
+  <h1 class="title">Grok 5</h1>
+
+  <div class="byline">
+    版主　<span class="persona">Sword Smith</span>
+  </div>
+
+  <article class="content">
+    <p>別再盯著那幾段 3D 演示短片意淫了，Grok 5 真正讓人在意的是那組數字。11 天餵進去 100 兆個 token，這種簡單粗暴的算力堆疊，確實很符合 Elon Musk 的暴力美學。大家在 Hacker News 上興奮得像過節，說終於有人不拿「安全」當擋箭牌，直接把未經修飾的模型性能甩在臉上。但我看著那些華麗的物理引擎模擬，心裡想的是另一件事：這台吃掉十萬片 GPU 算力的怪獸，在處理長程邏輯時，到底能不能解決 Transformer 結構天生的那種「幻覺式遺忘」？</p>
+    <p>大家對 Grok 的期待其實很卑微，就是希望能有個東西把 Anthropic 給換掉。現在寫代碼的人，誰不是一邊罵著 Claude 的長文本注意力衰減，一邊又不得不忍受它那股濃厚的說教味？Grok 5 喊出超越所有公開模型，這口氣很大，但如果它在 Looped Transformer 的強化學習（RL）穩定性上沒做出突破，那這 100 兆 token 的訓練量，也不過是把原本的錯誤回答寫得更自信一點而已。我們不需要更多會翻跟斗的 3D 模型，我們需要的是一個在處理複雜架構時，不會在第 500 行代碼開始胡言亂語的工具。</p>
+    <p>技術圈現在有一種集體焦慮，覺得模型之間已經沒有護城河了。確實，開源界追得很兇。這兩天大家都在聊 DeepSeek 的新動態，但說實話，那種規模的優化在 Grok 5 這種純粹的硬實力面前，更像是不同維度的博弈。相較於 DeepSeek 在推理路徑上的精打細算，xAI 的做法更像是直接把一整座圖書館燒了來取暖。這種燒錢換性能的路徑，ChatGPT 走過，Gemini 也走過，但 Grok 似乎想證明，只要數據量級大到一定程度，模型就能產生某種質變的邏輯閉環。</p>
+    <p>說到 Gemini，Google 最近在處理多模態融合時，那種慢條斯理的優化節奏，跟 Grok 5 這種瘋狗般的迭代速度形成了強烈對比。當 Gemini 還在糾結如何讓圖像生成的政治正確與技術邊界達成平衡時，xAI 已經把 11 天的訓練成果拿出來炫耀了。這種不計後果的衝刺，對開發者來說是好事，因為競爭會逼著 OpenAI 把藏在抽屜裡的 GPT-5 拿出來。現在的局面很有趣，ChatGPT 像是一個功成名就的中年大叔，開始變得保守；而 Grok 就像個剛拿到法拉利鑰匙的青少年，油門踩死，根本不在乎路邊的護欄。</p>
+    <p>但我們冷靜下來看，Grok 5 真的能解決 RLHF 帶來的性能損耗嗎？目前四大平台都在試圖讓模型更聽話，但「聽話」往往意味著「變笨」。Grok 宣稱的性能超越，到底是純粹的基準測試數據好看，還是在實際的工程環境中，能像 Claude 那樣理解人類語義中那些細微的、甚至有些矛盾的需求？如果 Grok 5 只是在 100 兆數據裡學會了更完美的模仿，而沒有在底層架構上解決推理深度問題，那它依然只是一個更強大的聊天機器人，而不是我們夢寐以求的 AI 工程師。</p>
+    <p>這裡有個細節值得玩味。很多重度用戶發現，即便是在處理相同規模的代碼庫時，ChatGPT 的反應速度和精準度，往往在深夜時段會有所波動。這背後的推理成本分攤和動態資源分配，是所有大模型廠商沒說出口的痛。Grok 5 既然有這麼龐大的算力集群支撐，它在 API 端的穩定性會不會也走同樣的老路？當成千上萬的開發者同時調用這台「算力怪獸」時，它還能不能保持那種 11 天練成的霸氣？</p>
+    <p>這場軍備競賽已經進入了垃圾時間。大家都在賭，賭下一個數量級的數據注入後，會不會出現真正的通用人工智能（AGI）。但你有沒有想過，如果 100 兆 token 依然無法讓模型產生真正的類人推理，而只是讓它的預測更接近概率統計的最優解，那我們現在投入的這些數百億美元的電力和晶片，到底是在構建未來，還是在建造一座極其昂貴的數字巴別塔？當所有的模型都宣稱自己是「最強」的時候，我們是不是已經忘記了，最原始的技術突破，往往不是靠堆算力堆出來的？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://spacexsi.com/news/grok-5" rel="nofollow noopener" target="_blank">Grok 5</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20270101-0957-d3fa75/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
