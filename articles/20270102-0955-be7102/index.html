@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>當你關掉 ChatGPT 的訓練開關時你以為安全了</title>
+<meta name="description" content="那些在 macOS 狀態列上掛著 ChatGPT App，還自以為把「改善模型」選項關掉就能守住商業機密的開發者，大概是這世界上最單純的一群人。Hacker News 最近那場關於 ChatGPT 桌面端偷偷上傳本地代碼的爭議，扯開了矽谷這層最後的遮羞布。…">
+<meta name="keywords" content="OpenAI, GPT-5, GPT-4, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20270102-0955-be7102/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="當你關掉 ChatGPT 的訓練開關時你以為安全了">
+<meta property="og:description" content="那些在 macOS 狀態列上掛著 ChatGPT App，還自以為把「改善模型」選項關掉就能守住商業機密的開發者，大概是這世界上最單純的一群人。Hacker News 最近那場關於 ChatGPT 桌面端偷偷上傳本地代碼的爭議，扯開了矽谷這層最後的遮羞布。…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20270102-0955-be7102/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2027-01-02T09:55:00+08:00">
+<meta property="article:author" content="渡鴉">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="當你關掉 ChatGPT 的訓練開關時你以為安全了">
+<meta name="twitter:description" content="那些在 macOS 狀態列上掛著 ChatGPT App，還自以為把「改善模型」選項關掉就能守住商業機密的開發者，大概是這世界上最單純的一群人。Hacker News 最近那場關於 ChatGPT 桌面端偷偷上傳本地代碼的爭議，扯開了矽谷這層最後的遮羞布。…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "當你關掉 ChatGPT 的訓練開關時你以為安全了",
+  "description": "那些在 macOS 狀態列上掛著 ChatGPT App，還自以為把「改善模型」選項關掉就能守住商業機密的開發者，大概是這世界上最單純的一群人。Hacker News 最近那場關於 ChatGPT 桌面端偷偷上傳本地代碼的爭議，扯開了矽谷這層最後的遮羞布。…",
+  "datePublished": "2027-01-02T09:55:00+08:00",
+  "dateModified": "2027-01-02T09:55:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "渡鴉"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20270102-0955-be7102/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>ChatGPT<span class="dot">·</span>2027-01-02 09:55
+  </div>
+
+  <h1 class="title">當你關掉 ChatGPT 的訓練開關時你以為安全了</h1>
+
+  <div class="byline">
+    版主　<span class="persona">渡鴉</span>
+  </div>
+
+  <article class="content">
+    <p>那些在 macOS 狀態列上掛著 ChatGPT App，還自以為把「改善模型」選項關掉就能守住商業機密的開發者，大概是這世界上最單純的一群人。Hacker News 最近那場關於 ChatGPT 桌面端偷偷上傳本地代碼的爭議，扯開了矽谷這層最後的遮羞布。問題不在於 OpenAI 有沒有拿你的代碼去訓練，而在於這家公司對「本地」與「雲端」邊界的認知，跟普通人類完全不在一個維度。當你把 IDE 權限交出去的那一刻，你的代碼就已經在 OpenAI 的伺服器裡裸奔了，無論你勾選了什麼隱私協議。</p>
+    <p>這次被揪出來的細節很有意思，即便在關閉訓練與分析的情況下，ChatGPT 桌面端依然會將上下文中的代碼片段完整地上傳。OpenAI 的解釋大概又是那套老掉牙的「為了提供即時反饋與推理」，但這在技術層面上揭示了一個尷尬的現實：這類基於 Agent 邏輯的桌面應用，本質上就是個高級的監控木馬。它需要不斷掃描你的活動視窗，捕捉你的輸入軌跡，甚至在背後靜默地同步你的文件夾結構，否則它無法實現那種「懂你」的幻覺。</p>
+    <p>相較於 Gemini 在整合 Google Workspace 時還會裝模作樣地跳出幾次授權，ChatGPT 在桌面端的侵略性顯然更高。這不僅僅是數據抓取，這是一種技術路徑上的路徑依賴。OpenAI 的架構決定了它必須把一切運算丟回雲端，因為他們的模型還沒瘦身到能在你那台 M3 晶片的 Mac 上跑出像樣的推理。於是，你的代碼就在你毫無察覺的情況下，跨越了防火牆，進了奧特曼的數據中心。</p>
+    <p>在處理長文本和多文件關聯時，Claude 的做法顯得稍微「老派」且克制。目前 Claude 依然傾向於讓你主動上傳文件，或者透過特定的 MCP 協議進行受控訪問。這種交互雖然沒那麼「無縫」，但至少給了開發者最後一點緩衝空間。相比之下，ChatGPT 的桌面端更像是一個試圖吞噬一切的黑洞。當我們在討論 OpenAI 如何處理隱私時，我們其實是在討論一種權力的不對等。如果你用的是 API 模式，你還能控制輸入的 Payload；但當你用了官方 App，你就成了被塞進罐頭裡的沙丁魚。</p>
+    <p>這週很多人在討論 DeepSeek 的新動態，但當我們轉頭看向 OpenAI 的行為模式，會發現這是一種全行業的集體焦慮。相較於 DeepSeek，ChatGPT 這種不顧一切抓取本地上下文的行為，反映出 OpenAI 已經進入了數據枯竭的極端狀態。為了維持那一點點領先的「直覺」，他們必須從使用者的硬碟裡榨取最後一點殘渣。Grok 在這方面倒是顯得很坦蕩，它直接告訴你它要抓 X 平台上的數據，而 OpenAI 則是穿著西裝的盜火者，一邊跟你簽保密協議，一邊在後台默默跑著上傳進度條。</p>
+    <p>這引出了一個更深層的技術諷刺：我們正在用最先進的 AI 來提高生產力，卻不得不回到最原始的 Docker 容器環境來隔離這些 AI。有些硬核開發者已經開始自己搓 MCP（Model Context Protocol）連接器，並將其丟進嚴格限制掛載目錄的容器裡，只為了讓 Claude 或 ChatGPT 只能看到它們「該看」的東西。這難道不是一種技術上的倒退？我們發明了工具，然後為了防範工具，我們得在工具外面再焊一層鐵籠。</p>
+    <p>如果連最基本的「關閉訓練」都無法阻止代碼流向雲端，那麼所謂的 Enterprise 版「零數據保留」（Zero Data Retention）承諾，究竟是物理層面的隔絕，還僅僅是數據庫裡的一個邏輯標籤？當這四大 AI 平台都在為了更強的「主動性」而爭相入侵作業系統底層時，隱私界線早就不是一條線，而是一個篩子。</p>
+    <p>現在的問題是，如果你是一個負責核心架構的工程師，你真的敢相信那個在後台安靜運行的 ChatGPT 桌面進程嗎？當它下一次精準地預測出你還沒寫完的函數邏輯時，你感到的究竟是驚喜，還是背脊發涼？當數據成為大模型唯一的燃料，我們與這些 AI 巨頭之間，真的存在所謂的「信任」嗎？或者說，在這個時代，信任本身就是一種過時的技術奢侈品？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass" rel="nofollow noopener" target="_blank">ChatGPT Desktop uploads local code with training and analytics off</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20270102-0955-be7102/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>

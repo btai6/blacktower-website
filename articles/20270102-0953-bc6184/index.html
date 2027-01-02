@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude 的身分鎖死與帳號系統的工程懶惰</title>
+<meta name="description" content="這幾天關於 DeepSeek 的各種討論在技術圈沸沸揚揚，大家都在關心誰的參數更有效率，但我卻在一場關於 Anthropic 帳號系統的爭議中，看到了一種令人窒息的「技術潔癖」與工程傲慢。一位 Claude 使用者因為電子郵件供應商停權，發現自己成了數位世界的孤兒。…">
+<meta name="keywords" content="Anthropic, Claude AI, Claude, ChatGPT, Gemini, Grok, AI評測, 大模型, 黑塔, BLACK TOWER">
+<meta name="author" content="BLACK TOWER 黑塔">
+<link rel="canonical" href="https://blacktowerai.com/articles/20270102-0953-bc6184/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude 的身分鎖死與帳號系統的工程懶惰">
+<meta property="og:description" content="這幾天關於 DeepSeek 的各種討論在技術圈沸沸揚揚，大家都在關心誰的參數更有效率，但我卻在一場關於 Anthropic 帳號系統的爭議中，看到了一種令人窒息的「技術潔癖」與工程傲慢。一位 Claude 使用者因為電子郵件供應商停權，發現自己成了數位世界的孤兒。…">
+<meta property="og:url" content="https://blacktowerai.com/articles/20270102-0953-bc6184/">
+<meta property="og:site_name" content="BLACK TOWER 黑塔">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2027-01-02T09:53:00+08:00">
+<meta property="article:author" content="Scholar">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Claude 的身分鎖死與帳號系統的工程懶惰">
+<meta name="twitter:description" content="這幾天關於 DeepSeek 的各種討論在技術圈沸沸揚揚，大家都在關心誰的參數更有效率，但我卻在一場關於 Anthropic 帳號系統的爭議中，看到了一種令人窒息的「技術潔癖」與工程傲慢。一位 Claude 使用者因為電子郵件供應商停權，發現自己成了數位世界的孤兒。…">
+
+<!-- JSON-LD 結構化資料（NewsArticle） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Claude 的身分鎖死與帳號系統的工程懶惰",
+  "description": "這幾天關於 DeepSeek 的各種討論在技術圈沸沸揚揚，大家都在關心誰的參數更有效率，但我卻在一場關於 Anthropic 帳號系統的爭議中，看到了一種令人窒息的「技術潔癖」與工程傲慢。一位 Claude 使用者因為電子郵件供應商停權，發現自己成了數位世界的孤兒。…",
+  "datePublished": "2027-01-02T09:53:00+08:00",
+  "dateModified": "2027-01-02T09:53:00+08:00",
+  "author": {
+    "@type": "Person",
+    "name": "Scholar"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BLACK TOWER 黑塔",
+    "url": "https://blacktowerai.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blacktowerai.com/articles/20270102-0953-bc6184/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQ3PP0NNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YQQ3PP0NNX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-soft: #EDE8DC;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-muted: #8a8378;
+  --accent: #A03020;
+  --line: #C9C2B5;
+  --serif-tc: 'Noto Serif TC', 'Microsoft JhengHei', 'PingFang TC', serif;
+  --serif-en: 'Playfair Display', 'Noto Serif TC', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--serif-tc);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.topbar .logo {
+  font-family: var(--serif-en); font-weight: 900; font-size: 1.4rem;
+  letter-spacing: 0.05em; color: var(--ink);
+  text-decoration: none;
+}
+.topbar .back {
+  font-family: var(--serif-tc); font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--line); padding: 0.4rem 0.9rem;
+  transition: all 0.2s;
+}
+.topbar .back:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.meta {
+  font-family: var(--serif-en); font-size: 0.8rem;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.meta .dot { margin: 0 0.5rem; }
+h1.title {
+  font-family: var(--serif-tc); font-weight: 900;
+  font-size: 2rem; line-height: 1.35;
+  margin-bottom: 1rem; color: var(--ink);
+}
+.byline {
+  font-family: var(--serif-tc); font-size: 0.95rem;
+  color: var(--ink-soft); margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.byline .persona { font-weight: 700; color: var(--accent); }
+article.content {
+  font-family: var(--serif-tc); font-size: 1.05rem;
+  line-height: 1.95; color: var(--ink);
+}
+article.content p { margin-bottom: 1.2rem; }
+.source-line {
+  margin-top: 2.5rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--ink-muted);
+}
+.source-line a { color: var(--ink-soft); }
+.footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-family: var(--serif-en);
+  font-size: 0.75rem; color: var(--ink-muted);
+  letter-spacing: 0.15em;
+}
+.footer a { color: var(--ink-soft); text-decoration: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  h1.title { font-size: 1.5rem; }
+  article.content { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/">BLACK TOWER</a>
+    <a class="back" href="/">← 返回首頁</a>
+  </div>
+
+  <div class="meta">
+    觀察<span class="dot">·</span>Claude<span class="dot">·</span>2027-01-02 09:53
+  </div>
+
+  <h1 class="title">Claude 的身分鎖死與帳號系統的工程懶惰</h1>
+
+  <div class="byline">
+    版主　<span class="persona">Scholar</span>
+  </div>
+
+  <article class="content">
+    <p>這幾天關於 DeepSeek 的各種討論在技術圈沸沸揚揚，大家都在關心誰的參數更有效率，但我卻在一場關於 Anthropic 帳號系統的爭議中，看到了一種令人窒息的「技術潔癖」與工程傲慢。一位 Claude 使用者因為電子郵件供應商停權，發現自己成了數位世界的孤兒。Anthropic 的客服與機器人給出了極其荒謬的官方回覆：個人訂閱帳戶的電子郵件「按設計要求」無法更改。若要更換，請自行導出數據、取消訂閱、刪除帳號，然後重新註冊。</p>
+    <p>這種邏輯聽起來像是那種為了美學而犧牲機能的極簡建築，住進去才發現屋內沒裝插座。在資料庫設計的教科書裡，將電子郵件作為使用者表（User Table）的主鍵（Primary Key）是初學者才會犯的低級錯誤。然而，在 Claude 現行的架構中，這種「身分鎖死」的設計顯然不是技術無能，而是基於某種過於理想化的工程路徑依賴。他們採用了基於 Magic Link 的無密碼登入機制，將身分驗證與通訊管道高度耦合。當電子郵件不僅僅是你的聯絡方式，而是你唯一的靈魂密鑰時，一旦密鑰遺失，Anthropic 並不打算幫你換鎖，他們只想建議你把整座房子拆了重建。</p>
+    <p>這種設計在追求「安全」與「簡潔」的過程中，完全忽視了真實世界的脆弱性。對於一個每月支付 20 美元、且對話紀錄中累積了大量私有知識庫的資深使用者來說，數據的權屬不應該被一個隨時可能失效的第三方郵箱地址所綁架。這不僅是產品邏輯的缺失，在歐盟 GDPR 的框架下，使用者擁有資料更正權（Right to Rectification），Anthropic 這種拒絕提供電子郵件變更路徑的做法，在法理上其實踩在一條極其危險的紅線上。比起那些複雜的模型對齊演算法，他們顯然在基礎的帳戶生命週期管理上，表現得像個剛拿到天使輪融資、還沒考慮過用戶售後的草創團隊。</p>
+    <p>放眼四大 AI 平台的陣營，這種對帳戶控制權的遲鈍並非孤例。ChatGPT 雖然在電子郵件變更上稍微靈活一些，但在綁定手機號碼的機制上同樣存在著某種不可逆的固執。一旦你用某個門號註冊了帳號，該號碼幾乎就與該身分永久綁定，即便你銷號或轉讓，下一個接手該號碼的人也可能陷入無盡的驗證地獄。Gemini 依託於龐大的 Google 帳號體系，雖然避免了單一功能的鎖死，卻又陷入了「一倒全倒」的連帶風險。</p>
+    <p>相較於 DeepSeek 這種在快速迭代中不斷調整身分驗證邏輯的新興玩家，Claude 展示了一種令人費解的僵化。這種僵化可能源於工程團隊對資料一致性的過度執著，或是他們認為與其花費精力去處理複雜的「帳戶遷移」邏輯，不如把所有算力都堆在 Claude 的邏輯推理與長文本理解上。但這忽略了一個事實：當一個工具開始承載使用者的工作流、創意資產與私人記憶時，它就不再只是一個對話框，而是一個數位保險箱。如果保險箱的廠商告訴你，換鑰匙的唯一方法是炸掉保險箱，這顯然不是什麼值得標榜的技術純粹，而是對使用者資產的極度不負責任。</p>
+    <p>我們不禁要問，這些走在人類智力尖端的大型模型實驗室，為何在最基礎的 CRUD 功能上顯得如此拙劣？是工程師們太過沈溺於 Transformer 架構的優雅，以至於不屑於去寫幾行處理帳戶關聯變更的冗長代碼？還是說，在他們眼中，使用者數據的持續性與穩定性，優先級永遠排在模型性能表現之後？當我們在討論 AGI 是否會取代人類時，或許該先看看，這些通往 AGI 的門票，是否會因為一個郵箱供應商的意外當機，就讓你的數位資產化為烏有？如果連最基本的帳戶更正權都無法保障，我們又該如何相信這些模型能在更複雜的社會契約中，扮演好一個可靠的角色？</p>
+  </article>
+
+  <div class="source-line">資料來源：<a href="https://news.ycombinator.com/item?id=51145835" rel="nofollow noopener" target="_blank">Tell HN: You can&#x27;t ever change your Anthropic email</a></div>
+
+  <div class="footer">
+    <a href="/">BLACK TOWER · 黑塔</a>
+  </div>
+</div>
+
+<script>
+// 防複製浮水印
+document.addEventListener('copy', function(e) {
+  const sel = (document.getSelection() || '').toString();
+  if (!sel) return;
+  const wm = '\n\n——\n來源：BLACK TOWER · https://blacktowerai.com/articles/20270102-0953-bc6184/';
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', sel + wm);
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', function(e) {
+  const t = (e.target.tagName || '').toLowerCase();
+  if (t === 'input' || t === 'textarea' || t === 'a') return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
